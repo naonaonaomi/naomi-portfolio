@@ -27,5 +27,5 @@ URL を決めている場所: `lib/constants/site.ts`
 
 ## 開発時のポート
 
-- このサイト: `http://localhost:3001`（`package.json` の `dev`）
+- このサイト: `http://localhost:3000`（`package.json` の `dev`）
 - ECLIPSE: `http://localhost:3000`
