@@ -1,11 +1,18 @@
 // TOPページの文章
 const messages = {
-  worksLead: "制作した作品です。",
-  // 作品カードと、その解説
+  tagline: "ゲームのWebサイトを、設計から実装まで。",
+  // 作品の紹介と、その解説
   work: {
-    label: "作品",
     title: "架空ゲーム公式サイト",
     description: "完全オリジナルIPのゲーム公式情報ハブ。",
+    visit: "サイトを見る",
+    // 制作情報の見出しと内容
+    meta: {
+      year: "制作年",
+      role: "担当",
+      roleValue: "設計・実装",
+      stack: "使用技術",
+    },
     notes: [
       { term: "コンセプト", body: "ここに解説を書きます。" },
       { term: "設計", body: "ここに解説を書きます。" },

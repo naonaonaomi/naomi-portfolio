@@ -13,7 +13,7 @@ export const eclipseUrl = (process.env.NEXT_PUBLIC_ECLIPSE_URL || "https://eclip
 export const portfolioSite = {
   title: "Naomi Portfolio",
   author: "Naomi",
-  themeColor: "#F5F5F5", // ブラウザの枠の色。globals.css の white と同じ値
+  themeColor: "#F6F2EC", // ブラウザの枠の色。globals.css の white と同じ値
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
   icons: {
@@ -35,4 +35,18 @@ export const eclipseThumbnail = {
   fallback: "/works/eclipse.jpg",  // 撮れなかったときに出す、保存済みの画像
   width: 1600,
   height: 900,
+} as const;
+
+// ヘッダーとフッターのナビゲーション項目。id は移動先のセクションの id
+export const navigationItems = [
+  { label: "Works", id: "works" },
+  { label: "Profile", id: "profile" },
+] as const;
+
+// 作品「ECLIPSE」の、言語によらない情報
+export const eclipseWork = {
+  name: "ECLIPSE",
+  subtitle: "Ghost Awakening",
+  year: "2026",
+  stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
 } as const;

@@ -55,7 +55,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
           desktop:[clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]"
         aria-hidden="true"
       >
-        <p className="text-[38.46vw] leading-[.8] font-extrabold tracking-[-.05em] desktop:text-[18.75vw]">404</p>
+        <p className="text-[38.46vw] leading-[.8] font-bold tracking-[-.05em] desktop:text-[18.75vw]">404</p>
       </div>
 
       {/* サイト名 */}
@@ -72,19 +72,19 @@ export default function NotFoundScreen({ showSiteName = false }: {
             unoptimized
             className="h-[9.23vw] w-[9.23vw] flex-none desktop:h-[2.29vw] desktop:w-[2.29vw]"
           />
-          <span className="font-mono text-[3.08vw] font-medium tracking-[.22em] uppercase desktop:text-[.78vw]">{portfolioSite.title}</span>
+          <span className="text-[3.08vw] font-medium tracking-[.22em] uppercase desktop:text-[max(10px,.78vw)]">{portfolioSite.title}</span>
         </Link>
       )}
 
       {/* 案内の文章 */}
       <div className="relative mt-[20.51vw] desktop:mt-0 desktop:w-[44vw]">
-        <p className="font-mono text-[3.08vw] font-medium tracking-[.22em] text-brown desktop:text-[.78vw]">ERROR 404 — NOT FOUND</p>
+        <p className="text-[3.08vw] font-medium tracking-[.22em] text-brown desktop:text-[max(10px,.78vw)]">ERROR 404 — NOT FOUND</p>
         <h1 className="mt-[5.13vw] text-[9.74vw] leading-[1.25] font-extrabold tracking-[-.02em] whitespace-pre-line desktop:mt-[1.56vw] desktop:text-[4.17vw]">{heading}</h1>
         <span
           className="mt-[7.18vw] block h-[1.54vw] w-[19.49vw] bg-brown desktop:mt-[2.08vw] desktop:h-[.31vw] desktop:w-[3.96vw]"
           aria-hidden="true"
         />
-        <p className="mt-[7.18vw] text-[3.85vw] leading-[1.9] desktop:mt-[2.08vw] desktop:text-[1.04vw]">
+        <p className="mt-[7.18vw] text-[3.85vw] leading-[1.9] desktop:mt-[2.08vw] desktop:text-[max(13px,1.04vw)]">
           {body.map((sentence, index) => (
             <Fragment key={sentence}>
               {index > 0 && <br className="hidden desktop:block" />}
@@ -97,7 +97,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
         <Link
           className="group mt-[9.23vw] inline-flex h-[14.36vw] min-h-[44px] items-center gap-[3.08vw] bg-black pr-[6.15vw] pl-[8.21vw] text-[3.85vw] font-bold tracking-[.08em] text-white
             transition-[background-color] duration-200 hover:bg-brown focus-visible:bg-brown motion-reduce:transition-none
-            desktop:mt-[2.6vw] desktop:h-[3.33vw] desktop:gap-[.83vw] desktop:pr-[1.56vw] desktop:pl-[2.08vw] desktop:text-[.94vw]"
+            desktop:mt-[2.6vw] desktop:h-[3.33vw] desktop:gap-[.83vw] desktop:pr-[1.56vw] desktop:pl-[2.08vw] desktop:text-[max(11px,.94vw)]"
           href={home}
         >
           {text.toTop}

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import PortfolioHeader from "@/components/Header";
 import PortfolioFooter from "@/components/Footer";
@@ -7,17 +6,6 @@ import { homePath, manifestPath, portfolioSite, siteUrl } from "@/lib/constants/
 import { isLocale, localePath, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import "../globals.css";
-
-// ルートレイアウトで使うフォント
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // 対応ロケール分のページをビルド時に生成する
 export function generateStaticParams() {
@@ -91,10 +79,11 @@ export default async function PortfolioLayout({
 
   return (
     <html
+      id="top"
       lang={lang}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-white font-sans text-black">
         {/* 構造化データ */}
         <script
           type="application/ld+json"
@@ -105,7 +94,7 @@ export default async function PortfolioLayout({
           dict={{ common: dict.common }}
         />
         <main className="flex-1">{children}</main>
-        <PortfolioFooter />
+        <PortfolioFooter dict={{ common: dict.common }} />
       </body>
     </html>
   );

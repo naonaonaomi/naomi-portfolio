@@ -1,11 +1,17 @@
 import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
-  worksLead: "Works I have created.",
+  tagline: "Game websites, from design to implementation.",
   work: {
-    label: "Work",
     title: "Official Site for a Fictional Game",
     description: "An official information hub for a game with a fully original IP.",
+    visit: "Visit site",
+    meta: {
+      year: "Year",
+      role: "Role",
+      roleValue: "Design & Implementation",
+      stack: "Stack",
+    },
     notes: [
       { term: "Concept", body: "Notes will be written here." },
       { term: "Design", body: "Notes will be written here." },

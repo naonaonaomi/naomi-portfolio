@@ -1,11 +1,17 @@
 import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
-  worksLead: "这里是我制作的作品。",
+  tagline: "游戏网站，从设计到实现。",
   work: {
-    label: "作品",
     title: "虚构游戏官方网站",
     description: "完全原创 IP 游戏的官方信息中心。",
+    visit: "访问网站",
+    meta: {
+      year: "制作年份",
+      role: "负责",
+      roleValue: "设计 · 实现",
+      stack: "使用技术",
+    },
     notes: [
       { term: "概念", body: "解说将写在这里。" },
       { term: "设计", body: "解说将写在这里。" },
