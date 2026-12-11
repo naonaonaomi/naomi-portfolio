@@ -1,5 +1,4 @@
-// フッターA：ポートフォリオ世界
-
+// サイト共通のフッター
 export default function PortfolioFooter() {
   return (
     <footer className="border-t border-black/20">

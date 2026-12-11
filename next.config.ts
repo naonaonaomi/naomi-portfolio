@@ -11,7 +11,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"], // 対応ブラウザには、より軽い AVIF で配信する
-    qualities: [75, 90],                    // <Image> の quality に指定できる値。HEROは90を使う
+    qualities: [75, 90],                    // <Image> の quality に指定できる値
+  },
+  // スクリーンショットを撮る関数に、Chromium 本体と保存済みの画像を含める
+  outputFileTracingIncludes: {
+    "/screenshots/eclipse.jpg": ["./node_modules/@sparticuz/chromium/bin/**", "./public/works/eclipse.jpg"],
   },
   experimental: {
     globalNotFound: true, // app/global-not-found.tsx を、どのページにも当てはまらないURLの404に使う
