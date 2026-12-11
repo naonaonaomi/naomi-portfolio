@@ -1,0 +1,27 @@
+// TOPで横並びに表示する作品サムネカード
+type Props = {
+  href: string; // 作品のサイトのURL
+  label: string;
+  title: string;
+  description: string;
+};
+
+export default function WorkThumbnail({ href, label, title, description }: Props) {
+  return (
+    <a
+      href={href}
+      className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-black/20
+        transition-colors hover:border-lime-hover/60"
+    >
+      {/* サムネ画像の仮置き */}
+      <div className="flex aspect-video items-center justify-center bg-lime text-black">
+        thumbnail
+      </div>
+      <div className="p-5">
+        <span className="text-xs text-purple">{label}</span>
+        <h2 className="mt-1 text-lg font-semibold">{title}</h2>
+        <p className="mt-2 text-sm text-black">{description}</p>
+      </div>
+    </a>
+  );
+}
