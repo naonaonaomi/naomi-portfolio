@@ -1,7 +1,6 @@
 import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
-  tagline: "게임 웹사이트를, 설계부터 구현까지.",
   work: {
     title: "가상 게임 공식 사이트",
     description: "완전 오리지널 IP 게임의 공식 정보 허브.",

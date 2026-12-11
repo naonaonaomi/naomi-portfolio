@@ -40,7 +40,7 @@ export default function PortfolioHeader({ locale, dict }: {
           {navigationItems.map((item) => (
             <Link
               key={item.id}
-              className="flex min-h-[44px] items-center text-[2.82vw] tracking-[.14em] uppercase transition-colors duration-200 hover:text-brown motion-reduce:transition-none desktop:text-[max(10px,.73vw)]"
+              className="flex min-h-[44px] items-center text-[2.82vw] tracking-[.14em] uppercase transition-colors duration-200 hover:text-gray motion-reduce:transition-none desktop:text-[max(10px,.73vw)]"
               href={`${home}#${item.id}`}
             >
               {item.label}

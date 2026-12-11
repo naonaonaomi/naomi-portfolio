@@ -13,7 +13,7 @@ export const eclipseUrl = (process.env.NEXT_PUBLIC_ECLIPSE_URL || "https://eclip
 export const portfolioSite = {
   title: "Naomi Portfolio",
   author: "Naomi",
-  themeColor: "#F6F2EC", // ブラウザの枠の色。globals.css の white と同じ値
+  themeColor: "#FFFFFF", // ブラウザの枠の色。globals.css の white と同じ値
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
   icons: {

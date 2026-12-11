@@ -31,7 +31,7 @@ export default function LanguageMenu({ locale, label }: {
       {/* 言語の一覧を開閉するボタン */}
       <button
         className="group flex min-h-[44px] items-center gap-[1.03vw] text-[2.82vw] tracking-[.14em] uppercase cursor-pointer
-          transition-colors duration-200 hover:text-brown motion-reduce:transition-none aria-expanded:text-brown
+          transition-colors duration-200 hover:text-gray motion-reduce:transition-none aria-expanded:text-gray
           desktop:gap-[.31vw] desktop:text-[max(10px,.73vw)]"
         type="button"
         onClick={() => setOpen((current) => !current)}
@@ -56,11 +56,11 @@ export default function LanguageMenu({ locale, label }: {
       <nav
         id="language-menu"
         className="invisible absolute top-full right-0 w-[46.15vw] -translate-y-[2.05vw] overflow-hidden rounded-[3.08vw] border border-black/10 bg-white p-[1.54vw] opacity-0
-          shadow-[0_4.1vw_8.21vw_-4.1vw_color-mix(in_srgb,var(--color-brown)_50%,transparent)]
+          shadow-[0_4.1vw_8.21vw_-4.1vw_color-mix(in_srgb,var(--color-gray)_50%,transparent)]
           transition-[opacity,translate,visibility] duration-300 ease-[var(--ease)] motion-reduce:transition-none
           data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100
           desktop:w-[max(140px,10.42vw)] desktop:-translate-y-[.42vw] desktop:rounded-[.83vw] desktop:p-[.42vw]
-          desktop:shadow-[0_1.25vw_2.5vw_-1.25vw_color-mix(in_srgb,var(--color-brown)_50%,transparent)]"
+          desktop:shadow-[0_1.25vw_2.5vw_-1.25vw_color-mix(in_srgb,var(--color-gray)_50%,transparent)]"
         aria-label={label}
         data-open={open}
         inert={!open}
@@ -70,7 +70,7 @@ export default function LanguageMenu({ locale, label }: {
             <li key={target}>
               <Link
                 className="flex min-h-[44px] items-center rounded-[2.05vw] px-[3.59vw] text-[3.59vw]
-                  transition-colors duration-200 hover:bg-beige/50 motion-reduce:transition-none aria-[current=page]:bg-beige
+                  transition-colors duration-200 hover:bg-gray/15 motion-reduce:transition-none aria-[current=page]:bg-gray/30
                   desktop:rounded-[.52vw] desktop:px-[.83vw] desktop:text-[max(12px,.83vw)]"
                 href={pathname.replace(/^\/[^/]+/, `/${target}`)}
                 lang={target}

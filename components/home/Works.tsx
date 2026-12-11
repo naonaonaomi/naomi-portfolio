@@ -9,7 +9,7 @@ export default function Works({ locale, dict }: {
   locale: Locale;
   dict: Pick<Dictionary, "home">;
 }) {
-  const { work, tagline } = dict.home;
+  const { work } = dict.home;
   const href = `${eclipseUrl}/${localeMeta[locale].eclipse}`;
 
   // 制作情報
@@ -26,10 +26,7 @@ export default function Works({ locale, dict }: {
     >
       <h1 className="sr-only">{portfolioSite.title}</h1>
 
-      <SectionHeading
-        title="Works"
-        lead={tagline}
-      />
+      <SectionHeading title="Works" />
 
       <article className="mt-[6.15vw] desktop:mt-[2.5vw]">
         <div className="desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[1.67vw]">
@@ -54,7 +51,7 @@ export default function Works({ locale, dict }: {
             {/* 作品名 */}
             <h3 className="font-bold text-[10.26vw] leading-[1] tracking-[-.02em] desktop:text-[3.33vw]">
               {eclipseWork.name}
-              <span className="mt-[1.03vw] block text-[5.13vw] text-brown desktop:mt-[.42vw] desktop:text-[1.67vw]">{eclipseWork.subtitle}</span>
+              <span className="mt-[1.03vw] block text-[5.13vw] text-gray desktop:mt-[.42vw] desktop:text-[1.67vw]">{eclipseWork.subtitle}</span>
             </h3>
 
             {/* 説明 */}
@@ -62,13 +59,13 @@ export default function Works({ locale, dict }: {
             <p className="mt-[2.05vw] text-[3.85vw] leading-[1.9] desktop:mt-[.42vw] desktop:text-[max(13px,1.04vw)]">{work.description}</p>
 
             {/* 制作情報 */}
-            <dl className="mt-[6.15vw] border-b border-black/20 desktop:mt-[1.67vw]">
+            <dl className="mt-[6.15vw] grid gap-[2.05vw] desktop:mt-[1.67vw] desktop:gap-[.63vw]">
               {facts.map((fact) => (
                 <div
                   key={fact.term}
-                  className="flex gap-[4.1vw] border-t border-black/20 py-[3.08vw] text-[3.59vw] leading-[1.6] desktop:gap-[1.25vw] desktop:py-[.73vw] desktop:text-[max(13px,1.04vw)]"
+                  className="flex gap-[4.1vw] text-[3.59vw] leading-[1.6] desktop:gap-[1.25vw] desktop:text-[max(13px,1.04vw)]"
                 >
-                  <dt className="w-[22.56vw] flex-none text-brown desktop:w-[6.25vw]">{fact.term}</dt>
+                  <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
                   <dd>{fact.value}</dd>
                 </div>
               ))}
@@ -77,12 +74,9 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* 作品解説 */}
-        <dl className="mt-[12.31vw] grid gap-[6.15vw] desktop:mt-[5vw] desktop:grid-cols-3 desktop:gap-[1.67vw]">
+        <dl className="mt-[12.31vw] grid gap-[8.21vw] desktop:mt-[5vw] desktop:grid-cols-3 desktop:gap-[1.67vw]">
           {work.notes.map((note) => (
-            <div
-              key={note.term}
-              className="border-t border-black/20 pt-[4.1vw] desktop:pt-[1.25vw]"
-            >
+            <div key={note.term}>
               <dt className="text-[4.1vw] font-semibold desktop:text-[max(14px,1.25vw)]">{note.term}</dt>
               <dd className="mt-[2.05vw] text-[3.85vw] leading-[1.9] desktop:mt-[.63vw] desktop:text-[max(13px,1.04vw)]">{note.body}</dd>
             </div>

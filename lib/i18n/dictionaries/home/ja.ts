@@ -1,6 +1,5 @@
 // TOPページの文章
 const messages = {
-  tagline: "ゲームのWebサイトを、設計から実装まで。",
   // 作品の紹介と、その解説
   work: {
     title: "架空ゲーム公式サイト",

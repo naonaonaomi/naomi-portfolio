@@ -1,7 +1,6 @@
 import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
-  tagline: "游戏网站，从设计到实现。",
   work: {
     title: "虚构游戏官方网站",
     description: "完全原创 IP 游戏的官方信息中心。",

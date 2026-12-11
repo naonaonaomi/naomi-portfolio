@@ -48,9 +48,9 @@ export default function NotFoundScreen({ showSiteName = false }: {
         aria-hidden="true"
       />
 
-      {/* ベージュの面と大きな番号 */}
+      {/* グレーの面と大きな番号 */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[71.79vw] items-end justify-end bg-beige pr-[6.15vw] pb-[6.15vw] [clip-path:polygon(0_38%,100%_0,100%_100%,0_100%)]
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[71.79vw] items-end justify-end bg-gray/30 pr-[6.15vw] pb-[6.15vw] [clip-path:polygon(0_38%,100%_0,100%_100%,0_100%)]
           desktop:inset-y-0 desktop:right-0 desktop:left-auto desktop:h-auto desktop:w-[46.88vw] desktop:items-center desktop:justify-center desktop:pr-0 desktop:pb-0 desktop:pl-[7.29vw]
           desktop:[clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]"
         aria-hidden="true"
@@ -78,10 +78,10 @@ export default function NotFoundScreen({ showSiteName = false }: {
 
       {/* 案内の文章 */}
       <div className="relative mt-[20.51vw] desktop:mt-0 desktop:w-[44vw]">
-        <p className="text-[3.08vw] font-medium tracking-[.22em] text-brown desktop:text-[max(10px,.78vw)]">ERROR 404 — NOT FOUND</p>
+        <p className="text-[3.08vw] font-medium tracking-[.22em] text-gray desktop:text-[max(10px,.78vw)]">ERROR 404 — NOT FOUND</p>
         <h1 className="mt-[5.13vw] text-[9.74vw] leading-[1.25] font-extrabold tracking-[-.02em] whitespace-pre-line desktop:mt-[1.56vw] desktop:text-[4.17vw]">{heading}</h1>
         <span
-          className="mt-[7.18vw] block h-[1.54vw] w-[19.49vw] bg-brown desktop:mt-[2.08vw] desktop:h-[.31vw] desktop:w-[3.96vw]"
+          className="mt-[7.18vw] block h-[1.54vw] w-[19.49vw] bg-gray desktop:mt-[2.08vw] desktop:h-[.31vw] desktop:w-[3.96vw]"
           aria-hidden="true"
         />
         <p className="mt-[7.18vw] text-[3.85vw] leading-[1.9] desktop:mt-[2.08vw] desktop:text-[max(13px,1.04vw)]">
@@ -96,7 +96,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
         {/* トップへ戻るリンク */}
         <Link
           className="group mt-[9.23vw] inline-flex h-[14.36vw] min-h-[44px] items-center gap-[3.08vw] bg-black pr-[6.15vw] pl-[8.21vw] text-[3.85vw] font-bold tracking-[.08em] text-white
-            transition-[background-color] duration-200 hover:bg-brown focus-visible:bg-brown motion-reduce:transition-none
+            transition-[background-color] duration-200 hover:bg-gray focus-visible:bg-gray motion-reduce:transition-none
             desktop:mt-[2.6vw] desktop:h-[3.33vw] desktop:gap-[.83vw] desktop:pr-[1.56vw] desktop:pl-[2.08vw] desktop:text-[max(11px,.94vw)]"
           href={home}
         >

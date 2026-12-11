@@ -15,7 +15,7 @@ export default function Profile({ dict }: {
 
       <div className="mt-[8.21vw] desktop:mt-[2.5vw] desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[1.67vw]">
         {/* 猫のいる窓 */}
-        <div className="relative h-[30.51vw] w-[24.1vw] overflow-hidden rounded-t-[12.05vw] bg-beige desktop:col-span-2 desktop:h-[12.19vw] desktop:w-[8.33vw] desktop:rounded-t-[4.17vw]">
+        <div className="relative h-[30.51vw] w-[24.1vw] overflow-hidden rounded-t-[12.05vw] bg-gray/30 desktop:col-span-2 desktop:h-[12.19vw] desktop:w-[8.33vw] desktop:rounded-t-[4.17vw]">
           <Image
             src="/cat.png"
             alt=""
@@ -28,11 +28,11 @@ export default function Profile({ dict }: {
         </div>
 
         {/* プロフィールの項目 */}
-        <dl className="mt-[8.21vw] border-b border-black/20 desktop:col-span-9 desktop:col-start-4 desktop:mt-0">
+        <dl className="mt-[8.21vw] grid gap-[8.21vw] desktop:col-span-9 desktop:col-start-4 desktop:mt-0 desktop:gap-[2.5vw]">
           {dict.home.profile.map((item) => (
             <div
               key={item.heading}
-              className="border-t border-black/20 py-[5.13vw] desktop:flex desktop:gap-[1.67vw] desktop:py-[1.67vw]"
+              className="desktop:flex desktop:gap-[1.67vw]"
             >
               <dt className="text-[4.1vw] leading-[1.6] font-semibold desktop:w-[14.58vw] desktop:flex-none desktop:text-[max(14px,1.25vw)]">{item.heading}</dt>
               <dd className="mt-[2.05vw] text-[3.85vw] leading-[1.9] desktop:mt-0 desktop:text-[max(13px,1.04vw)]">{item.body}</dd>

@@ -6,10 +6,9 @@
 @custom-variant desktop (@media (min-width: 761px));
 
 @theme {
-  --color-white: #F6F2EC;
-  --color-black: #2B2522;
-  --color-beige: #CBB9A2;
-  --color-brown: #5C4433;
+  --color-white: #FFFFFF;
+  --color-black: #252736;
+  --color-gray: #6E7080;
 }
 
 :root {
@@ -65,13 +64,8 @@
   }
 }
 
-::selection {
-  background: var(--color-brown);
-  color: var(--color-white);
-}
-
 :focus-visible {
-  outline: 2px solid var(--color-brown);
+  outline: 2px solid var(--color-gray);
   outline-offset: 4px;
 }
 

@@ -8,7 +8,7 @@
 ## Code and Colors
 
 - Use line breaks and indentation to show JSX hierarchy. Put each attribute on its own line when a tag has many attributes.
-- Use `white`, `black`, `beige`, and `brown` from `app/globals.css`. Do not add aliases for the same color.
+- Use `white`, `black`, and `gray` from `app/globals.css`. Do not add aliases for the same color.
 
 ## Icons
 

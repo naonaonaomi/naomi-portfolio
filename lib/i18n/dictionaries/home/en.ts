@@ -1,7 +1,6 @@
 import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
-  tagline: "Game websites, from design to implementation.",
   work: {
     title: "Official Site for a Fictional Game",
     description: "An official information hub for a game with a fully original IP.",
