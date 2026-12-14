@@ -2,6 +2,7 @@ import type { HomeMessages } from "./ja";
 
 const messages: HomeMessages = {
   work: {
+    label: "Work",
     title: "Official Site for a Fictional Game",
     description: "An official information hub for a game with a fully original IP.",
     visit: "Visit site",

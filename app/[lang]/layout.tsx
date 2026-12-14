@@ -2,8 +2,8 @@
 
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import PortfolioHeader from "@/components/Header";
-import PortfolioFooter from "@/components/Footer";
+import PortfolioHeader from "@/components/header/Header";
+import PortfolioFooter from "@/components/footer/Footer";
 import { homePath, manifestPath, portfolioSite, siteUrl } from "@/lib/constants/site";
 import { isLocale, localePath, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";

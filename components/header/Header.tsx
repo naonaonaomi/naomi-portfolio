@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import LanguageMenu from "@/components/LanguageMenu";
+import LanguageMenu from "@/components/header/LanguageMenu";
 import { homePath, navigationItems, portfolioSite } from "@/lib/constants/site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";

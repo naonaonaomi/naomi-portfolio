@@ -1,5 +1,5 @@
 import Image from "next/image";
-import SectionHeading from "@/components/common/SectionHeading";
+import SectionHeading from "@/components/home/SectionHeading";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 // プロフィール

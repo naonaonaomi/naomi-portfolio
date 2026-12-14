@@ -9,21 +9,20 @@
   --color-white: #FFFFFF;
   --color-black: #252736;
   --color-gray: #6E7080;
+  --color-yellow: #FFF3C4;
+  --color-red: #C62828;
 }
 
 :root {
   color-scheme: light;
   --gutter: 5.13vw;                                                    /* ページの左右の余白 */
   --line-2: max(1px, .64vw);                                           /* モックで 2px の枠線 */
-  --grid-line: color-mix(in srgb, var(--color-black) 6%, transparent); /* 方眼の線の色 */
-  --grid-cell: 10.26vw;                                                /* 方眼の1マスの大きさ */
   --ease: cubic-bezier(.16, 1, .3, 1);                                 /* メニューの開閉の緩急 */
   --cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo"; /* 日本語と英語のページのフォント */
 
   @media(min-width:761px) {
     --gutter: 15.63vw;
     --line-2: max(1px, .13vw);
-    --grid-cell: 4.17vw;
   }
 
   &:lang(ko) {

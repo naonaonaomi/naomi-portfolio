@@ -2,6 +2,7 @@
 const messages = {
   // 作品の紹介と、その解説
   work: {
+    label: "作品",
     title: "架空ゲーム公式サイト",
     description: "完全オリジナルIPのゲーム公式情報ハブ。",
     visit: "サイトを見る",

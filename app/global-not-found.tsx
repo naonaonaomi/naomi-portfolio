@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import NotFoundScreen from "@/components/NotFoundScreen";
+import NotFoundScreen from "@/components/status/NotFoundScreen";
 import { portfolioSite, siteUrl } from "@/lib/constants/site";
 import { defaultLocale } from "@/lib/i18n/config";
 import common from "@/lib/i18n/dictionaries/common/ja";

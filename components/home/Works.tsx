@@ -1,10 +1,19 @@
 import Image from "next/image";
-import { FaGithub } from "react-icons/fa";
-import SectionHeading from "@/components/common/SectionHeading";
+import { MdOutlineWarningAmber } from "react-icons/md";
+import SectionHeading from "@/components/home/SectionHeading";
+import WorkNotes from "@/components/home/WorkNotes";
 import { eclipseThumbnail, eclipseUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
 import { localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { workNotices } from "@/lib/i18n/dictionaries/work-notices";
+import { workNotices, type WorkNotice } from "@/lib/i18n/dictionaries/work-notices";
+
+// 注意書きを、赤字にする言葉の前、その言葉、後ろの3つに分ける
+function splitByMark({ text, mark }: WorkNotice) {
+  const start = mark ? text.indexOf(mark) : -1;
+  if (!mark || start < 0) return [text];
+
+  return [text.slice(0, start), mark, text.slice(start + mark.length)];
+}
 
 // 作品の紹介
 export default function Works({ locale, dict }: {
@@ -19,6 +28,7 @@ export default function Works({ locale, dict }: {
     { term: work.meta.year, value: eclipseWork.year },
     { term: work.meta.role, value: work.meta.roleValue },
     { term: work.meta.stack, value: eclipseWork.stack.join(" / ") },
+    { term: "GitHub", value: eclipseWork.githubUrl.replace("https://", ""), href: eclipseWork.githubUrl },
   ];
 
   return (
@@ -28,13 +38,13 @@ export default function Works({ locale, dict }: {
     >
       <h1 className="sr-only">{portfolioSite.title}</h1>
 
-      <SectionHeading title="Works" />
+      <SectionHeading title={`${work.label} | ${work.title}`} />
 
       <article className="mt-[6.15vw] desktop:mt-[2.5vw]">
-        <div className="desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[1.67vw]">
+        <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[1.67vw]">
           {/* スクリーンショット */}
           <a
-            className="block overflow-hidden rounded-[2.05vw] border border-black/20 transition-opacity duration-200 hover:opacity-80 motion-reduce:transition-none desktop:col-span-7 desktop:rounded-[.63vw]"
+            className="block overflow-hidden rounded-[2.05vw] border border-black/20 transition-opacity duration-200 hover:opacity-80 motion-reduce:transition-none desktop:col-span-6 desktop:rounded-[.63vw]"
             href={href}
             target="_blank"
             rel="noopener noreferrer"
@@ -45,36 +55,43 @@ export default function Works({ locale, dict }: {
               alt=""
               width={eclipseThumbnail.width}
               height={eclipseThumbnail.height}
-              sizes="(min-width: 761px) 54vw, 90vw"
+              sizes="(min-width: 761px) 34vw, 90vw"
               priority
               className="aspect-video w-full object-cover"
             />
           </a>
 
-          <div className="mt-[8.21vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0 desktop:pl-[2.08vw]">
-            {/* 作品名 */}
-            <div className="flex items-center justify-between gap-[2.05vw] desktop:gap-[.63vw]">
-              <h3 className="text-[4.1vw] leading-[1.6] font-semibold desktop:text-[1.25vw]">
-                {eclipseWork.name} | {work.title}
-              </h3>
-              <a
-                className="flex min-h-[44px] min-w-[44px] flex-none items-center justify-center transition-opacity hover:opacity-60 motion-reduce:transition-none"
-                href={eclipseWork.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ECLIPSE GitHub"
-              >
-                <FaGithub
-                  className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-
+          <div className="mt-[8.21vw] desktop:col-span-6 desktop:col-start-7 desktop:mt-0 desktop:pl-[2.08vw]">
             {/* 注意書き */}
-            <div className="mt-[4.1vw] space-y-[2.05vw] text-[3.08vw] leading-[1.9] desktop:mt-[1.04vw] desktop:space-y-[.52vw] desktop:text-[.73vw]">
+            <div
+              className="space-y-[5.13vw] text-[3.59vw] leading-[1.8] font-semibold desktop:space-y-[1.67vw] desktop:text-[max(12px,.94vw)]"
+              role="note"
+            >
               {workNotices[locale].map((notice) => (
-                <p key={notice}>{notice}</p>
+                <div
+                  key={notice.text}
+                  className="flex gap-[3.08vw] bg-gray/10 p-[5.13vw] desktop:gap-[.83vw] desktop:p-[1.67vw]"
+                >
+                  <MdOutlineWarningAmber
+                    className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[max(18px,1.46vw)] desktop:w-[max(18px,1.46vw)]"
+                    aria-hidden="true"
+                  />
+                  <p className={notice.large ? "text-[4.62vw] leading-[1.6] desktop:text-[max(15px,1.25vw)]" : ""}>
+                    {splitByMark(notice).map((part, index) => (
+                      index === 1 ? (
+                        <strong
+                          key={index}
+                          className="font-extrabold text-red"
+                        >
+                          {part}
+                        </strong>
+                      ) : part
+                    ))}
+                    {notice.note && (
+                      <span className="block text-[3.08vw] leading-[1.8] font-normal text-gray desktop:text-[max(10px,.73vw)]">{notice.note}</span>
+                    )}
+                  </p>
+                </div>
               ))}
             </div>
 
@@ -82,28 +99,10 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* 作品解説 */}
-        <dl className="mt-[12.31vw] grid gap-[8.21vw] desktop:mt-[5vw] desktop:grid-cols-2 desktop:gap-[1.67vw]">
-          {work.notes.map((note, index) => (
-            <div key={note.term}>
-              <dt className="text-[4.1vw] font-semibold desktop:text-[max(14px,1.25vw)]">{note.term}</dt>
-              <dd className="mt-[2.05vw] text-[3.85vw] leading-[1.9] desktop:mt-[.63vw] desktop:text-[max(13px,1.04vw)]">
-                {index === 0 ? (
-                  <dl className="grid gap-[2.05vw] desktop:gap-[.63vw]">
-                    {facts.map((fact) => (
-                      <div
-                        key={fact.term}
-                        className="flex gap-[4.1vw] text-[3.59vw] leading-[1.6] desktop:gap-[1.25vw] desktop:text-[1.04vw]"
-                      >
-                        <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
-                        <dd>{fact.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : note.body}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <WorkNotes
+          notes={work.notes}
+          facts={facts}
+        />
       </article>
     </section>
   );

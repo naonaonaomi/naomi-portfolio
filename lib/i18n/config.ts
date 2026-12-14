@@ -2,7 +2,7 @@
 // 言語を増やす手順
 // 1. 下の localeMeta に1行足す
 // 2. lib/i18n/dictionaries の common、home、status に、その言語のファイルを足す
-// 3. lib/i18n/dictionaries.ts と components/NotFoundScreen.tsx の一覧に、その言語を足す
+// 3. lib/i18n/dictionaries.ts と components/status/NotFoundScreen.tsx の一覧に、その言語を足す
 
 export type LocaleMeta = {
   label: string;   // 言語メニューに出す名前
