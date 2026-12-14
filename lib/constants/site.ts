@@ -13,6 +13,7 @@ export const eclipseUrl = (process.env.NEXT_PUBLIC_ECLIPSE_URL || "https://eclip
 export const portfolioSite = {
   title: "Naomi Portfolio",
   author: "Naomi",
+  headerName: "松尾 直実",
   themeColor: "#FFFFFF", // ブラウザの枠の色。globals.css の white と同じ値
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
@@ -46,6 +47,7 @@ export const navigationItems = [
 // 作品「ECLIPSE」の、言語によらない情報
 export const eclipseWork = {
   name: "ECLIPSE",
+  githubUrl: "https://github.com/naonaonaomi/eclipse",
   subtitle: "Ghost Awakening",
   year: "2026",
   stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],

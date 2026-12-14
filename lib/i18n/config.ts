@@ -14,9 +14,6 @@ export type LocaleMeta = {
 export const localeMeta = {
   en:        { label: "English",  short: "EN",      eclipse: "en-US" },
   ja:        { label: "日本語",    short: "JA",      eclipse: "ja" },
-  ko:        { label: "한국어",    short: "KO",      eclipse: "ko" },
-  "zh-Hans": { label: "简体中文",  short: "ZH-HANS", eclipse: "zh-Hans" },
-  "zh-Hant": { label: "繁體中文",  short: "ZH-HANT", eclipse: "zh-Hant" },
 } as const satisfies Record<string, LocaleMeta>;
 
 // 対応ロケールの型

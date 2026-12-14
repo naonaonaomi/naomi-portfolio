@@ -1,3 +1,5 @@
+// 言語ごとのページに共通するヘッダー、フッター、サイト情報
+
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import PortfolioHeader from "@/components/Header";
@@ -22,12 +24,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!isLocale(lang)) return {};
 
-  const dict = await getDictionary(lang);
+  const { common } = await getDictionary(lang);
 
   return {
     metadataBase: new URL(siteUrl),
     title: { default: portfolioSite.title, template: `%s | ${portfolioSite.title}` },
-    description: dict.common.description,
+    description: common.description,
     applicationName: portfolioSite.title,
     authors: [{ name: portfolioSite.author }],
     creator: portfolioSite.author,
@@ -43,7 +45,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-// ルートレイアウト。lang をロケールで切り替える
 export default async function PortfolioLayout({
   children,
   params,
@@ -52,7 +53,7 @@ export default async function PortfolioLayout({
 
   if (!isLocale(lang)) notFound();
 
-  const dict = await getDictionary(lang);
+  const { common } = await getDictionary(lang);
   const home = `${siteUrl}${localePath(lang, homePath)}`;
 
   // 検索エンジンに伝える、サイトと作者の情報
@@ -64,7 +65,7 @@ export default async function PortfolioLayout({
         "@id": `${home}#website`,
         url: home,
         name: portfolioSite.title,
-        description: dict.common.description,
+        description: common.description,
         inLanguage: lang,
         author: { "@id": `${siteUrl}/#person` },
       },
@@ -91,10 +92,10 @@ export default async function PortfolioLayout({
         />
         <PortfolioHeader
           locale={lang}
-          dict={{ common: dict.common }}
+          dict={{ common }}
         />
         <main className="flex-1">{children}</main>
-        <PortfolioFooter dict={{ common: dict.common }} />
+        <PortfolioFooter dict={{ common }} />
       </body>
     </html>
   );

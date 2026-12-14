@@ -1,6 +1,3 @@
-import NotFoundScreen from "@/components/NotFoundScreen";
+// 言語に合わせた404ページ
 
-// 404ページ
-export default function NotFound() {
-  return <NotFoundScreen />;
-}
+export { default } from "@/components/NotFoundScreen";

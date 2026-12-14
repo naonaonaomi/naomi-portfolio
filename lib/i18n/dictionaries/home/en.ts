@@ -12,9 +12,8 @@ const messages: HomeMessages = {
       stack: "Stack",
     },
     notes: [
-      { term: "Concept", body: "Notes will be written here." },
-      { term: "Design", body: "Notes will be written here." },
-      { term: "Implementation", body: "Notes will be written here." },
+      { term: "Project Overview", body: "Notes will be written here." },
+      { term: "Project Intent", body: "Notes will be written here." },
     ],
   },
   profile: [

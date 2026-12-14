@@ -32,30 +32,6 @@ const loaders: Record<Locale, () => Promise<Dictionary>> = {
     ]);
     return { common, home, status };
   },
-  ko: async () => {
-    const [common, home, status] = await Promise.all([
-      import("./dictionaries/common/ko").then((m) => m.default),
-      import("./dictionaries/home/ko").then((m) => m.default),
-      import("./dictionaries/status/ko").then((m) => m.default),
-    ]);
-    return { common, home, status };
-  },
-  "zh-Hans": async () => {
-    const [common, home, status] = await Promise.all([
-      import("./dictionaries/common/zh-Hans").then((m) => m.default),
-      import("./dictionaries/home/zh-Hans").then((m) => m.default),
-      import("./dictionaries/status/zh-Hans").then((m) => m.default),
-    ]);
-    return { common, home, status };
-  },
-  "zh-Hant": async () => {
-    const [common, home, status] = await Promise.all([
-      import("./dictionaries/common/zh-Hant").then((m) => m.default),
-      import("./dictionaries/home/zh-Hant").then((m) => m.default),
-      import("./dictionaries/status/zh-Hant").then((m) => m.default),
-    ]);
-    return { common, home, status };
-  },
 };
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

@@ -15,15 +15,16 @@ export async function GET(_request: Request, { params }: RouteContext<"/[lang]/m
   const { lang } = await params;
   if (!isLocale(lang)) return new Response(null, { status: 404 });
 
-  const dict = await getDictionary(lang);
+  const { common } = await getDictionary(lang);
+  const home = localePath(lang, homePath);
 
   const manifest: MetadataRoute.Manifest = {
     name: portfolioSite.title,
     short_name: portfolioSite.author,
-    description: dict.common.description,
+    description: common.description,
     lang,
-    start_url: localePath(lang, homePath),
-    scope: localePath(lang, homePath),
+    start_url: home,
+    scope: home,
     display: "browser",
     background_color: portfolioSite.themeColor,
     theme_color: portfolioSite.themeColor,

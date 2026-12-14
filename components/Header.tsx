@@ -29,7 +29,7 @@ export default function PortfolioHeader({ locale, dict }: {
             sizes="(min-width: 761px) 2vw, 8vw"
             className="h-[7.69vw] w-[7.69vw] flex-none rounded-full border border-black/10 desktop:h-[max(22px,2.08vw)] desktop:w-[max(22px,2.08vw)]"
           />
-          <span className="font-bold text-[5.64vw] leading-[1] tracking-[-.02em] desktop:text-[max(16px,1.56vw)]">{portfolioSite.author}</span>
+          <span className="font-bold text-[5.64vw] leading-[1] tracking-[-.02em] desktop:text-[max(16px,1.56vw)]">{portfolioSite.headerName}</span>
         </Link>
 
         {/* ナビゲーション */}

@@ -11,12 +11,9 @@ import { homePath, portfolioSite } from "@/lib/constants/site";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import en from "@/lib/i18n/dictionaries/status/en";
 import ja, { type StatusMessages } from "@/lib/i18n/dictionaries/status/ja";
-import ko from "@/lib/i18n/dictionaries/status/ko";
-import zhHans from "@/lib/i18n/dictionaries/status/zh-Hans";
-import zhHant from "@/lib/i18n/dictionaries/status/zh-Hant";
 
 // 言語ごとの文章
-const messages: Record<Locale, StatusMessages> = { en, ja, ko, "zh-Hans": zhHans, "zh-Hant": zhHant };
+const messages: Record<Locale, StatusMessages> = { en, ja };
 
 export default function NotFoundScreen({ showSiteName = false }: {
   showSiteName?: boolean; // サイト名を出すか。ヘッダーのないページで渡す
