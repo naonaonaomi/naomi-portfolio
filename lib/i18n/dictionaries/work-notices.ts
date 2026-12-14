@@ -2,7 +2,7 @@ import type { Locale } from "../config";
 
 export type WorkNotice = {
   text: string;
-  mark?: string;   // text の中で赤字にする言葉
+  mark?: string;   // text の中で太字にする言葉
   large?: boolean; // text を大きく出すか
   note?: string;   // 後ろに小さく添える補足
 };

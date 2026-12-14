@@ -1,12 +1,13 @@
 import Image from "next/image";
+import { FaGithub } from "react-icons/fa";
+import NoteBox from "@/components/home/NoteBox";
 import SectionHeading from "@/components/home/SectionHeading";
-import WorkNotes from "@/components/home/WorkNotes";
 import { eclipseThumbnail, eclipseUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
 import { localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { workNotices, workNoticesTitle, type WorkNotice } from "@/lib/i18n/dictionaries/work-notices";
 
-// 注意書きを、赤字にする言葉の前、その言葉、後ろの3つに分ける
+// 注意書きを、太字にする言葉の前、その言葉、後ろの3つに分ける
 function splitByMark({ text, mark }: WorkNotice) {
   const start = mark ? text.indexOf(mark) : -1;
   if (!mark || start < 0) return [text];
@@ -22,8 +23,8 @@ export default function Works({ locale, dict }: {
   const { work } = dict.home;
   const href = `${eclipseUrl}/${localeMeta[locale].eclipse}`;
 
-  // 制作情報
-  const facts = [
+  // 制作情報。href があればリンクにする
+  const facts: { term: string; value: string; href?: string }[] = [
     { term: work.meta.period, value: work.meta.periodValue },
     { term: work.meta.role, value: work.meta.roleValue },
     { term: work.meta.tools, value: eclipseWork.tools.join(" / ") },
@@ -63,49 +64,73 @@ export default function Works({ locale, dict }: {
 
           <div className="mt-[8.21vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0 desktop:pl-[2.08vw]">
             {/* 注意書き */}
-            <h3
-              id="work-notices-title"
-              className="relative -mb-px flex min-h-[44px] w-fit items-center border border-black/20 border-b-pink bg-pink px-[6.15vw] text-[3.85vw] font-semibold
-                desktop:px-[2.08vw] desktop:text-[max(13px,1.04vw)]"
-            >
-              {workNoticesTitle[locale]}
-            </h3>
-            <div
-              className="space-y-[5.13vw] border border-black/20 bg-pink px-[6.41vw] py-[5.13vw] text-[3.59vw] leading-[1.8] font-semibold
-                desktop:space-y-[1.67vw] desktop:px-[2.08vw] desktop:py-[1.67vw] desktop:text-[max(12px,.94vw)]"
-              role="note"
-              aria-labelledby="work-notices-title"
-            >
-              {workNotices[locale].map((notice) => (
-                <p
-                  key={notice.text}
-                  className={`whitespace-pre-line ${notice.large ? "text-[4.62vw] leading-[1.6] desktop:text-[max(15px,1.25vw)]" : ""}`}
-                >
-                  {splitByMark(notice).map((part, index) => (
-                    index === 1 ? (
-                      <strong
-                        key={index}
-                        className="font-extrabold text-red"
-                      >
-                        {part}
-                      </strong>
-                    ) : part
-                  ))}
-                  {notice.note && (
-                    <span className="block text-[3.08vw] leading-[1.8] font-normal text-gray desktop:text-[max(10px,.73vw)]">{notice.note}</span>
-                  )}
-                </p>
-              ))}
-            </div>
-
+            <NoteBox title={workNoticesTitle[locale]}>
+              <div className="space-y-[5.13vw] text-[3.59vw] leading-[1.8] font-semibold desktop:space-y-[1.67vw] desktop:text-[max(12px,.94vw)]">
+                {workNotices[locale].map((notice) => (
+                  <p
+                    key={notice.text}
+                    className={`whitespace-pre-line ${notice.large ? "text-[4.62vw] leading-[1.6] desktop:text-[max(15px,1.25vw)]" : ""}`}
+                  >
+                    {splitByMark(notice).map((part, index) => (
+                      index === 1 ? (
+                        <strong
+                          key={index}
+                          className="font-extrabold"
+                        >
+                          {part}
+                        </strong>
+                      ) : part
+                    ))}
+                    {notice.note && (
+                      <span className="block text-[3.08vw] leading-[1.8] font-normal text-gray desktop:text-[max(10px,.73vw)]">{notice.note}</span>
+                    )}
+                  </p>
+                ))}
+              </div>
+            </NoteBox>
           </div>
         </div>
 
         {/* 作品解説 */}
-        <WorkNotes
-          notes={work.notes}
-          facts={facts}
-        />
+        <div className="mt-[12.31vw] space-y-[8.21vw] desktop:mt-[5vw] desktop:space-y-[2.5vw]">
+          {work.notes.map((note, index) => (
+            <NoteBox
+              key={note.term}
+              title={note.term}
+            >
+              {index === 0 ? (
+                <dl className="grid gap-[2.05vw] desktop:gap-[.63vw]">
+                  {facts.map((fact) => (
+                    <div
+                      key={fact.term}
+                      className="flex gap-[4.1vw] text-[3.59vw] leading-[1.6] desktop:gap-[1.25vw] desktop:text-[1.04vw]"
+                    >
+                      <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
+                      <dd className="min-w-0 break-words">
+                        {fact.href ? (
+                          <a
+                            className="inline-flex items-center gap-[2.05vw] underline underline-offset-[.3em] hover:text-gray desktop:gap-[.52vw]"
+                            href={fact.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <FaGithub
+                              className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
+                              aria-hidden="true"
+                            />
+                            {fact.value}
+                          </a>
+                        ) : fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p>{note.body}</p>
+              )}
+            </NoteBox>
+          ))}
+        </div>
       </article>
     </section>
   );
