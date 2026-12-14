@@ -14,10 +14,8 @@ const messages: HomeMessages = {
       tools: "Tools",
       stack: "Stack",
     },
-    notes: [
-      { term: "Overview", body: "Notes will be written here." },
-      { term: "Documents", body: "Notes will be written here." },
-    ],
+    overview: "Overview",
+    documents: "Documents",
   },
   profile: [
     { heading: "Profile", body: "A self-introduction will be written here." },

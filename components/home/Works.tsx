@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
+import DocumentTabs from "@/components/home/DocumentTabs";
 import NoteBox from "@/components/home/NoteBox";
 import SectionHeading from "@/components/home/SectionHeading";
 import { eclipseThumbnail, eclipseUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
 import { localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { workNotices, workNoticesTitle, type WorkNotice } from "@/lib/i18n/dictionaries/work-notices";
+import { getWorkDocuments } from "@/lib/utils/documents";
 
 // 注意書きを、太字にする言葉の前、その言葉、後ろの3つに分ける
 function splitByMark({ text, mark }: WorkNotice) {
@@ -62,14 +64,14 @@ export default function Works({ locale, dict }: {
             />
           </a>
 
-          <div className="mt-[8.21vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0 desktop:pl-[2.08vw]">
+          <div className="mt-[10.26vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0">
             {/* 注意書き */}
             <NoteBox title={workNoticesTitle[locale]}>
-              <div className="space-y-[5.13vw] text-[3.59vw] leading-[1.8] font-semibold desktop:space-y-[1.67vw] desktop:text-[max(12px,.94vw)]">
+              <div className="space-y-[4.1vw] desktop:space-y-[1.25vw]">
                 {workNotices[locale].map((notice) => (
                   <p
                     key={notice.text}
-                    className={`whitespace-pre-line ${notice.large ? "text-[4.62vw] leading-[1.6] desktop:text-[max(15px,1.25vw)]" : ""}`}
+                    className={`whitespace-pre-line ${notice.large ? "text-[4.1vw] leading-[1.6] font-bold desktop:text-[max(14px,1.04vw)]" : ""}`}
                   >
                     {splitByMark(notice).map((part, index) => (
                       index === 1 ? (
@@ -82,7 +84,7 @@ export default function Works({ locale, dict }: {
                       ) : part
                     ))}
                     {notice.note && (
-                      <span className="block text-[3.08vw] leading-[1.8] font-normal text-gray desktop:text-[max(10px,.73vw)]">{notice.note}</span>
+                      <span className="mt-[1.03vw] block text-[3.08vw] leading-[1.8] font-normal text-gray desktop:mt-[.31vw] desktop:text-[max(10px,.73vw)]">{notice.note}</span>
                     )}
                   </p>
                 ))}
@@ -92,44 +94,44 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* 作品解説 */}
-        <div className="mt-[12.31vw] space-y-[8.21vw] desktop:mt-[5vw] desktop:space-y-[2.5vw]">
-          {work.notes.map((note, index) => (
-            <NoteBox
-              key={note.term}
-              title={note.term}
-            >
-              {index === 0 ? (
-                <dl className="grid gap-[2.05vw] desktop:gap-[.63vw]">
-                  {facts.map((fact) => (
-                    <div
-                      key={fact.term}
-                      className="flex gap-[4.1vw] text-[3.59vw] leading-[1.6] desktop:gap-[1.25vw] desktop:text-[1.04vw]"
-                    >
-                      <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
-                      <dd className="min-w-0 break-words">
-                        {fact.href ? (
-                          <a
-                            className="inline-flex items-center gap-[2.05vw] underline underline-offset-[.3em] hover:text-gray desktop:gap-[.52vw]"
-                            href={fact.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <FaGithub
-                              className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
-                              aria-hidden="true"
-                            />
-                            {fact.value}
-                          </a>
-                        ) : fact.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <p>{note.body}</p>
-              )}
-            </NoteBox>
-          ))}
+        <div className="mt-[10.26vw] space-y-[10.26vw] desktop:mt-[3.75vw] desktop:space-y-[2.92vw]">
+          {/* 概要 */}
+          <NoteBox title={work.overview}>
+            <dl className="grid gap-[2.05vw] desktop:gap-[.63vw]">
+              {facts.map((fact) => (
+                <div
+                  key={fact.term}
+                  className="flex gap-[4.1vw] leading-[1.6] desktop:gap-[1.25vw]"
+                >
+                  <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
+                  <dd className="min-w-0 break-words">
+                    {fact.href ? (
+                      <a
+                        className="inline-flex items-center gap-[2.05vw] underline underline-offset-[.3em] hover:text-gray desktop:gap-[.52vw]"
+                        href={fact.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FaGithub
+                          className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
+                          aria-hidden="true"
+                        />
+                        {fact.value}
+                      </a>
+                    ) : fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </NoteBox>
+
+          {/* ドキュメント */}
+          <NoteBox title={work.documents}>
+            <DocumentTabs
+              documents={getWorkDocuments()}
+              label={work.documents}
+            />
+          </NoteBox>
         </div>
       </article>
     </section>

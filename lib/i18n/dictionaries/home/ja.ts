@@ -15,10 +15,8 @@ const messages = {
       tools: "使用ツール",
       stack: "使用技術",
     },
-    notes: [
-      { term: "概要", body: "ここに解説を書きます。" },
-      { term: "ドキュメント", body: "ここに解説を書きます。" },
-    ],
+    overview: "概要",
+    documents: "ドキュメント",
   },
   // プロフィールの項目
   profile: [
