@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import LanguageMenu from "@/components/header/LanguageMenu";
-import { homePath, navigationItems, portfolioSite } from "@/lib/constants/site";
+import { homePath, portfolioSite } from "@/lib/constants/site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -14,7 +14,7 @@ export default function PortfolioHeader({ locale, dict }: {
 
   return (
     <header className="fixed top-0 right-0 left-0 z-[50] border-b border-black/10 bg-white/80 backdrop-blur-[12px]">
-      <div className="flex h-[14.36vw] min-h-[44px] items-center gap-[4.1vw] px-[var(--gutter)] desktop:h-[4.17vw] desktop:gap-[2.5vw]">
+      <div className="flex h-[14.36vw] min-h-[44px] items-center justify-between gap-[4.1vw] px-[var(--gutter)] desktop:h-[4.17vw] desktop:gap-[2.5vw]">
         {/* サイト名 */}
         <Link
           className="flex min-h-[44px] items-center gap-[2.05vw] desktop:gap-[.63vw]"
@@ -31,22 +31,6 @@ export default function PortfolioHeader({ locale, dict }: {
           />
           <span className="font-bold text-[5.64vw] leading-[1] tracking-[-.02em] desktop:text-[max(16px,1.56vw)]">{portfolioSite.headerName}</span>
         </Link>
-
-        {/* ナビゲーション */}
-        <nav
-          className="ml-auto flex items-center gap-[4.1vw] desktop:gap-[2.5vw]"
-          aria-label={dict.common.mainNav}
-        >
-          {navigationItems.map((item) => (
-            <Link
-              key={item.id}
-              className="flex min-h-[44px] items-center text-[2.82vw] tracking-[.14em] uppercase transition-colors duration-200 hover:text-gray motion-reduce:transition-none desktop:text-[max(10px,.73vw)]"
-              href={`${home}#${item.id}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
 
         <LanguageMenu
           locale={locale}

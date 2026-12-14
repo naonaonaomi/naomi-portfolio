@@ -38,17 +38,11 @@ export const eclipseThumbnail = {
   height: 900,
 } as const;
 
-// ヘッダーとフッターのナビゲーション項目。id は移動先のセクションの id
-export const navigationItems = [
-  { label: "Works", id: "works" },
-  { label: "Profile", id: "profile" },
-] as const;
-
 // 作品「ECLIPSE」の、言語によらない情報
 export const eclipseWork = {
   name: "ECLIPSE",
   githubUrl: "https://github.com/naonaonaomi/eclipse",
   subtitle: "Ghost Awakening",
-  year: "2026",
-  stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  tools: ["CLIP STUDIO PAINT"],
+  stack: ["Next.js", "Tailwind CSS", "CSS"],
 } as const;

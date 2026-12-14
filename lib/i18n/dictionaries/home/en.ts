@@ -7,14 +7,16 @@ const messages: HomeMessages = {
     description: "An official information hub for a game with a fully original IP.",
     visit: "Visit site",
     meta: {
-      year: "Year",
+      period: "Period",
+      periodValue: "July–December 2026 (approx. 200 hours)",
       role: "Role",
-      roleValue: "Design & Implementation",
+      roleValue: "Planning, Information Architecture, Design, Coding",
+      tools: "Tools",
       stack: "Stack",
     },
     notes: [
-      { term: "Project Overview", body: "Notes will be written here." },
-      { term: "Project Intent", body: "Notes will be written here." },
+      { term: "Overview", body: "Notes will be written here." },
+      { term: "Documents", body: "Notes will be written here." },
     ],
   },
   profile: [
