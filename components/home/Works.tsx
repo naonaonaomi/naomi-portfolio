@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
-import { MdWarningAmber } from "react-icons/md";
+import { MdOutlineKeyboardArrowRight, MdWarningAmber } from "react-icons/md";
 import DocumentTabs from "@/components/home/DocumentTabs";
 import { eclipseThumbnail, eclipseUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
 import { localeMeta, type Locale } from "@/lib/i18n/config";
@@ -42,7 +42,7 @@ export default function Works({ locale, dict }: {
     >
       <h1 className="sr-only">{portfolioSite.title}</h1>
 
-      <h2 className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.14em] uppercase desktop:text-[max(18px,1.46vw)]">{title}</h2>
+      <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[max(18px,1.46vw)] desktop:tracking-[.14em]">{title}</h2>
 
       <article className="mt-[6.15vw] desktop:mt-[2.5vw]">
         <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[1.67vw]">
@@ -62,6 +62,20 @@ export default function Works({ locale, dict }: {
               sizes="(min-width: 761px) 40vw, 90vw"
               priority
               className="aspect-video w-full object-cover"
+            />
+          </a>
+
+          {/* サイトへのボタン */}
+          <a
+            className="mt-[4.1vw] flex min-h-[44px] items-center justify-center gap-[1.03vw] rounded-[2.05vw] bg-black text-[3.85vw] font-semibold tracking-[.08em] text-white desktop:hidden"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {work.visit}
+            <MdOutlineKeyboardArrowRight
+              className="h-[5.13vw] w-[5.13vw] flex-none"
+              aria-hidden="true"
             />
           </a>
 
@@ -106,17 +120,17 @@ export default function Works({ locale, dict }: {
                 </p>
               ))}
 
-              <dl className="mt-[4.1vw] grid gap-[2.05vw] desktop:mt-[1.25vw] desktop:gap-[.63vw]">
+              <dl className="mt-[4.1vw] grid gap-[3.08vw] desktop:mt-[1.25vw] desktop:gap-[.63vw]">
                 {facts.map((fact) => (
                   <div
                     key={fact.term}
-                    className="flex gap-[4.1vw] leading-[1.6] desktop:gap-[1.25vw]"
+                    className="leading-[1.6] desktop:flex desktop:gap-[1.25vw]"
                   >
-                    <dt className="w-[22.56vw] flex-none text-gray desktop:w-[6.25vw]">{fact.term}</dt>
-                    <dd className="min-w-0 break-words">
+                    <dt className="text-[3.08vw] text-gray desktop:w-[max(6.25vw,4.5em)] desktop:flex-none desktop:text-[length:inherit]">{fact.term}</dt>
+                    <dd className="min-w-0 wrap-anywhere">
                       {fact.href ? (
                         <a
-                          className="inline-flex items-center gap-[2.05vw] underline underline-offset-[.3em] hover:text-gray desktop:gap-[.52vw]"
+                          className="inline-flex min-h-[44px] items-center gap-[2.05vw] underline underline-offset-[.3em] hover:text-gray desktop:min-h-0 desktop:gap-[.52vw]"
                           href={fact.href}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -137,7 +151,7 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* ドキュメント */}
-        <div className="mt-[12.31vw] text-[3.59vw] leading-[1.8] desktop:mt-[5vw] desktop:text-[max(12px,.83vw)]">
+        <div className="mt-[12.31vw] text-[3.85vw] leading-[1.8] desktop:mt-[5vw] desktop:text-[max(12px,.83vw)]">
           <DocumentTabs
             documents={workDocuments}
             label={work.documents}
