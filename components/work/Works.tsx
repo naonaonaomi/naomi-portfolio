@@ -36,7 +36,6 @@ export default function Works({ locale, dict }: {
             <Overview
               locale={locale}
               dict={dict}
-              href={href}
             />
           </div>
         </div>
