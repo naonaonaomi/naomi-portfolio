@@ -1,18 +1,18 @@
-import type { WorkDocument } from "./types";
+import type { SitePart, WorkDocument } from "./types";
 
 // 「サイト概要」のタブ
-const tab: WorkDocument = {
+const tab: WorkDocument<SitePart> = {
   name: "サイト概要",
   topics: [
     {
       label: "ページ構成",
       parts: [
         {
-          kind: "list",
+          kind: "pages",
           items: [
-            "TOPページ（HERO / NEWS / SYSTEM / MOVIE / ABOUT / CHARACTERS / PRODUCTS）",
-            "製品ページ",
-            "404・エラー画面",
+            { name: "TOPページ", sections: ["HERO", "NEWS", "SYSTEM", "MOVIE", "ABOUT", "CHARACTERS", "PRODUCTS"] },
+            { name: "製品ページ" },
+            { name: "404・エラー画面" },
           ],
         },
       ],
@@ -20,7 +20,13 @@ const tab: WorkDocument = {
     {
       label: "多言語対応",
       parts: [
-        { kind: "text", lines: ["13言語、16の地域設定に対応。"] },
+        {
+          kind: "stats",
+          items: [
+            { value: "13", unit: "言語" },
+            { value: "16", unit: "地域設定" },
+          ],
+        },
         {
           kind: "list",
           items: [
@@ -31,50 +37,44 @@ const tab: WorkDocument = {
       ],
     },
     {
-      label: "レスポンシブ",
+      label: "実装の工夫",
       parts: [
         {
-          kind: "list",
+          kind: "features",
           items: [
-            "スマホ基準で、761px以上はPC表示",
-            "文字や余白は画面幅に比例させる",
-          ],
-        },
-      ],
-    },
-    {
-      label: "表示速度",
-      parts: [
-        {
-          kind: "list",
-          items: [
-            "和文などのフォントは、ビルド前に使用文字だけのフォントを自動作成",
-            "画像は対応ブラウザにAVIF / WebPで配信",
-          ],
-        },
-      ],
-    },
-    {
-      label: "アクセシビリティ",
-      parts: [
-        {
-          kind: "list",
-          items: [
-            "OSで「動きを減らす」を設定している場合は、アニメーションを止める",
-            "メニューやビューアーは、Escapeキーでも閉じられる",
-            "画像の代替テキストも、言語ごとに翻訳している",
-          ],
-        },
-      ],
-    },
-    {
-      label: "検索・SNS対応",
-      parts: [
-        {
-          kind: "list",
-          items: [
-            "ページごとに、正規URLと各言語版のURLを検索エンジンへ伝える",
-            "SNSの共有カード（OGP）、サイトマップ、robots.txt、言語別のWebアプリマニフェストを用意",
+            {
+              icon: "responsive",
+              title: "レスポンシブ",
+              points: [
+                "スマホ基準で、761px以上はPC表示",
+                "文字や余白は画面幅に比例させる",
+              ],
+            },
+            {
+              icon: "speed",
+              title: "表示速度",
+              points: [
+                "和文などのフォントは、ビルド前に使用文字だけのフォントを自動作成",
+                "画像は対応ブラウザにAVIF / WebPで配信",
+              ],
+            },
+            {
+              icon: "accessibility",
+              title: "アクセシビリティ",
+              points: [
+                "OSで「動きを減らす」を設定している場合は、アニメーションを止める",
+                "メニューやビューアーは、Escapeキーでも閉じられる",
+                "画像の代替テキストも、言語ごとに翻訳している",
+              ],
+            },
+            {
+              icon: "search",
+              title: "検索・SNS対応",
+              points: [
+                "ページごとに、正規URLと各言語版のURLを検索エンジンへ伝える",
+                "SNSの共有カード（OGP）、サイトマップ、robots.txt、言語別のWebアプリマニフェストを用意",
+              ],
+            },
           ],
         },
       ],

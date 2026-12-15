@@ -39,6 +39,16 @@ export type DesignPart =
   | { kind: "colors"; items: ColorSample[] } // 色見本
   | { kind: "fonts"; items: FontSample[] };  // 書体見本
 
+// 「実装の工夫」のカードに付けるアイコンの名前
+export type FeatureIcon = "responsive" | "speed" | "accessibility" | "search";
+
+// 「サイト概要」のタブで使える本文
+export type SitePart =
+  | BasicPart
+  | { kind: "pages"; items: { name: string; sections?: string[] }[] }  // ページの一覧。sections はページ内の区切り
+  | { kind: "stats"; items: { value: string; unit: string }[] }        // 大きく出す数字と、その単位
+  | { kind: "features"; items: { icon: FeatureIcon; title: string; points: string[] }[] }; // 見出し付きの箇条書きを並べたカード
+
 // 小見出しと、その下の本文
 export type DocumentTopic<Part = BasicPart> = {
   label: string;

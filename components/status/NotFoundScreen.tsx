@@ -36,11 +36,11 @@ export default function NotFoundScreen({ showSiteName = false }: {
   }, [label]);
 
   return (
-    <div className="relative px-[var(--gutter)] pt-[22.56vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">
+    <div className="relative px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">
       {/* サイト名 */}
       {showSiteName && (
         <Link
-          className="absolute top-0 left-[var(--gutter)] flex h-[14.36vw] min-h-[44px] items-center gap-[2.05vw] desktop:h-[4.17vw] desktop:gap-[.63vw]"
+          className="absolute top-0 left-[var(--gutter)] flex h-[11.28vw] min-h-[44px] items-center gap-[1.54vw] desktop:h-[4.17vw] desktop:gap-[.63vw]"
           href={home}
         >
           <Image
@@ -49,7 +49,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
             width={192}
             height={192}
             unoptimized
-            className="h-[7.69vw] w-[7.69vw] flex-none rounded-full border border-black/10 desktop:h-[max(22px,2.08vw)] desktop:w-[max(22px,2.08vw)]"
+            className="h-[6.15vw] w-[6.15vw] flex-none rounded-full border border-black/10 desktop:h-[max(22px,2.08vw)] desktop:w-[max(22px,2.08vw)]"
           />
           <span className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[max(10px,.73vw)]">{portfolioSite.title}</span>
         </Link>

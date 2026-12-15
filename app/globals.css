@@ -44,7 +44,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 14.36vw;
+    scroll-padding-top: 11.28vw;
 
     @media(min-width:761px) {
       scroll-padding-top: 4.17vw;

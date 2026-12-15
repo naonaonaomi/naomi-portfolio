@@ -14,10 +14,10 @@ export default function PortfolioHeader({ locale, dict }: {
 
   return (
     <header className="fixed top-0 right-0 left-0 z-[50] border-b border-black/10 bg-white/80 backdrop-blur-[12px]">
-      <div className="flex h-[14.36vw] min-h-[44px] items-center justify-between gap-[4.1vw] px-[var(--gutter)] desktop:h-[4.17vw] desktop:gap-[2.5vw]">
+      <div className="flex h-[11.28vw] min-h-[44px] items-center justify-between gap-[4.1vw] px-[var(--gutter)] desktop:h-[4.17vw] desktop:gap-[2.5vw]">
         {/* サイト名 */}
         <Link
-          className="flex min-h-[44px] items-center gap-[2.05vw] desktop:gap-[.63vw]"
+          className="flex min-h-[44px] items-center gap-[1.54vw] desktop:gap-[.63vw]"
           href={home}
           aria-label={portfolioSite.title}
         >
@@ -27,9 +27,9 @@ export default function PortfolioHeader({ locale, dict }: {
             width={192}
             height={192}
             sizes="(min-width: 761px) 2vw, 8vw"
-            className="h-[7.69vw] w-[7.69vw] flex-none rounded-full border border-black/10 desktop:h-[max(22px,2.08vw)] desktop:w-[max(22px,2.08vw)]"
+            className="h-[6.15vw] w-[6.15vw] flex-none rounded-full border border-black/10 desktop:h-[max(22px,2.08vw)] desktop:w-[max(22px,2.08vw)]"
           />
-          <span className="font-bold text-[5.64vw] leading-[1] tracking-[-.02em] desktop:text-[max(16px,1.56vw)]">{portfolioSite.headerName}</span>
+          <span className="font-bold text-[4.62vw] leading-[1] tracking-[-.02em] desktop:text-[max(16px,1.56vw)]">{portfolioSite.headerName}</span>
         </Link>
 
         <LanguageMenu
