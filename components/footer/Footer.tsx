@@ -7,7 +7,7 @@ export default function PortfolioFooter({ dict }: {
   dict: Pick<Dictionary, "common">;
 }) {
   return (
-    <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[3.08vw] text-white desktop:py-[.83vw]">
+    <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
       <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[max(10px,.73vw)]">© 2026 {portfolioSite.author}</p>
 
       {/* ページの先頭へ戻るボタン */}

@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import { MdOutlineKeyboardArrowRight, MdWarningAmber } from "react-icons/md";
-import DocumentTabs from "@/components/home/DocumentTabs";
+import Documents from "@/components/home/documents/Documents";
 import { eclipseThumbnail, eclipseUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
 import { localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { workNotices, type WorkNotice } from "@/lib/i18n/dictionaries/work-notices";
-import { workDocuments } from "@/lib/i18n/dictionaries/work-documents";
 
 // 注意書きを、太字にする言葉の前、その言葉、後ろの3つに分ける
 function splitByMark({ text, mark }: WorkNotice) {
@@ -38,14 +37,14 @@ export default function Works({ locale, dict }: {
   return (
     <section
       id="works"
-      className="px-[var(--gutter)] pt-[22.56vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]"
+      className="px-[var(--gutter)] pt-[26.67vw] pb-[24.62vw] desktop:pt-[9.38vw] desktop:pb-[9.38vw]"
     >
       <h1 className="sr-only">{portfolioSite.title}</h1>
 
       <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[max(18px,1.46vw)] desktop:tracking-[.14em]">{title}</h2>
 
-      <article className="mt-[6.15vw] desktop:mt-[2.5vw]">
-        <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[1.67vw]">
+      <article className="mt-[8.21vw] desktop:mt-[3.33vw]">
+        <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[2.5vw]">
           {/* スクリーンショット */}
           <a
             className="block overflow-hidden rounded-[2.05vw] border border-black/20 transition-opacity duration-200 hover:opacity-80 motion-reduce:transition-none desktop:col-span-7 desktop:rounded-[.63vw]"
@@ -79,11 +78,11 @@ export default function Works({ locale, dict }: {
             />
           </a>
 
-          <div className="mt-[10.26vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0">
+          <div className="mt-[12.31vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0">
             {/* 概要 */}
             <section
-              className="relative rounded-[2.05vw] border border-black/20 px-[5.13vw] pt-[7.18vw] pb-[5.13vw] text-[3.59vw] leading-[1.8]
-                desktop:rounded-[.63vw] desktop:px-[1.67vw] desktop:pt-[2.29vw] desktop:pb-[1.67vw] desktop:text-[max(12px,.83vw)]"
+              className="relative rounded-[2.05vw] border border-black/20 px-[6.15vw] pt-[9.23vw] pb-[7.18vw] text-[3.59vw] leading-[1.9]
+                desktop:rounded-[.63vw] desktop:px-[2.08vw] desktop:pt-[2.92vw] desktop:pb-[2.29vw] desktop:text-[max(12px,.83vw)]"
               aria-labelledby="works-overview-title"
             >
               {/* 見出し */}
@@ -99,7 +98,7 @@ export default function Works({ locale, dict }: {
               {workNotices[locale].map((notice) => (
                 <p
                   key={notice.text}
-                  className="flex gap-[1.54vw] leading-[1.6] whitespace-pre-line text-red desktop:gap-[.42vw]"
+                  className="flex gap-[1.54vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.42vw]"
                 >
                   <MdWarningAmber
                     className="mt-[.51vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.05vw] desktop:h-[1.25vw] desktop:w-[1.25vw]"
@@ -120,11 +119,11 @@ export default function Works({ locale, dict }: {
                 </p>
               ))}
 
-              <dl className="mt-[4.1vw] grid gap-[3.08vw] desktop:mt-[1.25vw] desktop:gap-[.63vw]">
+              <dl className="mt-[6.15vw] grid gap-[4.1vw] desktop:mt-[1.67vw] desktop:gap-[1.04vw]">
                 {facts.map((fact) => (
                   <div
                     key={fact.term}
-                    className="leading-[1.6] desktop:flex desktop:gap-[1.25vw]"
+                    className="leading-[1.8] desktop:flex desktop:gap-[1.25vw]"
                   >
                     <dt className="text-[3.08vw] text-gray desktop:w-[max(6.25vw,4.5em)] desktop:flex-none desktop:text-[length:inherit]">{fact.term}</dt>
                     <dd className="min-w-0 wrap-anywhere">
@@ -151,11 +150,8 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* ドキュメント */}
-        <div className="mt-[12.31vw] text-[3.85vw] leading-[1.8] desktop:mt-[5vw] desktop:text-[max(12px,.83vw)]">
-          <DocumentTabs
-            documents={workDocuments}
-            label={work.documents}
-          />
+        <div className="mt-[16.41vw] text-[3.85vw] leading-[2] desktop:mt-[6.67vw] desktop:text-[max(12px,.83vw)]">
+          <Documents label={work.documents} />
         </div>
       </article>
     </section>

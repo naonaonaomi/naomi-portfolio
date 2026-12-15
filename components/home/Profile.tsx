@@ -8,11 +8,11 @@ export default function Profile({ dict }: {
   return (
     <section
       id="profile"
-      className="px-[var(--gutter)] pb-[16.41vw] desktop:pb-[6.25vw]"
+      className="px-[var(--gutter)] pb-[24.62vw] desktop:pb-[9.38vw]"
     >
       <h2 className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.14em] uppercase desktop:text-[max(18px,1.46vw)]">Profile</h2>
 
-      <div className="mt-[8.21vw] desktop:mt-[2.5vw] desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[1.67vw]">
+      <div className="mt-[10.26vw] desktop:mt-[3.33vw] desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[2.5vw]">
         {/* 猫のいる窓 */}
         <div className="relative h-[30.51vw] w-[24.1vw] overflow-hidden rounded-t-[12.05vw] bg-gray/30 desktop:col-span-2 desktop:h-[12.19vw] desktop:w-[8.33vw] desktop:rounded-t-[4.17vw]">
           <Image
@@ -27,14 +27,14 @@ export default function Profile({ dict }: {
         </div>
 
         {/* プロフィールの項目 */}
-        <dl className="mt-[8.21vw] grid gap-[8.21vw] desktop:col-span-9 desktop:col-start-4 desktop:mt-0 desktop:gap-[2.5vw]">
+        <dl className="mt-[10.26vw] grid gap-[10.26vw] desktop:col-span-9 desktop:col-start-4 desktop:mt-0 desktop:gap-[3.33vw]">
           {dict.home.profile.map((item) => (
             <div
               key={item.heading}
-              className="desktop:flex desktop:gap-[1.67vw]"
+              className="desktop:flex desktop:gap-[2.5vw]"
             >
               <dt className="text-[4.1vw] leading-[1.6] font-semibold desktop:w-[14.58vw] desktop:flex-none desktop:text-[max(14px,1.25vw)]">{item.heading}</dt>
-              <dd className="mt-[2.05vw] text-[3.85vw] leading-[1.9] desktop:mt-0 desktop:text-[max(13px,1.04vw)]">{item.body}</dd>
+              <dd className="mt-[3.08vw] text-[3.85vw] leading-[2.1] desktop:mt-0 desktop:text-[max(13px,1.04vw)]">{item.body}</dd>
             </div>
           ))}
         </dl>
