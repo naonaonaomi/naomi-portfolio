@@ -1,5 +1,5 @@
-import BasicPart from "@/components/home/documents/BasicPart";
-import Topic from "@/components/home/documents/Topic";
+import BasicPart from "@/components/work/documents/common/BasicPart";
+import Topic from "@/components/work/documents/common/Topic";
 import designPoints from "@/lib/i18n/dictionaries/work-documents/4_design-points";
 
 // 「デザインの工夫」のタブの中身

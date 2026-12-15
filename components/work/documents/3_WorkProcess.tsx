@@ -1,5 +1,5 @@
-import BasicPart from "@/components/home/documents/BasicPart";
-import Topic from "@/components/home/documents/Topic";
+import BasicPart from "@/components/work/documents/common/BasicPart";
+import Topic from "@/components/work/documents/common/Topic";
 import workProcess from "@/lib/i18n/dictionaries/work-documents/3_process";
 
 // 「制作プロセス」のタブの中身

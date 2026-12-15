@@ -2,9 +2,9 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Profile from "@/components/home/Profile";
-import Works from "@/components/home/Works";
-import { homePath } from "@/lib/constants/site";
+import Profile from "@/components/profile/Profile";
+import Works from "@/components/work/Works";
+import { homePath, portfolioSite } from "@/lib/constants/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata } from "@/lib/utils/metadata";
@@ -28,6 +28,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <h1 className="sr-only">{portfolioSite.title}</h1>
+
       <Works
         locale={lang}
         dict={{ home }}

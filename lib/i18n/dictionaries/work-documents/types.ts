@@ -14,11 +14,15 @@ export type ColorSample = {
   reason: string; // この色を選んだ理由
 };
 
+// ターゲットのカードに付けるアイコンの名前
+export type PersonaIcon = "fan" | "newcomer";
+
 // 想定するユーザーの1件
 export type Persona = {
-  tag: string;     // メインターゲットなどの区分
-  name: string;    // どんな人か
-  needs: string[]; // その人が求めていること
+  icon: PersonaIcon; // 見出しに付けるアイコン
+  tag: string;       // メインターゲットなどの区分
+  name: string;      // どんな人か
+  needs: string[];   // その人が求めていること
 };
 
 // どのタブでも使える本文のひとかたまり
@@ -48,6 +52,11 @@ export type SitePart =
   | { kind: "pages"; items: { name: string; sections?: string[] }[] }  // ページの一覧。sections はページ内の区切り
   | { kind: "stats"; items: { value: string; unit: string }[] }        // 大きく出す数字と、その単位
   | { kind: "features"; items: { icon: FeatureIcon; title: string; points: string[] }[] }; // 見出し付きの箇条書きを並べたカード
+
+// 「ゲーム概要」のタブで使える本文
+export type GamePart =
+  | BasicPart
+  | { kind: "keywords"; items: string[] }; // 横に並べる短い言葉
 
 // 小見出しと、その下の本文
 export type DocumentTopic<Part = BasicPart> = {

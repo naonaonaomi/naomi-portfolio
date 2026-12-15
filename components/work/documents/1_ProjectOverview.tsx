@@ -1,7 +1,14 @@
-import BasicPart from "@/components/home/documents/BasicPart";
-import Topic from "@/components/home/documents/Topic";
+import { MdOutlinePersonAddAlt, MdOutlineSportsEsports } from "react-icons/md";
+import BasicPart from "@/components/work/documents/common/BasicPart";
+import Topic from "@/components/work/documents/common/Topic";
 import projectOverview from "@/lib/i18n/dictionaries/work-documents/1_project";
-import type { ProjectPart } from "@/lib/i18n/dictionaries/work-documents/types";
+import type { PersonaIcon, ProjectPart } from "@/lib/i18n/dictionaries/work-documents/types";
+
+// ターゲットのカードの見出しに付けるアイコン
+const personaIcons: Record<PersonaIcon, typeof MdOutlineSportsEsports> = {
+  fan:      MdOutlineSportsEsports,
+  newcomer: MdOutlinePersonAddAlt,
+};
 
 // 本文のひとかたまりを、種類に合わせた形で出す
 function ProjectPartView({ part }: {
@@ -36,23 +43,33 @@ function ProjectPartView({ part }: {
   if (part.kind === "personas") {
     return (
       <ul className="grid gap-[4.1vw] desktop:grid-cols-2 desktop:gap-[1.46vw]">
-        {part.items.map((item) => (
-          <li
-            key={item.tag}
-            className="overflow-hidden rounded-[2.05vw] border border-black/20 desktop:rounded-[.63vw]"
-          >
-            {/* 区分と、どんな人か */}
-            <div className="bg-gray/15 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:px-[1.25vw] desktop:py-[1.04vw]">
-              <p className="text-[3.08vw] font-semibold tracking-[.08em] text-gray desktop:text-[max(10px,.73vw)]">{item.tag}</p>
-              <p className="mt-[1.03vw] font-semibold desktop:mt-[.21vw]">{item.name}</p>
-            </div>
+        {part.items.map((item) => {
+          const Icon = personaIcons[item.icon];
 
-            {/* 求めていること */}
-            <div className="px-[4.1vw] py-[4.1vw] desktop:px-[1.25vw] desktop:py-[1.25vw]">
-              <BasicPart part={{ kind: "list", items: item.needs }} />
-            </div>
-          </li>
-        ))}
+          return (
+            <li
+              key={item.tag}
+              className="overflow-hidden rounded-[2.05vw] border border-black/20 desktop:rounded-[.63vw]"
+            >
+              {/* 区分と、どんな人か */}
+              <div className="flex items-center gap-[3.08vw] bg-gray/15 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:gap-[.83vw] desktop:px-[1.25vw] desktop:py-[1.04vw]">
+                <Icon
+                  className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[max(22px,1.88vw)] desktop:w-[max(22px,1.88vw)]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-[3.08vw] font-semibold tracking-[.08em] text-gray desktop:text-[max(10px,.73vw)]">{item.tag}</p>
+                  <p className="mt-[1.03vw] font-semibold desktop:mt-[.21vw]">{item.name}</p>
+                </div>
+              </div>
+
+              {/* 求めていること */}
+              <div className="px-[4.1vw] py-[4.1vw] desktop:px-[1.25vw] desktop:py-[1.25vw]">
+                <BasicPart part={{ kind: "list", items: item.needs }} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     );
   }

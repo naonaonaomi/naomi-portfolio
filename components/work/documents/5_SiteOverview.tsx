@@ -1,6 +1,6 @@
 import { MdOutlineAccessibilityNew, MdOutlineDevices, MdOutlineSpeed, MdOutlineTravelExplore } from "react-icons/md";
-import BasicPart from "@/components/home/documents/BasicPart";
-import Topic from "@/components/home/documents/Topic";
+import BasicPart from "@/components/work/documents/common/BasicPart";
+import Topic from "@/components/work/documents/common/Topic";
 import siteOverview from "@/lib/i18n/dictionaries/work-documents/5_site";
 import type { FeatureIcon, SitePart } from "@/lib/i18n/dictionaries/work-documents/types";
 
