@@ -69,6 +69,27 @@ export type GamePart =
   | BasicPart
   | { kind: "keywords"; items: string[] }; // 横に並べる短い言葉
 
+// 工程のカードに付けるアイコンの名前
+export type ProcessIcon = "brief" | "research" | "idea" | "draft" | "code";
+
+// 工程の説明のひとかたまり
+export type ProcessDetail =
+  | { card: { icon: ProcessIcon; name: string }; lines: string[] } // カード。name は見出し、lines は1要素が1行
+  | { badges: string[] };                                          // 横に並べる短い言葉
+
+// 制作の工程の1件
+export type ProcessStep = {
+  label: string;            // 01 などの番号
+  title: string;            // 工程の名前
+  details: ProcessDetail[]; // 説明
+};
+
+// 「制作プロセス」のタブの資料
+export type ProcessDocument = {
+  name: string; // タブに出す名前
+  steps: ProcessStep[];
+};
+
 // 小見出しと、その下の本文
 export type DocumentTopic<Part = BasicPart> = {
   label: string;
