@@ -21,7 +21,7 @@ function DesignPartView({ part }: {
         {part.items.map((item, index) => (
           <li
             key={index}
-            className="rounded-full border border-black/20 px-[4.1vw] py-[1.03vw] leading-[1.6] desktop:px-[1.25vw] desktop:py-[.31vw]"
+            className="rounded-full border border-black/20 bg-white px-[4.1vw] py-[1.03vw] leading-[1.6] desktop:px-[1.25vw] desktop:py-[.31vw]"
           >
             {item}
           </li>
@@ -39,7 +39,7 @@ function DesignPartView({ part }: {
         {part.items.map((item) => (
           <li
             key={item.code}
-            className="w-[51.28vw] flex-none snap-start overflow-hidden border-y border-s border-black/20 first:rounded-s-[2.05vw] last:rounded-e-[2.05vw] last:border-e
+            className="w-[51.28vw] flex-none snap-start overflow-hidden bg-white first:rounded-s-[2.05vw] last:rounded-e-[2.05vw]
               desktop:w-auto desktop:first:rounded-s-[.63vw] desktop:last:rounded-e-[.63vw]"
           >
             {/* 色見本と、その上のカラーコード */}
@@ -68,7 +68,7 @@ function DesignPartView({ part }: {
         {part.items.map((item, index) => (
           <li
             key={index}
-            className="flex w-[71.79vw] flex-none snap-start flex-col overflow-hidden rounded-[2.05vw] border border-black/20
+            className="flex w-[71.79vw] flex-none snap-start flex-col overflow-hidden rounded-[2.05vw] bg-white
               desktop:row-span-2 desktop:grid desktop:w-auto desktop:grid-rows-subgrid desktop:gap-y-0 desktop:rounded-[.63vw]"
           >
             {/* 書体の名前と使用箇所。名前はその書体で出す */}
@@ -81,7 +81,7 @@ function DesignPartView({ part }: {
                   {name.text}
                 </span>
               ))}
-              <span className="mt-[1.54vw] block text-gray desktop:mt-[.42vw]">{item.usage}</span>
+              <span className="mt-[1.54vw] block text-cyan desktop:mt-[.42vw]">{item.usage}</span>
             </span>
 
             {/* 選んだ理由 */}

@@ -31,7 +31,7 @@ export default function LanguageMenu({ locale, label }: {
       {/* 言語の一覧を開閉するボタン */}
       <button
         className="group flex min-h-[44px] items-center gap-[1.03vw] text-[2.82vw] tracking-[.14em] uppercase cursor-pointer
-          transition-colors duration-200 hover:text-gray motion-reduce:transition-none aria-expanded:text-gray
+          transition-colors duration-200 hover:text-cyan motion-reduce:transition-none aria-expanded:text-cyan
           desktop:gap-[.31vw] desktop:text-[max(10px,.73vw)]"
         type="button"
         onClick={() => setOpen((current) => !current)}
@@ -70,7 +70,7 @@ export default function LanguageMenu({ locale, label }: {
             <li key={target}>
               <Link
                 className="flex min-h-[44px] items-center rounded-[2.05vw] px-[3.59vw] text-[3.59vw]
-                  transition-colors duration-200 hover:bg-gray/15 motion-reduce:transition-none aria-[current=page]:bg-gray/30
+                  transition-colors duration-200 hover:bg-cyan/10 motion-reduce:transition-none aria-[current=page]:bg-cyan/20 aria-[current=page]:font-semibold
                   desktop:rounded-[.52vw] desktop:px-[.83vw] desktop:text-[max(12px,.83vw)]"
                 href={pathname.replace(/^\/[^/]+/, `/${target}`)}
                 lang={target}

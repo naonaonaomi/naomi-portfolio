@@ -8,9 +8,10 @@
 @theme {
   --color-white: #FFFFFF;
   --color-black: #252736;
-  --color-gray: #6E7080;
-  --color-red: #C8102E;
-  --color-indigo: #3D4EDB;
+  --color-gray: #C3C4C0;
+  --color-light-gray: #FAFAFA;
+  --color-red: #D9425A;
+  --color-cyan: #01AFFC;
 }
 
 :root {
@@ -57,14 +58,14 @@
   }
 
   body {
-    background: var(--color-white);
+    background: var(--color-light-gray);
     color: var(--color-black);
     font-family: var(--font-sans);
   }
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gray);
+  outline: 2px solid var(--color-cyan);
   outline-offset: 4px;
 }
 

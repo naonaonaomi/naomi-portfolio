@@ -24,10 +24,10 @@ function ProjectPartView({ part }: {
           {part.items.map((item, index) => (
             <li
               key={index}
-              className="rounded-[2.05vw] border border-black/20 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[1.04vw]"
+              className="rounded-[2.05vw] bg-white px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[1.04vw]"
             >
               <span
-                className="block text-[5.13vw] leading-[1.2] font-semibold tracking-[.04em] text-gray desktop:text-[max(16px,1.25vw)]"
+                className="block text-[5.13vw] leading-[1.2] font-semibold tracking-[.04em] text-cyan desktop:text-[max(16px,1.25vw)]"
                 aria-hidden="true"
               >
                 {String(index + 1).padStart(2, "0")}
@@ -49,7 +49,7 @@ function ProjectPartView({ part }: {
           return (
             <li
               key={item.tag}
-              className="overflow-hidden rounded-[2.05vw] border border-black/20 desktop:rounded-[.63vw]"
+              className="overflow-hidden rounded-[2.05vw] bg-white desktop:rounded-[.63vw]"
             >
               {/* 区分と、どんな人か */}
               <div className="flex items-center gap-[3.08vw] bg-gray/15 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:gap-[.83vw] desktop:px-[1.25vw] desktop:py-[1.04vw]">
@@ -58,7 +58,7 @@ function ProjectPartView({ part }: {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-[3.08vw] font-semibold tracking-[.08em] text-gray desktop:text-[max(10px,.73vw)]">{item.tag}</p>
+                  <p className="text-[3.08vw] font-semibold tracking-[.08em] text-cyan desktop:text-[max(10px,.73vw)]">{item.tag}</p>
                   <p className="mt-[1.03vw] font-semibold desktop:mt-[.21vw]">{item.name}</p>
                 </div>
               </div>

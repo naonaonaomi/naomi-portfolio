@@ -9,7 +9,8 @@ export default function Screenshot({ href, title, visit }: {
 }) {
   return (
     <a
-      className="block overflow-hidden rounded-[2.05vw] border border-black/20 transition-opacity duration-200 hover:opacity-80 motion-reduce:transition-none desktop:col-span-7 desktop:rounded-[.63vw]"
+      className="block overflow-hidden rounded-[2.05vw] border border-black/20
+        transition-[opacity,border-color] duration-200 hover:border-cyan hover:opacity-80 motion-reduce:transition-none desktop:col-span-7 desktop:rounded-[.63vw]"
       href={href}
       target="_blank"
       rel="noopener noreferrer"

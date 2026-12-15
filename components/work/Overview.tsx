@@ -29,7 +29,7 @@ export default function Overview({ locale, dict }: {
 
   return (
     <section
-      className="rounded-[2.05vw] border border-black/20 px-[5.13vw] py-[6.15vw] text-[3.85vw] leading-[1.8]
+      className="rounded-[2.05vw] bg-white px-[5.13vw] py-[6.15vw] text-[3.85vw] leading-[1.8]
         desktop:rounded-[.63vw] desktop:px-[1.88vw] desktop:py-[1.88vw] desktop:text-[max(12px,.83vw)]"
       aria-label={work.overview}
     >
@@ -40,7 +40,7 @@ export default function Overview({ locale, dict }: {
             key={term}
             className="py-[4.1vw] desktop:flex desktop:items-baseline desktop:gap-[1.04vw] desktop:py-[1.04vw]"
           >
-            <dt className="text-[3.08vw] leading-[1.6] text-gray desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
+            <dt className="text-[3.08vw] leading-[1.6] text-cyan desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
             <dd className="mt-[1.03vw] min-w-0 wrap-anywhere desktop:mt-0 desktop:flex-1">
               {items ? (
                 <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
@@ -65,7 +65,7 @@ export default function Overview({ locale, dict }: {
       {workNotices[locale].map((notice) => (
         <p
           key={notice.text}
-          className="mt-[5.13vw] flex gap-[2.05vw] rounded-[2.05vw] bg-red/10 px-[3.59vw] py-[3.08vw] leading-[1.7] whitespace-pre-line text-red
+          className="mt-[5.13vw] flex gap-[2.05vw] rounded-[2.05vw] bg-red px-[3.59vw] py-[3.08vw] leading-[1.7] whitespace-pre-line text-white
             desktop:mt-[1.46vw] desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[.83vw]"
         >
           <MdWarningAmber
@@ -90,7 +90,7 @@ export default function Overview({ locale, dict }: {
       {/* GitHubへのボタン */}
       <a
         className="mt-[5.13vw] flex min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border border-black/20 font-semibold tracking-[.08em]
-          transition-colors duration-200 hover:bg-gray/15 motion-reduce:transition-none desktop:mt-[1.46vw] desktop:gap-[.52vw] desktop:rounded-[.63vw]"
+          transition-colors duration-200 hover:border-cyan hover:bg-cyan/10 motion-reduce:transition-none desktop:mt-[1.46vw] desktop:gap-[.52vw] desktop:rounded-[.63vw]"
         href={eclipseWork.githubUrl}
         target="_blank"
         rel="noopener noreferrer"

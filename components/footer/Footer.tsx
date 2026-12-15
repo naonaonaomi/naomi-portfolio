@@ -12,7 +12,7 @@ export default function PortfolioFooter({ dict }: {
 
       {/* ページの先頭へ戻るボタン */}
       <a
-        className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center transition-colors duration-200 hover:text-gray motion-reduce:transition-none desktop:h-[2.92vw] desktop:w-[2.92vw]"
+        className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center transition-colors duration-200 hover:text-cyan motion-reduce:transition-none desktop:h-[2.92vw] desktop:w-[2.92vw]"
         href="#top"
         aria-label={dict.common.toTop}
       >

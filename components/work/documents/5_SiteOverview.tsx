@@ -22,7 +22,7 @@ function SitePartView({ part }: {
         {part.items.map((item) => (
           <li
             key={item.name}
-            className="rounded-[2.05vw] border border-black/20 px-[3.08vw] py-[3.59vw] leading-[1.6] first:col-span-2 desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
+            className="rounded-[2.05vw] bg-white px-[3.08vw] py-[3.59vw] leading-[1.6] first:col-span-2 desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
           >
             <p className="font-semibold">{item.name}</p>
 
@@ -54,7 +54,7 @@ function SitePartView({ part }: {
             className="flex items-baseline gap-[1.54vw] leading-[1.2] desktop:gap-[.42vw]"
           >
             <span className="text-[10.26vw] font-semibold tracking-[-.02em] desktop:text-[max(28px,2.5vw)]">{item.value}</span>
-            <span className="text-gray">{item.unit}</span>
+            <span className="text-cyan">{item.unit}</span>
           </li>
         ))}
       </ul>
@@ -70,7 +70,7 @@ function SitePartView({ part }: {
           return (
             <li
               key={item.title}
-              className="overflow-hidden rounded-[2.05vw] border border-black/20 desktop:rounded-[.63vw]"
+              className="overflow-hidden rounded-[2.05vw] bg-white desktop:rounded-[.63vw]"
             >
               {/* 見出し */}
               <p className="flex items-center gap-[2.05vw] bg-gray/15 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
