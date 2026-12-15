@@ -30,7 +30,7 @@ export default function GlobalNotFound() {
       lang={defaultLocale}
       className="h-full antialiased"
     >
-      <body className="flex min-h-full flex-col bg-light-gray font-sans text-black">
+      <body className="flex min-h-full flex-col bg-gray-1 font-sans text-black">
         <main className="flex-1">
           <NotFoundScreen showSiteName />
         </main>

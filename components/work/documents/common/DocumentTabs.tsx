@@ -46,9 +46,9 @@ export default function DocumentTabs({ tabs, label }: {
       {/* 資料名のタブ */}
       <div
         ref={tabsRef}
-        className="sticky top-[calc(var(--header-height-scrolled)+1px)] z-[1] -mx-[var(--gutter)] flex overflow-x-auto bg-light-gray px-[var(--gutter)] [scrollbar-width:none]
+        className="sticky top-[calc(var(--header-height-scrolled)+1px)] z-[1] -mx-[var(--gutter)] flex overflow-x-auto bg-gray-1 px-[var(--gutter)] [scrollbar-width:none]
           shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_20%,transparent)]
-          desktop:static desktop:mx-0 desktop:px-0"
+          desktop:mx-0 desktop:px-0"
         role="tablist"
         aria-label={label}
         onKeyDown={moveByArrowKey}
@@ -58,7 +58,7 @@ export default function DocumentTabs({ tabs, label }: {
             key={index}
             id={`${baseId}-tab-${index}`}
             className="flex min-h-[44px] flex-none items-center border-b-[length:var(--line-2)] border-transparent px-[4.1vw] text-[3.59vw] whitespace-nowrap text-cyan cursor-pointer
-              transition-colors duration-200 hover:text-black motion-reduce:transition-none
+              transition-colors duration-200 aria-[selected=false]:hover:bg-cyan/10 motion-reduce:transition-none
               aria-selected:border-cyan aria-selected:bg-cyan aria-selected:font-semibold aria-selected:text-white
               desktop:px-[1.67vw] desktop:text-[max(12px,.83vw)]"
             type="button"
@@ -76,7 +76,7 @@ export default function DocumentTabs({ tabs, label }: {
       {/* 資料の中身 */}
       <div
         id={`${baseId}-panel`}
-        className="border-b border-black/10 break-words"
+        className="-mx-[var(--gutter)] border-b border-black/10 bg-white px-[var(--gutter)] break-words desktop:mx-0 desktop:px-[1.67vw]"
         role="tabpanel"
         tabIndex={0}
         aria-labelledby={`${baseId}-tab-${current}`}

@@ -14,7 +14,7 @@ export default function Profile({ dict }: {
 
       <div className="mt-[10.26vw] desktop:mt-[3.33vw] desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[2.5vw]">
         {/* 猫のいる窓 */}
-        <div className="relative h-[30.51vw] w-[24.1vw] overflow-hidden rounded-t-[12.05vw] bg-gray/30 desktop:col-span-2 desktop:h-[12.19vw] desktop:w-[8.33vw] desktop:rounded-t-[4.17vw]">
+        <div className="relative h-[30.51vw] w-[24.1vw] overflow-hidden rounded-t-[12.05vw] bg-white desktop:col-span-2 desktop:h-[12.19vw] desktop:w-[8.33vw] desktop:rounded-t-[4.17vw]">
           <Image
             src="/cat.png"
             alt=""

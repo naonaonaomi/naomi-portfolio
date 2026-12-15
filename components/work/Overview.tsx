@@ -29,7 +29,7 @@ export default function Overview({ locale, dict }: {
 
   return (
     <section
-      className="rounded-[2.05vw] bg-white px-[5.13vw] py-[6.15vw] text-[3.85vw] leading-[1.8]
+      className="rounded-[2.05vw] border border-black/10 bg-white px-[5.13vw] py-[6.15vw] text-[3.85vw] leading-[1.8]
         desktop:rounded-[.63vw] desktop:px-[1.88vw] desktop:py-[1.88vw] desktop:text-[max(12px,.83vw)]"
       aria-label={work.overview}
     >
@@ -40,14 +40,14 @@ export default function Overview({ locale, dict }: {
             key={term}
             className="py-[4.1vw] desktop:flex desktop:items-baseline desktop:gap-[1.04vw] desktop:py-[1.04vw]"
           >
-            <dt className="text-[3.08vw] leading-[1.6] text-cyan desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
+            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
             <dd className="mt-[1.03vw] min-w-0 wrap-anywhere desktop:mt-0 desktop:flex-1">
               {items ? (
                 <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
                   {items.map((item) => (
                     <li
                       key={item}
-                      className={`rounded-full border px-[3.08vw] py-[.51vw] leading-[1.6] desktop:px-[.83vw] desktop:py-[.1vw] ${outlined ? "border-black/20 bg-white" : "border-transparent bg-gray/15"}`}
+                      className={`rounded-full border px-[3.08vw] py-[.51vw] leading-[1.6] desktop:px-[.83vw] desktop:py-[.1vw] ${outlined ? "border-black/20 bg-white" : "border-transparent bg-gray-2"}`}
                     >
                       {item}
                     </li>

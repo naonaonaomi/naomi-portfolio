@@ -22,7 +22,7 @@ function SitePartView({ part }: {
         {part.items.map((item) => (
           <li
             key={item.name}
-            className="rounded-[2.05vw] bg-white px-[3.08vw] py-[3.59vw] leading-[1.6] first:col-span-2 desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
+            className="rounded-[2.05vw] bg-gray-2 px-[3.08vw] py-[3.59vw] leading-[1.6] first:col-span-2 desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
           >
             <p className="font-semibold">{item.name}</p>
 
@@ -32,7 +32,7 @@ function SitePartView({ part }: {
                 {item.sections.map((section) => (
                   <li
                     key={section}
-                    className="rounded-full bg-gray/15 px-[3.08vw] py-[.51vw] text-[3.08vw] tracking-[.04em] desktop:px-[.83vw] desktop:py-[.1vw] desktop:text-[max(10px,.73vw)]"
+                    className="rounded-full bg-white px-[3.08vw] py-[.51vw] text-[3.08vw] tracking-[.04em] desktop:px-[.83vw] desktop:py-[.1vw] desktop:text-[max(10px,.73vw)]"
                   >
                     {section}
                   </li>
@@ -70,12 +70,12 @@ function SitePartView({ part }: {
           return (
             <li
               key={item.title}
-              className="overflow-hidden rounded-[2.05vw] bg-white desktop:rounded-[.63vw]"
+              className="overflow-hidden rounded-[2.05vw] border border-black/10 bg-white desktop:rounded-[.63vw]"
             >
               {/* 見出し */}
-              <p className="flex items-center gap-[2.05vw] bg-gray/15 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
+              <p className="flex items-center gap-[2.05vw] bg-gray-2 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
                 <Icon
-                  className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[max(16px,1.25vw)] desktop:w-[max(16px,1.25vw)]"
+                  className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[max(16px,1.25vw)] desktop:w-[max(16px,1.25vw)]"
                   aria-hidden="true"
                 />
                 {item.title}

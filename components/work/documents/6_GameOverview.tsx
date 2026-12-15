@@ -13,7 +13,7 @@ function GamePartView({ part }: {
         {part.items.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-black/20 bg-white px-[4.1vw] py-[1.03vw] leading-[1.6] desktop:px-[1.25vw] desktop:py-[.31vw]"
+            className="rounded-full bg-gray-2 px-[4.1vw] py-[1.03vw] leading-[1.6] desktop:px-[1.25vw] desktop:py-[.31vw]"
           >
             {item}
           </li>

@@ -33,7 +33,7 @@ export type BasicPart =
 // 「プロジェクト概要」のタブで使える本文
 export type ProjectPart =
   | BasicPart
-  | { kind: "goals"; lead: string; items: string[] } // 番号を付けて並べる目標
+  | { kind: "goals"; lead: string; items: string[] } // 並べて出す目標
   | { kind: "personas"; items: Persona[] };          // 想定するユーザー
 
 // 「デザインコンセプト」のタブで使える本文

@@ -17,25 +17,19 @@ function ProjectPartView({ part }: {
   if (part.kind === "goals") {
     return (
       <div>
-        <p className="font-semibold">{part.lead}</p>
+        <p className="font-semibold text-cyan">{part.lead}</p>
 
-        {/* 番号付きの目標 */}
-        <ol className="mt-[3.08vw] grid grid-cols-2 gap-[3.08vw] desktop:mt-[.83vw] desktop:grid-cols-4 desktop:gap-[1.04vw]">
+        {/* 目標 */}
+        <ul className="mt-[3.08vw] grid grid-cols-2 gap-[3.08vw] desktop:mt-[.83vw] desktop:grid-cols-4 desktop:gap-[1.04vw]">
           {part.items.map((item, index) => (
             <li
               key={index}
-              className="rounded-[2.05vw] bg-white px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[1.04vw]"
+              className="rounded-[2.05vw] bg-gray-2 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[1.04vw]"
             >
-              <span
-                className="block text-[5.13vw] leading-[1.2] font-semibold tracking-[.04em] text-cyan desktop:text-[max(16px,1.25vw)]"
-                aria-hidden="true"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="mt-[1.54vw] block desktop:mt-[.42vw]">{item}</span>
+              {item}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     );
   }
@@ -49,10 +43,10 @@ function ProjectPartView({ part }: {
           return (
             <li
               key={item.tag}
-              className="overflow-hidden rounded-[2.05vw] bg-white desktop:rounded-[.63vw]"
+              className="overflow-hidden rounded-[2.05vw] border border-black/10 bg-white desktop:rounded-[.63vw]"
             >
               {/* 区分と、どんな人か */}
-              <div className="flex items-center gap-[3.08vw] bg-gray/15 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:gap-[.83vw] desktop:px-[1.25vw] desktop:py-[1.04vw]">
+              <div className="flex items-center gap-[3.08vw] bg-gray-2 px-[4.1vw] py-[3.59vw] leading-[1.6] desktop:gap-[.83vw] desktop:px-[1.25vw] desktop:py-[1.04vw]">
                 <Icon
                   className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[max(22px,1.88vw)] desktop:w-[max(22px,1.88vw)]"
                   aria-hidden="true"

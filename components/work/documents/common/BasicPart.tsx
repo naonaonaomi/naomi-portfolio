@@ -10,7 +10,7 @@ export default function BasicPart({ part }: {
         {part.items.map((item, index) => (
           <li
             key={index}
-            className="relative ps-[4.1vw] before:absolute before:top-[.75em] before:left-[.51vw] before:h-[1.28vw] before:w-[1.28vw] before:rounded-full before:bg-gray
+            className="relative ps-[4.1vw] before:absolute before:top-[.75em] before:left-[.51vw] before:h-[1.28vw] before:w-[1.28vw] before:rounded-full before:bg-gray-1
               desktop:ps-[1.04vw] desktop:before:left-[.1vw] desktop:before:h-[.31vw] desktop:before:w-[.31vw]"
           >
             {item}

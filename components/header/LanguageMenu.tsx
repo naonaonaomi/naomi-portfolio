@@ -56,11 +56,11 @@ export default function LanguageMenu({ locale, label }: {
       <nav
         id="language-menu"
         className="invisible absolute top-full right-0 w-[46.15vw] -translate-y-[2.05vw] overflow-hidden rounded-[3.08vw] border border-black/10 bg-white p-[1.54vw] opacity-0
-          shadow-[0_4.1vw_8.21vw_-4.1vw_color-mix(in_srgb,var(--color-gray)_50%,transparent)]
+          shadow-[0_4.1vw_8.21vw_-4.1vw_color-mix(in_srgb,var(--color-gray-2)_50%,transparent)]
           transition-[opacity,translate,visibility] duration-300 ease-[var(--ease)] motion-reduce:transition-none
           data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100
           desktop:w-[max(140px,10.42vw)] desktop:-translate-y-[.42vw] desktop:rounded-[.83vw] desktop:p-[.42vw]
-          desktop:shadow-[0_1.25vw_2.5vw_-1.25vw_color-mix(in_srgb,var(--color-gray)_50%,transparent)]"
+          desktop:shadow-[0_1.25vw_2.5vw_-1.25vw_color-mix(in_srgb,var(--color-gray-2)_50%,transparent)]"
         aria-label={label}
         data-open={open}
         inert={!open}

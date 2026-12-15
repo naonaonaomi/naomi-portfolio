@@ -84,7 +84,7 @@ export default async function PortfolioLayout({
       lang={lang}
       className="h-full antialiased"
     >
-      <body className="flex min-h-full flex-col bg-light-gray font-sans text-black">
+      <body className="flex min-h-full flex-col bg-gray-1 font-sans text-black">
         {/* 構造化データ */}
         <script
           type="application/ld+json"

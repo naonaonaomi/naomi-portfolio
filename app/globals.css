@@ -8,8 +8,8 @@
 @theme {
   --color-white: #FFFFFF;
   --color-black: #252736;
-  --color-gray: #C3C4C0;
-  --color-light-gray: #FAFAFA;
+  --color-gray-1: #F1F1F1;
+  --color-gray-2: #F6F9F8;
   --color-red: #D9425A;
   --color-cyan: #01AFFC;
 }
@@ -58,7 +58,7 @@
   }
 
   body {
-    background: var(--color-light-gray);
+    background: var(--color-gray-1);
     color: var(--color-black);
     font-family: var(--font-sans);
   }

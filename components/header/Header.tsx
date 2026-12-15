@@ -33,7 +33,7 @@ export default function PortfolioHeader({ locale, dict }: {
 
   return (
     <header
-      className="group fixed top-0 right-0 left-0 z-[50] border-b border-black/10 bg-white/80 backdrop-blur-[12px]"
+      className="group fixed top-0 right-0 left-0 z-[50] border-b border-black/10 bg-white"
       data-scrolled={scrolled}
     >
       <div

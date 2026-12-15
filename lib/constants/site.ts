@@ -14,7 +14,7 @@ export const portfolioSite = {
   title: "Naomi Portfolio",
   author: "Naomi",
   headerName: "松尾 直実",
-  themeColor: "#FAFAFA",
+  themeColor: "#F1F1F1",
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
   icons: {
