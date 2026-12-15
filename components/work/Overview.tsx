@@ -29,19 +29,19 @@ export default function Overview({ locale, dict }: {
 
   return (
     <section
-      className="rounded-[2.05vw] border border-black/10 bg-white px-[5.13vw] py-[6.15vw] text-[3.85vw] leading-[1.8]
-        desktop:rounded-[.63vw] desktop:px-[1.88vw] desktop:py-[1.88vw] desktop:text-[max(12px,.83vw)]"
+      className="flex flex-col gap-[5.13vw] rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] text-[3.85vw] leading-[1.8]
+        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[max(12px,.83vw)]"
       aria-label={work.overview}
     >
       {/* 制作情報 */}
-      <dl>
+      <dl className="flex flex-col gap-[4.1vw] desktop:gap-[1.04vw]">
         {facts.map(({ term, value, items, outlined }) => (
           <div
             key={term}
-            className="py-[4.1vw] desktop:flex desktop:items-baseline desktop:gap-[1.04vw] desktop:py-[1.04vw]"
+            className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
           >
             <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
-            <dd className="mt-[1.03vw] min-w-0 wrap-anywhere desktop:mt-0 desktop:flex-1">
+            <dd className="min-w-0 wrap-anywhere desktop:flex-1">
               {items ? (
                 <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
                   {items.map((item) => (
@@ -61,46 +61,49 @@ export default function Overview({ locale, dict }: {
         ))}
       </dl>
 
-      {/* 注意書き */}
-      {workNotices[locale].map((notice) => (
-        <p
-          key={notice.text}
-          className="mt-[5.13vw] flex gap-[2.05vw] rounded-[2.05vw] bg-red px-[3.59vw] py-[3.08vw] leading-[1.7] whitespace-pre-line text-white
-            desktop:mt-[1.46vw] desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[.83vw]"
+      {/* 注意書きとボタン */}
+      <div className="mt-[3.08vw] flex flex-col gap-[3.08vw] desktop:mt-[1.04vw] desktop:gap-[1.04vw]">
+        {/* 注意書き */}
+        {workNotices[locale].map((notice) => (
+          <p
+            key={notice.text}
+            className="flex gap-[2.05vw] rounded-[2.05vw] bg-red px-[3.59vw] py-[3.08vw] leading-[1.7] whitespace-pre-line text-white
+              desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[.83vw]"
+          >
+            <MdWarningAmber
+              className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[max(14px,1.25vw)] desktop:w-[max(14px,1.25vw)]"
+              aria-hidden="true"
+            />
+            <span>
+              {splitByMark(notice).map((part, index) => (
+                index === 1 ? (
+                  <strong
+                    key={index}
+                    className="font-extrabold"
+                  >
+                    {part}
+                  </strong>
+                ) : part
+              ))}
+            </span>
+          </p>
+        ))}
+
+        {/* GitHubへのボタン */}
+        <a
+          className="flex min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border border-black/20 font-semibold tracking-[.08em]
+            transition-colors duration-200 hover:border-cyan hover:bg-cyan/10 motion-reduce:transition-none desktop:gap-[.52vw] desktop:rounded-[.63vw]"
+          href={eclipseWork.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <MdWarningAmber
-            className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[max(14px,1.25vw)] desktop:w-[max(14px,1.25vw)]"
+          <FaGithub
+            className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[max(14px,1.15vw)] desktop:w-[max(14px,1.15vw)]"
             aria-hidden="true"
           />
-          <span>
-            {splitByMark(notice).map((part, index) => (
-              index === 1 ? (
-                <strong
-                  key={index}
-                  className="font-extrabold"
-                >
-                  {part}
-                </strong>
-              ) : part
-            ))}
-          </span>
-        </p>
-      ))}
-
-      {/* GitHubへのボタン */}
-      <a
-        className="mt-[5.13vw] flex min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border border-black/20 font-semibold tracking-[.08em]
-          transition-colors duration-200 hover:border-cyan hover:bg-cyan/10 motion-reduce:transition-none desktop:mt-[1.46vw] desktop:gap-[.52vw] desktop:rounded-[.63vw]"
-        href={eclipseWork.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FaGithub
-          className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[max(14px,1.15vw)] desktop:w-[max(14px,1.15vw)]"
-          aria-hidden="true"
-        />
-        GitHub
-      </a>
+          GitHub
+        </a>
+      </div>
     </section>
   );
 }
