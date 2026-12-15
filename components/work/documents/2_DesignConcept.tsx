@@ -72,14 +72,14 @@ function DesignPartView({ part }: {
   if (part.kind === "colors") {
     return (
       <ul
-        className="-mx-[var(--gutter)] flex snap-x scroll-px-[var(--gutter)] overflow-x-auto px-[var(--gutter)] [scrollbar-width:none]
-          desktop:mx-0 desktop:grid desktop:grid-cols-4 desktop:overflow-visible desktop:px-0"
+        className="grid grid-cols-2 overflow-hidden rounded-[2.05vw] border border-black/10 bg-white
+          desktop:grid-cols-4 desktop:rounded-[.63vw]"
       >
         {part.items.map((item) => (
           <li
             key={item.code}
-            className="w-[51.28vw] flex-none snap-start overflow-hidden border-y border-s border-black/10 bg-white first:rounded-s-[2.05vw] last:rounded-e-[2.05vw] last:border-e
-              desktop:w-auto desktop:first:rounded-s-[.63vw] desktop:last:rounded-e-[.63vw]"
+            className="border-black/10 odd:border-e [&:nth-child(-n+2)]:border-b
+              desktop:border-e desktop:last:border-e-0 desktop:[&:nth-child(-n+2)]:border-b-0"
           >
             {/* 色見本と、その上のカラーコード */}
             <span
@@ -100,15 +100,12 @@ function DesignPartView({ part }: {
 
   if (part.kind === "fonts") {
     return (
-      <ul
-        className="-mx-[var(--gutter)] flex snap-x scroll-px-[var(--gutter)] gap-[3.08vw] overflow-x-auto px-[var(--gutter)] [scrollbar-width:none]
-          desktop:mx-0 desktop:grid desktop:grid-cols-2 desktop:gap-[1.46vw] desktop:overflow-visible desktop:px-0"
-      >
+      <ul className="grid gap-[4.1vw] desktop:grid-cols-2 desktop:gap-[1.46vw]">
         {part.items.map((item, index) => (
           <li
             key={index}
-            className="flex w-[71.79vw] flex-none snap-start flex-col overflow-hidden rounded-[2.05vw] border border-black/10 bg-gray-2
-              desktop:row-span-2 desktop:grid desktop:w-auto desktop:grid-rows-subgrid desktop:gap-y-0 desktop:rounded-[.63vw]"
+            className="flex flex-col overflow-hidden rounded-[2.05vw] border border-black/10 bg-gray-2
+              desktop:row-span-2 desktop:grid desktop:grid-rows-subgrid desktop:gap-y-0 desktop:rounded-[.63vw]"
           >
             {/* 書体の名前と使用箇所。名前はその書体で出す */}
             <span className="flex flex-1 flex-col justify-center px-[4.1vw] py-[5.13vw] leading-[1.4] desktop:px-[1.04vw] desktop:py-[1.46vw]">
