@@ -11,6 +11,19 @@ const tab: WorkDocument<DesignPart> = {
       ],
     },
     {
+      label: "モチーフ",
+      parts: [
+        {
+          kind: "motifs",
+          items: [
+            { icon: "machine", name: "機械感",             shapes: ["斜線・斜めのカット", "角を切り落とした形状", "平行四辺形"] },
+            { icon: "monitor", name: "デジタル・モニター", shapes: ["ブラケット装飾", "グリッド", "スキャンライン", "半透明パネル"] },
+            { icon: "circuit", name: "電子回路・基板",     shapes: ["折れ曲がるライン", "幾何学装飾"] },
+          ],
+        },
+      ],
+    },
+    {
       label: "配色",
       parts: [
         {

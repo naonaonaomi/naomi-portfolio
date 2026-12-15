@@ -1,8 +1,16 @@
+import { MdOutlineDeveloperBoard, MdOutlineMonitor, MdOutlinePrecisionManufacturing } from "react-icons/md";
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
 import { sampleFonts } from "@/lib/fonts";
 import designConcept from "@/lib/i18n/dictionaries/work-documents/2_design-concept";
-import type { DesignPart } from "@/lib/i18n/dictionaries/work-documents/types";
+import type { DesignPart, MotifIcon } from "@/lib/i18n/dictionaries/work-documents/types";
+
+// モチーフのカードの見出しに付けるアイコン
+const motifIcons: Record<MotifIcon, typeof MdOutlineMonitor> = {
+  machine: MdOutlinePrecisionManufacturing,
+  monitor: MdOutlineMonitor,
+  circuit: MdOutlineDeveloperBoard,
+};
 
 // 暗い色か。上に重ねる文字を白にするかどうかを決める
 function isDarkColor(code: string) {
@@ -26,6 +34,37 @@ function DesignPartView({ part }: {
             {item}
           </li>
         ))}
+      </ul>
+    );
+  }
+
+  if (part.kind === "motifs") {
+    return (
+      <ul className="grid gap-[4.1vw] desktop:grid-cols-3 desktop:gap-[1.46vw]">
+        {part.items.map((item) => {
+          const Icon = motifIcons[item.icon];
+
+          return (
+            <li
+              key={item.name}
+              className="overflow-hidden rounded-[2.05vw] border border-black/10 bg-white desktop:rounded-[.63vw]"
+            >
+              {/* モチーフの名前 */}
+              <p className="flex items-center gap-[2.05vw] bg-gray-2 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
+                <Icon
+                  className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[max(16px,1.25vw)] desktop:w-[max(16px,1.25vw)]"
+                  aria-hidden="true"
+                />
+                {item.name}
+              </p>
+
+              {/* モチーフを表す形 */}
+              <div className="px-[4.1vw] py-[4.1vw] desktop:px-[1.25vw] desktop:py-[1.25vw]">
+                <BasicPart part={{ kind: "list", items: item.shapes }} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     );
   }

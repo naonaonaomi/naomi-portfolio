@@ -36,10 +36,21 @@ export type ProjectPart =
   | { kind: "goals"; lead: string; items: string[] } // 並べて出す目標
   | { kind: "personas"; items: Persona[] };          // 想定するユーザー
 
+// モチーフのカードに付けるアイコンの名前
+export type MotifIcon = "machine" | "monitor" | "circuit";
+
+// モチーフの1件
+export type Motif = {
+  icon: MotifIcon;  // 見出しに付けるアイコン
+  name: string;     // モチーフの名前
+  shapes: string[]; // モチーフを表す形
+};
+
 // 「デザインコンセプト」のタブで使える本文
 export type DesignPart =
   | BasicPart
   | { kind: "keywords"; items: string[] }    // 横に並べる短い言葉
+  | { kind: "motifs"; items: Motif[] }       // モチーフの一覧
   | { kind: "colors"; items: ColorSample[] } // 色見本
   | { kind: "fonts"; items: FontSample[] };  // 書体見本
 
