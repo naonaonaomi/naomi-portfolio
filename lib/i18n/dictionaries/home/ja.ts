@@ -2,17 +2,15 @@
 const messages = {
   // 作品の紹介と、その解説
   work: {
-    label: "作品",
-    title: "架空ゲーム公式サイト",
+    title: "【制作物】架空ゲーム『{game}』発売後公式サイト", // {game} は作品名に置き換える
     description: "完全オリジナルIPのゲーム公式情報ハブ。",
     visit: "サイトを見る",
     // 制作情報の見出しと内容
     meta: {
       period: "制作期間",
-      periodValue: "2026年7月〜12月（約200時間）",
+      periodValue: "2026年7月〜12月（約220時間）",
       role: "担当",
       roleValue: "企画、情報設計、デザイン、コーディング",
-      tools: "使用ツール",
       stack: "使用技術",
     },
     overview: "概要",

@@ -15,7 +15,6 @@ const nextConfig: NextConfig = {
   },
   // スクリーンショットを撮る関数に、Chromium 本体と保存済みの画像を含める
   outputFileTracingIncludes: {
-    "/[lang]": ["./lib/documents/**"], // TOPページに出す txt ファイル
     "/screenshots/eclipse.jpg": ["./node_modules/@sparticuz/chromium/bin/**", "./public/works/eclipse.jpg"],
   },
   experimental: {

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import SectionHeading from "@/components/home/SectionHeading";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 // プロフィール
@@ -11,7 +10,7 @@ export default function Profile({ dict }: {
       id="profile"
       className="px-[var(--gutter)] pb-[16.41vw] desktop:pb-[6.25vw]"
     >
-      <SectionHeading title="Profile" />
+      <h2 className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.14em] uppercase desktop:text-[max(18px,1.46vw)]">Profile</h2>
 
       <div className="mt-[8.21vw] desktop:mt-[2.5vw] desktop:grid desktop:grid-cols-12 desktop:items-start desktop:gap-x-[1.67vw]">
         {/* 猫のいる窓 */}

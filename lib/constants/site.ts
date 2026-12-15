@@ -43,6 +43,5 @@ export const eclipseWork = {
   name: "ECLIPSE",
   githubUrl: "https://github.com/naonaonaomi/eclipse",
   subtitle: "Ghost Awakening",
-  tools: ["CLIP STUDIO PAINT"],
-  stack: ["Next.js", "Tailwind CSS", "CSS"],
+  stack: ["Next.js", "React", "Tailwind CSS"],
 } as const;

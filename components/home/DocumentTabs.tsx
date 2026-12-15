@@ -1,9 +1,56 @@
-// txt ファイルをタブで切り替えて表示する
+// 制作資料をタブで切り替えて表示する
 
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import type { WorkDocument } from "@/lib/utils/documents";
+import type { DocumentPart, WorkDocument } from "@/lib/i18n/dictionaries/work-documents";
+
+// 本文のひとかたまりを、種類に合わせた形で出す
+function DocumentPartView({ part }: {
+  part: DocumentPart;
+}) {
+  if (part.kind === "list") {
+    return (
+      <ul className="grid gap-[1.54vw] desktop:gap-[.42vw]">
+        {part.items.map((item, index) => (
+          <li
+            key={index}
+            className="relative ps-[4.1vw] before:absolute before:top-[.75em] before:left-[.51vw] before:h-[1.28vw] before:w-[1.28vw] before:rounded-full before:bg-gray
+              desktop:ps-[1.04vw] desktop:before:left-[.1vw] desktop:before:h-[.31vw] desktop:before:w-[.31vw]"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (part.kind === "colors") {
+    return (
+      <ul className="grid grid-cols-2 gap-[3.08vw] desktop:grid-cols-4 desktop:gap-[1.04vw]">
+        {part.items.map((item) => (
+          <li
+            key={item.code}
+            className="overflow-hidden rounded-[2.05vw] border border-black/20 desktop:rounded-[.63vw]"
+          >
+            {/* 色見本 */}
+            <span
+              className="block h-[15.38vw] border-b border-black/20 desktop:h-[4.17vw]"
+              style={{ backgroundColor: item.code }}
+              aria-hidden="true"
+            />
+            <span className="block px-[3.08vw] py-[2.05vw] leading-[1.5] desktop:px-[.83vw] desktop:py-[.63vw]">
+              <span className="block font-semibold tracking-[.04em]">{item.code}</span>
+              <span className="block text-gray">{item.name}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return <p className="whitespace-pre-line">{part.lines.join("\n")}</p>;
+}
 
 export default function DocumentTabs({ documents, label }: {
   documents: WorkDocument[];
@@ -12,7 +59,7 @@ export default function DocumentTabs({ documents, label }: {
   const baseId = useId();
   const tabsRef = useRef<HTMLDivElement>(null);
 
-  const [current, setCurrent] = useState(0); // 表示中のファイルの番号
+  const [current, setCurrent] = useState(0); // 表示中の資料の番号
 
   // 左右の矢印キーで、となりのタブに移る
   function moveByArrowKey(event: KeyboardEvent<HTMLDivElement>) {
@@ -29,10 +76,10 @@ export default function DocumentTabs({ documents, label }: {
 
   return (
     <div>
-      {/* ファイル名のタブ */}
+      {/* 資料名のタブ */}
       <div
         ref={tabsRef}
-        className="flex flex-wrap gap-[2.05vw] desktop:gap-[.63vw]"
+        className="flex flex-wrap border-b border-black/20"
         role="tablist"
         aria-label={label}
         onKeyDown={moveByArrowKey}
@@ -41,10 +88,10 @@ export default function DocumentTabs({ documents, label }: {
           <button
             key={index}
             id={`${baseId}-tab-${index}`}
-            className="flex min-h-[44px] flex-none items-center rounded-full border border-black/20 px-[4.1vw] text-[3.08vw] text-gray cursor-pointer
-              transition-colors duration-200 hover:border-black hover:text-black motion-reduce:transition-none
-              aria-selected:border-black aria-selected:bg-black aria-selected:font-semibold aria-selected:text-white
-              desktop:px-[1.25vw] desktop:text-[max(11px,.73vw)]"
+            className="-mb-px flex min-h-[44px] flex-none items-center border-b-[length:var(--line-2)] border-transparent px-[2.56vw] text-[3.08vw] text-gray cursor-pointer
+              transition-colors duration-200 hover:text-black motion-reduce:transition-none
+              aria-selected:border-black aria-selected:bg-black/10 aria-selected:font-semibold aria-selected:text-black
+              desktop:px-[1.25vw] desktop:text-[max(12px,.83vw)]"
             type="button"
             role="tab"
             tabIndex={index === current ? 0 : -1}
@@ -57,16 +104,33 @@ export default function DocumentTabs({ documents, label }: {
         ))}
       </div>
 
-      {/* ファイルの中身 */}
+      {/* 資料の中身 */}
       <div
         id={`${baseId}-panel`}
-        className="mt-[5.13vw] max-h-[102.56vw] overflow-y-auto border-t border-black/20 pt-[5.13vw] whitespace-pre-wrap break-words
-          desktop:mt-[1.67vw] desktop:max-h-[26.04vw] desktop:pt-[1.67vw]"
+        className="border-b border-black/10 break-words"
         role="tabpanel"
         tabIndex={0}
         aria-labelledby={`${baseId}-tab-${current}`}
       >
-        {documents[current].body}
+        {documents[current].topics.map((topic, topicIndex) => (
+          <div
+            key={topicIndex}
+            className="border-t border-black/10 py-[5.13vw] first:border-t-0 desktop:grid desktop:grid-cols-[11.46vw_1fr] desktop:gap-x-[1.67vw] desktop:py-[1.67vw]"
+          >
+            {/* 小見出し */}
+            <h4 className="mb-[2.56vw] font-semibold text-gray desktop:mb-0 desktop:ps-[1.25vw]">{topic.label}</h4>
+
+            {/* 本文 */}
+            <div className="grid gap-[3.59vw] desktop:gap-[1.04vw]">
+              {topic.parts.map((part, partIndex) => (
+                <DocumentPartView
+                  key={partIndex}
+                  part={part}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
