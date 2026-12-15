@@ -46,7 +46,7 @@ export default function DocumentTabs({ tabs, label }: {
       {/* 資料名のタブ */}
       <div
         ref={tabsRef}
-        className="sticky top-[calc(max(44px,11.28vw)+1px)] z-[1] -mx-[var(--gutter)] flex overflow-x-auto bg-white px-[var(--gutter)] [scrollbar-width:none]
+        className="sticky top-[calc(var(--header-height-scrolled)+1px)] z-[1] -mx-[var(--gutter)] flex overflow-x-auto bg-white px-[var(--gutter)] [scrollbar-width:none]
           shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_20%,transparent)]
           desktop:static desktop:mx-0 desktop:px-0"
         role="tablist"

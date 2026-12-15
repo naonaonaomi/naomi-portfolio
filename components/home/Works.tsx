@@ -37,7 +37,7 @@ export default function Works({ locale, dict }: {
   return (
     <section
       id="works"
-      className="px-[var(--gutter)] pt-[23.59vw] pb-[24.62vw] desktop:pt-[9.38vw] desktop:pb-[9.38vw]"
+      className="px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[8.54vw] desktop:pb-[9.38vw]"
     >
       <h1 className="sr-only">{portfolioSite.title}</h1>
 
