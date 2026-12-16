@@ -5,17 +5,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import LanguageMenu from "@/components/header/LanguageMenu";
 import { homePath, portfolioSite } from "@/lib/constants/site";
 import { localePath, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 // ヘッダーを低くし始めるスクロール量（px）
 const shrinkAfter = 8;
 
-export default function PortfolioHeader({ locale, dict }: {
+export default function PortfolioHeader({ locale }: {
   locale: Locale;
-  dict: Pick<Dictionary, "common">;
 }) {
   const home = localePath(locale, homePath);
 
@@ -37,9 +34,8 @@ export default function PortfolioHeader({ locale, dict }: {
       data-scrolled={scrolled}
     >
       <div
-        className="flex h-[var(--header-height)] items-center justify-between gap-[4.1vw] px-[var(--gutter)]
-          transition-[height] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[var(--header-height-scrolled)]
-          desktop:gap-[2.5vw]"
+        className="flex h-[var(--header-height)] items-center px-[var(--gutter)]
+          transition-[height] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[var(--header-height-scrolled)]"
       >
         {/* サイト名 */}
         <Link
@@ -55,21 +51,16 @@ export default function PortfolioHeader({ locale, dict }: {
             sizes="(min-width: 761px) 2vw, 8vw"
             className="h-[5.64vw] w-[5.64vw] flex-none rounded-full border border-black/10
               transition-[height,width] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[4.62vw] group-data-[scrolled=true]:w-[4.62vw]
-              desktop:h-[max(20px,1.67vw)] desktop:w-[max(20px,1.67vw)] desktop:group-data-[scrolled=true]:h-[max(18px,1.35vw)] desktop:group-data-[scrolled=true]:w-[max(18px,1.35vw)]"
+              desktop:h-[1.67vw] desktop:w-[1.67vw] desktop:group-data-[scrolled=true]:h-[1.35vw] desktop:group-data-[scrolled=true]:w-[1.35vw]"
           />
           <span
             className="text-[4.1vw] leading-[1] font-bold tracking-[-.02em]
               transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.59vw]
-              desktop:text-[max(18px,1.35vw)] desktop:group-data-[scrolled=true]:text-[max(16px,1.15vw)]"
+              desktop:text-[1.35vw] desktop:group-data-[scrolled=true]:text-[1.15vw]"
           >
             {portfolioSite.headerName}
           </span>
         </Link>
-
-        <LanguageMenu
-          locale={locale}
-          label={dict.common.language}
-        />
       </div>
     </header>
   );

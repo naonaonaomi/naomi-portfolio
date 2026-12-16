@@ -52,7 +52,7 @@ function DesignPartView({ part }: {
               {/* モチーフの名前 */}
               <p className="flex items-center gap-[2.05vw] bg-gray-2 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
                 <Icon
-                  className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[max(16px,1.25vw)] desktop:w-[max(16px,1.25vw)]"
+                  className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[1.25vw] desktop:w-[1.25vw]"
                   aria-hidden="true"
                 />
                 {item.name}
@@ -112,7 +112,7 @@ function DesignPartView({ part }: {
               {item.names.map((name) => (
                 <span
                   key={name.font}
-                  className={`block text-[4.62vw] desktop:text-[max(18px,1.25vw)] ${sampleFonts[name.font]}`}
+                  className={`block text-[4.62vw] desktop:text-[1.25vw] ${sampleFonts[name.font]}`}
                 >
                   {name.text}
                 </span>

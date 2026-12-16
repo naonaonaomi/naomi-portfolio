@@ -90,10 +90,7 @@ export default async function PortfolioLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
-        <PortfolioHeader
-          locale={lang}
-          dict={{ common }}
-        />
+        <PortfolioHeader locale={lang} />
         <main className="flex-1">{children}</main>
         <PortfolioFooter dict={{ common }} />
       </body>

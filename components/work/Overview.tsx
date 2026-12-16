@@ -40,7 +40,7 @@ export default function Overview({ href, locale, dict }: {
   return (
     <section
       className="flex flex-col gap-[5.13vw] rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] text-[3.85vw] leading-[1.8]
-        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[max(14px,.94vw)]"
+        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[.94vw]"
       aria-label={work.overview}
     >
       {/* 制作情報 */}
@@ -50,7 +50,7 @@ export default function Overview({ href, locale, dict }: {
             key={term}
             className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
           >
-            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[7.14vw] desktop:flex-none desktop:text-[max(12px,.83vw)]">{term}</dt>
+            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[7.14vw] desktop:flex-none desktop:text-[.83vw]">{term}</dt>
             <dd className="min-w-0 wrap-anywhere desktop:flex-1">{value}</dd>
           </div>
         ))}
@@ -69,7 +69,7 @@ export default function Overview({ href, locale, dict }: {
               rel="noopener noreferrer"
             >
               <Icon
-                className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[max(14px,1.15vw)] desktop:w-[max(14px,1.15vw)]"
+                className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
                 aria-hidden="true"
               />
               {label}
@@ -86,7 +86,7 @@ export default function Overview({ href, locale, dict }: {
             className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"
           >
             <MdWarningAmber
-              className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[max(14px,1.25vw)] desktop:w-[max(14px,1.25vw)]"
+              className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[1.25vw] desktop:w-[1.25vw]"
               aria-hidden="true"
             />
             <span>

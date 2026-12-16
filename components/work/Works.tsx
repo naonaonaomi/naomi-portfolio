@@ -21,7 +21,7 @@ export default function Works({ locale, dict }: {
       id="works"
       className="px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[8.54vw] desktop:pb-[9.38vw]"
     >
-      <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[max(20px,1.67vw)] desktop:tracking-[.14em]">{title}</h2>
+      <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[1.67vw] desktop:tracking-[.14em]">{title}</h2>
 
       <article className="mt-[8.21vw] desktop:mt-[3.33vw]">
         <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[2.5vw]">
@@ -42,7 +42,7 @@ export default function Works({ locale, dict }: {
         </div>
 
         {/* 制作資料 */}
-        <div className="mt-[16.41vw] text-[3.85vw] leading-[2] desktop:mt-[6.67vw] desktop:text-[max(14px,.94vw)]">
+        <div className="mt-[16.41vw] text-[3.85vw] leading-[2] desktop:mt-[6.67vw] desktop:text-[.94vw]">
           <Documents label={work.documents} />
         </div>
       </article>

@@ -5,7 +5,7 @@ import { portfolioSite } from "@/lib/constants/site";
 import { localePath, locales, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-// ロケールを OGP の形（ja_JP、en_US）にする
+// ロケールを OGP の形（ja_JP）にする
 function ogLocale(locale: Locale) {
   const { language, region } = new Intl.Locale(locale).maximize();
 
@@ -26,7 +26,7 @@ export function pageMetadata({ locale, path, dict }: {
       canonical: localePath(locale, path),
       languages: {
         ...Object.fromEntries(locales.map((target) => [target, localePath(target, path)])),
-        "x-default": path || "/", // 言語なしのURL。ブラウザの言語に合わせて振り分ける
+        "x-default": path || "/", // 言語なしのURL
       },
     },
     openGraph: {

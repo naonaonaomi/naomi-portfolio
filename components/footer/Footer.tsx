@@ -8,7 +8,7 @@ export default function PortfolioFooter({ dict }: {
 }) {
   return (
     <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
-      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[max(12px,.83vw)]">© 2026 {portfolioSite.author}</p>
+      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© 2026 {portfolioSite.author}</p>
 
       {/* ページの先頭へ戻るボタン */}
       <a
@@ -17,7 +17,7 @@ export default function PortfolioFooter({ dict }: {
         aria-label={dict.common.toTop}
       >
         <MdOutlineKeyboardArrowUp
-          className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[max(18px,1.46vw)] desktop:w-[max(18px,1.46vw)]"
+          className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[1.46vw] desktop:w-[1.46vw]"
           aria-hidden="true"
         />
       </a>

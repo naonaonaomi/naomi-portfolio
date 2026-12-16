@@ -19,21 +19,21 @@ export default function WorkProcess() {
       {workProcess.steps.map((step) => (
         <li
           key={step.label}
-          className="group grid grid-cols-[3.59vw_1fr] gap-x-[3.59vw] desktop:grid-cols-[max(10px,.83vw)_1fr] desktop:gap-x-[1.46vw]"
+          className="group grid grid-cols-[3.59vw_1fr] gap-x-[3.59vw] desktop:grid-cols-[.83vw_1fr] desktop:gap-x-[1.46vw]"
         >
           {/* 目印と線 */}
           <div
             className="flex flex-col items-center pt-[.36vw] desktop:pt-[.15vw]"
             aria-hidden="true"
           >
-            <span className="h-[3.59vw] w-[3.59vw] flex-none rounded-full border-[length:var(--line-2)] border-cyan bg-white desktop:h-[max(10px,.83vw)] desktop:w-[max(10px,.83vw)]" />
+            <span className="h-[3.59vw] w-[3.59vw] flex-none rounded-full border-[length:var(--line-2)] border-cyan bg-white desktop:h-[.83vw] desktop:w-[.83vw]" />
             <span className="w-px flex-1 bg-black/10 group-last:hidden" />
           </div>
 
           {/* 工程 */}
           <div className="pb-[10.26vw] group-last:pb-0 desktop:pb-[2.92vw]">
-            <h4 className="flex items-baseline gap-[2.05vw] text-[3.59vw] leading-[1.2] font-bold text-cyan desktop:gap-[.52vw] desktop:text-[max(15px,1.04vw)]">
-              <span className="flex-none text-[3.08vw] tracking-[.08em] desktop:text-[max(12px,.83vw)]">{step.label}</span>
+            <h4 className="flex items-baseline gap-[2.05vw] text-[3.59vw] leading-[1.2] font-bold text-cyan desktop:gap-[.52vw] desktop:text-[1.04vw]">
+              <span className="flex-none text-[3.08vw] tracking-[.08em] desktop:text-[.83vw]">{step.label}</span>
               {step.title}
             </h4>
 
@@ -71,7 +71,7 @@ export default function WorkProcess() {
                     {/* カードの見出し */}
                     <p className="flex items-center gap-[2.05vw] bg-gray-2 px-[4.1vw] py-[2.56vw] leading-[1.6] font-semibold desktop:gap-[.52vw] desktop:px-[1.25vw] desktop:py-[.73vw]">
                       <Icon
-                        className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[max(16px,1.25vw)] desktop:w-[max(16px,1.25vw)]"
+                        className="h-[5.13vw] w-[5.13vw] flex-none text-cyan desktop:h-[1.25vw] desktop:w-[1.25vw]"
                         aria-hidden="true"
                       />
                       {detail.card.name}

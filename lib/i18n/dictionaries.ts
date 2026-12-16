@@ -16,14 +16,6 @@ export type Dictionary = {
 
 // 言語ごとの翻訳ファイルの読み込み
 const loaders: Record<Locale, () => Promise<Dictionary>> = {
-  en: async () => {
-    const [common, home, status] = await Promise.all([
-      import("./dictionaries/common/en").then((m) => m.default),
-      import("./dictionaries/home/en").then((m) => m.default),
-      import("./dictionaries/status/en").then((m) => m.default),
-    ]);
-    return { common, home, status };
-  },
   ja: async () => {
     const [common, home, status] = await Promise.all([
       import("./dictionaries/common/ja").then((m) => m.default),

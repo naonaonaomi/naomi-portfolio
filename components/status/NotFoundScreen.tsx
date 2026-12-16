@@ -9,11 +9,10 @@ import { Fragment, useEffect } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { homePath, portfolioSite } from "@/lib/constants/site";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/lib/i18n/config";
-import en from "@/lib/i18n/dictionaries/status/en";
 import ja, { type StatusMessages } from "@/lib/i18n/dictionaries/status/ja";
 
 // 言語ごとの文章
-const messages: Record<Locale, StatusMessages> = { en, ja };
+const messages: Record<Locale, StatusMessages> = { ja };
 
 export default function NotFoundScreen({ showSiteName = false }: {
   showSiteName?: boolean; // サイト名を出すか。ヘッダーのないページで渡す
@@ -49,16 +48,16 @@ export default function NotFoundScreen({ showSiteName = false }: {
             width={192}
             height={192}
             unoptimized
-            className="h-[5.64vw] w-[5.64vw] flex-none rounded-full border border-black/10 desktop:h-[max(20px,1.67vw)] desktop:w-[max(20px,1.67vw)]"
+            className="h-[5.64vw] w-[5.64vw] flex-none rounded-full border border-black/10 desktop:h-[1.67vw] desktop:w-[1.67vw]"
           />
-          <span className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[max(12px,.83vw)]">{portfolioSite.title}</span>
+          <span className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">{portfolioSite.title}</span>
         </Link>
       )}
 
       {/* 案内の文章 */}
-      <p className="text-[3.59vw] leading-[1.6] font-semibold tracking-[.14em] text-cyan uppercase desktop:text-[max(15px,1.04vw)]">404 Not Found</p>
-      <h1 className="mt-[4.1vw] text-[6.15vw] leading-[1.4] font-semibold whitespace-pre-line desktop:mt-[1.25vw] desktop:text-[max(24px,2.08vw)]">{heading}</h1>
-      <p className="mt-[4.1vw] text-[3.85vw] leading-[1.9] desktop:mt-[1.25vw] desktop:text-[max(16px,1.15vw)]">
+      <p className="text-[3.59vw] leading-[1.6] font-semibold tracking-[.14em] text-cyan uppercase desktop:text-[1.04vw]">404 Not Found</p>
+      <h1 className="mt-[4.1vw] text-[6.15vw] leading-[1.4] font-semibold whitespace-pre-line desktop:mt-[1.25vw] desktop:text-[2.08vw]">{heading}</h1>
+      <p className="mt-[4.1vw] text-[3.85vw] leading-[1.9] desktop:mt-[1.25vw] desktop:text-[1.15vw]">
         {body.map((sentence, index) => (
           <Fragment key={sentence}>
             {index > 0 && <br className="hidden desktop:block" />}
@@ -71,7 +70,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
       <Link
         className="group mt-[6.15vw] inline-flex min-h-[44px] items-center gap-[2.05vw] bg-cyan pr-[4.1vw] pl-[5.13vw] text-[3.59vw] font-semibold tracking-[.08em] text-black
           transition-colors duration-200 hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white motion-reduce:transition-none
-          desktop:mt-[1.67vw] desktop:gap-[.42vw] desktop:pr-[.83vw] desktop:pl-[1.25vw] desktop:text-[max(14px,.94vw)]"
+          desktop:mt-[1.67vw] desktop:gap-[.42vw] desktop:pr-[.83vw] desktop:pl-[1.25vw] desktop:text-[.94vw]"
         href={home}
       >
         {text.toTop}

@@ -13,10 +13,4 @@ export const workNotices: Record<Locale, WorkNotice[]> = {
       mark: "生成AI",
     },
   ],
-  en: [
-    {
-      text: "Images on the site were created using generative AI.",
-      mark: "generative AI",
-    },
-  ],
 };
