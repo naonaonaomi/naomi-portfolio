@@ -18,27 +18,13 @@ function SitePartView({ part }: {
 }) {
   if (part.kind === "pages") {
     return (
-      <ul className="grid grid-cols-2 gap-[3.08vw] desktop:gap-[1.04vw]">
+      <ul className="grid grid-cols-3 gap-[3.08vw] desktop:gap-[1.04vw]">
         {part.items.map((item) => (
           <li
             key={item.name}
-            className="rounded-[2.05vw] bg-gray-2 px-[3.08vw] py-[3.59vw] leading-[1.6] first:col-span-2 desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
+            className="rounded-[2.05vw] bg-gray-2 px-[3.08vw] py-[3.59vw] leading-[1.6] font-semibold desktop:rounded-[.63vw] desktop:px-[1.25vw] desktop:py-[1.04vw]"
           >
-            <p className="font-semibold">{item.name}</p>
-
-            {/* ページ内のセクション */}
-            {item.sections && (
-              <ul className="mt-[2.56vw] flex flex-wrap gap-[1.54vw] desktop:mt-[.63vw] desktop:gap-[.42vw]">
-                {item.sections.map((section) => (
-                  <li
-                    key={section}
-                    className="rounded-full bg-white px-[3.08vw] py-[.51vw] text-[3.08vw] tracking-[.04em] desktop:px-[.83vw] desktop:py-[.1vw] desktop:text-[max(10px,.73vw)]"
-                  >
-                    {section}
-                  </li>
-                ))}
-              </ul>
-            )}
+            {item.name}
           </li>
         ))}
       </ul>

@@ -10,7 +10,7 @@ const tab: WorkDocument<SitePart> = {
         {
           kind: "pages",
           items: [
-            { name: "TOPページ", sections: ["HERO", "NEWS", "SYSTEM", "MOVIE", "ABOUT", "CHARACTERS", "PRODUCTS"] },
+            { name: "TOPページ" },
             { name: "製品ページ" },
             { name: "404・エラー画面" },
           ],

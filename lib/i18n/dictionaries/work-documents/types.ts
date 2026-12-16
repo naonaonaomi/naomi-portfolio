@@ -60,8 +60,8 @@ export type FeatureIcon = "responsive" | "speed" | "accessibility" | "search";
 // 「サイト概要」のタブで使える本文
 export type SitePart =
   | BasicPart
-  | { kind: "pages"; items: { name: string; sections?: string[] }[] }  // ページの一覧。sections はページ内の区切り
-  | { kind: "stats"; items: { value: string; unit: string }[] }        // 大きく出す数字と、その単位
+  | { kind: "pages"; items: { name: string }[] }                // ページの一覧
+  | { kind: "stats"; items: { value: string; unit: string }[] } // 大きく出す数字と、その単位
   | { kind: "features"; items: { icon: FeatureIcon; title: string; points: string[] }[] }; // 見出し付きの箇条書きを並べたカード
 
 // 「ゲーム概要」のタブで使える本文
