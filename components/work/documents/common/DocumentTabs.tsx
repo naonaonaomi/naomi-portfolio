@@ -1,8 +1,14 @@
-// 制作資料をタブで切り替えて表示する
+// 制作資料をタブで切り替えて表示する。スマホでは横スワイプでも切り替わる
 
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
+
+// スワイプと見なす横の移動量。画面の幅に対する割合
+const swipeRatio = .15;
+
+// PC表示になる画面の幅
+const desktopQuery = "(min-width: 761px)";
 
 export default function DocumentTabs({ tabs, label }: {
   tabs: { name: string; content: ReactNode }[]; // タブの名前と、その中身
@@ -12,13 +18,17 @@ export default function DocumentTabs({ tabs, label }: {
   const rootRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
 
-  const [current, setCurrent] = useState(0); // 表示中の資料の番号
+  const touchStart = useRef<{ x: number; y: number } | null>(null); // 指を置いた位置
+
+  const [current, setCurrent] = useState(0);     // 表示中の資料の番号
+  const [slideFrom, setSlideFrom] = useState(0); // 資料が入ってくる向き。1 は右、-1 は左、0 は動かさない
 
   // 資料を切り替える。選んだタブを横スクロールの中央へ寄せ、読み進めていたら資料の先頭へ戻す
   function select(next: number) {
     const list = tabsRef.current;
     const tab = list?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next];
 
+    if (next !== current) setSlideFrom(next > current ? 1 : -1);
     setCurrent(next);
     if (!list || !tab) return;
 
@@ -37,6 +47,27 @@ export default function DocumentTabs({ tabs, label }: {
     const next = (current + step + tabs.length) % tabs.length;
     select(next);
     tabsRef.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus({ preventScroll: true });
+  }
+
+  // 指を置いた位置を覚える。2本指の操作は対象外
+  function startSwipe(event: TouchEvent<HTMLDivElement>) {
+    const [touch] = Array.from(event.touches);
+    touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+  }
+
+  // スマホで横にスワイプしたら、となりの資料に切り替える。文字を選択中のときと、端の資料では何もしない
+  function endSwipe(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || window.matchMedia(desktopQuery).matches || window.getSelection()?.isCollapsed === false) return;
+
+    const [touch] = Array.from(event.changedTouches);
+    const moveX = touch.clientX - start.x;
+    const moveY = touch.clientY - start.y;
+    if (Math.abs(moveX) < window.innerWidth * swipeRatio || Math.abs(moveX) < Math.abs(moveY) * 2) return;
+
+    const next = current + (moveX < 0 ? 1 : -1);
+    if (next >= 0 && next < tabs.length) select(next);
   }
 
   if (tabs.length === 0) return null;
@@ -76,12 +107,21 @@ export default function DocumentTabs({ tabs, label }: {
       {/* 資料の中身 */}
       <div
         id={`${baseId}-panel`}
-        className="-mx-[var(--gutter)] border-b border-black/10 bg-white px-[var(--gutter)] break-words desktop:mx-0 desktop:px-[1.67vw]"
+        className="-mx-[var(--gutter)] touch-pan-y touch-pinch-zoom overflow-x-clip border-b border-black/10 bg-white px-[var(--gutter)] break-words desktop:mx-0 desktop:px-[1.67vw]"
         role="tabpanel"
         tabIndex={0}
         aria-labelledby={`${baseId}-tab-${current}`}
+        onTouchStart={startSwipe}
+        onTouchEnd={endSwipe}
       >
-        {tabs[current].content}
+        {/* 切り替えのたびに横から入ってくる中身 */}
+        <div
+          key={current}
+          className={`motion-reduce:animate-none ${slideFrom === 0 ? "" : "animate-[slide-in_.3s_var(--ease)]"}
+            ${slideFrom < 0 ? "[--slide-from:-6.15vw] desktop:[--slide-from:-1.25vw]" : "[--slide-from:6.15vw] desktop:[--slide-from:1.25vw]"}`}
+        >
+          {tabs[current].content}
+        </div>
       </div>
     </div>
   );
