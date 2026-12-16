@@ -8,11 +8,10 @@ export default function Profile({ dict }: {
 }) {
   const { about, skills, career } = dict.home.profile;
 
-  // スキルの分類
-  const skillGroups: { name: string; items: readonly string[]; outlined?: boolean }[] = [
+  // 札にして並べるスキルの分類
+  const skillGroups: { name: string; items: readonly string[] }[] = [
     skills.design,
-    { ...profileSkills.frontend, outlined: true }, // 白い札にする
-    profileSkills.tools,
+    { name: profileSkills.frontend.name, items: [...profileSkills.frontend.items, ...skills.frontend] },
   ];
 
   return (
@@ -67,24 +66,21 @@ export default function Profile({ dict }: {
 
         {/* スキル */}
         <div
-          className="flex min-w-0 flex-col gap-[5.13vw] rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw]
-            desktop:col-span-6 desktop:col-start-7 desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw]"
+          className="min-w-0 rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] desktop:col-span-7 desktop:col-start-6 desktop:rounded-[.63vw] desktop:p-[1.88vw]"
         >
-          <h3 className="text-[4.1vw] leading-[1.6] font-semibold desktop:text-[max(16px,1.25vw)]">{skills.heading}</h3>
-
-          <dl className="flex flex-col gap-[6.15vw] desktop:gap-[1.67vw]">
-            {skillGroups.map(({ name, items, outlined }) => (
+          <dl className="flex flex-col gap-[5.13vw] desktop:gap-[1.46vw]">
+            {skillGroups.map(({ name, items }) => (
               <div
                 key={name}
-                className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
+                className="flex flex-col gap-[3.08vw] border-t border-black/10 pt-[5.13vw] first:border-t-0 first:pt-0 desktop:gap-[.83vw] desktop:pt-[1.46vw]"
               >
-                <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[max(64px,5.21vw)] desktop:flex-none desktop:text-[max(12px,.83vw)]">{name}</dt>
-                <dd className="min-w-0 desktop:flex-1">
-                  <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
+                <dt className="text-[3.59vw] leading-[1.4] font-bold tracking-[.06em] text-cyan desktop:text-[max(13px,.94vw)]">{name}</dt>
+                <dd className="min-w-0">
+                  <ul className="flex flex-wrap gap-[2.05vw] desktop:gap-[.52vw]">
                     {items.map((item) => (
                       <li
                         key={item}
-                        className={`rounded-full border px-[3.08vw] py-[.51vw] leading-[1.6] desktop:px-[.83vw] desktop:py-[.1vw] ${outlined ? "border-black/20 bg-white" : "border-transparent bg-gray-2"}`}
+                        className="rounded-full bg-gray-2 px-[3.59vw] py-[1.03vw] leading-[1.6] desktop:px-[1.04vw] desktop:py-[.26vw]"
                       >
                         {item}
                       </li>
@@ -93,6 +89,37 @@ export default function Profile({ dict }: {
                 </dd>
               </div>
             ))}
+
+            {/* ツールと使用用途 */}
+            <div className="flex flex-col gap-[1.03vw] border-t border-black/10 pt-[5.13vw] desktop:gap-[.42vw] desktop:pt-[1.46vw]">
+              <dt className="text-[3.59vw] leading-[1.4] font-bold tracking-[.06em] text-cyan desktop:text-[max(13px,.94vw)]">{profileSkills.tools.name}</dt>
+              <dd className="min-w-0">
+                <table className="block w-full text-left leading-[1.6] desktop:table">
+                  <thead className="sr-only">
+                    <tr>
+                      <th scope="col">{skills.tools.tool}</th>
+                      <th scope="col">{skills.tools.usage}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="block desktop:table-row-group">
+                    {profileSkills.tools.items.map((item) => (
+                      <tr
+                        key={item.id}
+                        className="block border-t border-black/10 py-[3.08vw] first:border-t-0 desktop:table-row desktop:py-0 desktop:align-baseline"
+                      >
+                        <th
+                          className="block font-semibold desktop:table-cell desktop:py-[.63vw] desktop:pe-[1.67vw] desktop:whitespace-nowrap"
+                          scope="row"
+                        >
+                          {item.name}
+                        </th>
+                        <td className="block text-[3.59vw] desktop:table-cell desktop:py-[.63vw] desktop:text-[length:inherit]">{skills.tools.usages[item.id]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </dd>
+            </div>
           </dl>
         </div>
       </div>

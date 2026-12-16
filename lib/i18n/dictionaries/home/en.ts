@@ -4,13 +4,16 @@ const messages: HomeMessages = {
   work: {
     title: "[Work] Post-Launch Official Site for the Fictional Game “{game}”",
     description: "An official information hub for a game with a fully original IP.",
-    visit: "Visit site",
+    visit: "Visit the site",
+    site: "Website",
+    source: "Source Code",
     meta: {
       period: "Period",
       periodValue: "July–December 2026 (approx. 220 hours)",
-      role: "Role",
-      roleValue: "Planning, Information Architecture, Design, Coding",
-      stack: "Stack",
+      role: "Scope",
+      roleValue: "Planning, Information Architecture, UI Design, Front-End Implementation",
+      environment: "Environment",
+      environmentValue: "Images were edited in {tool}. Built with {stack}.",
     },
     overview: "Overview",
     documents: "Documents",
@@ -19,14 +22,26 @@ const messages: HomeMessages = {
     about: {
       heading: "Profile",
       lines: [
-        "Building on my development experience, I aim to be a web designer who conveys the world and appeal of a work while also pursuing ease of use.",
+        "After working in system development, operation and maintenance, I moved into web front-end development.",
+        "I am now working on self-initiated projects, aiming to become a web designer who conveys the appeal of games and entertainment works.",
+        "Building on my development experience, I value web design that expresses the world of a work while also caring for clear information, usability, and display speed.",
       ],
     },
     skills: {
-      heading: "Skills",
       design: {
         name: "Design",
-        items: ["Screen Design", "UI Improvement", "Responsive Design", "Component Design"],
+        items: ["Information Architecture", "Screen Design", "UI Improvement", "Responsive Design"],
+      },
+      frontend: ["Component Design"],
+      tools: {
+        tool: "Tool",
+        usage: "Used for",
+        usages: {
+          clipStudio: "Image editing, graphics, and UI parts",
+          git: "Version control",
+          chatGpt: "Exploring design ideas and generating images",
+          claudeCode: "Implementation and revision support",
+        },
       },
     },
     career: {

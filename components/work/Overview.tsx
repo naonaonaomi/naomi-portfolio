@@ -1,5 +1,5 @@
 import { FaGithub } from "react-icons/fa";
-import { MdWarningAmber } from "react-icons/md";
+import { MdLanguage, MdWarningAmber } from "react-icons/md";
 import { eclipseWork } from "@/lib/constants/site";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -13,18 +13,28 @@ function splitByMark({ text, mark }: WorkNotice) {
   return [text.slice(0, start), mark, text.slice(start + mark.length)];
 }
 
-// 作品の概要。制作情報、注意書き、GitHubへのボタンをまとめたカード
-export default function Overview({ locale, dict }: {
+// 作品の概要。制作情報、リンク、注意書きをまとめたカード
+export default function Overview({ href, locale, dict }: {
+  href: string; // 作品のサイトのURL
   locale: Locale;
   dict: Pick<Dictionary, "home">;
 }) {
   const { work } = dict.home;
 
-  // 制作情報。items は札にして並べる
-  const facts: { term: string; value?: string; items?: readonly string[]; outlined?: boolean }[] = [
-    { term: work.meta.period, value: work.meta.periodValue },
-    { term: work.meta.role,   items: work.meta.roleValue.split(/[、,]\s*/) },
-    { term: work.meta.stack,  items: eclipseWork.stack, outlined: true }, // 白い札にする
+  // 使用技術を、言語に合った区切りでつないだ文字
+  const stack = new Intl.ListFormat(locale, { type: "conjunction" }).format(eclipseWork.stack);
+
+  // 制作情報
+  const facts = [
+    { term: work.meta.period,      value: work.meta.periodValue },
+    { term: work.meta.role,        value: work.meta.roleValue },
+    { term: work.meta.environment, value: work.meta.environmentValue.replace("{tool}", eclipseWork.imageTool).replace("{stack}", stack) },
+  ];
+
+  // 作品のサイトとソースコードへのリンク
+  const links = [
+    { label: work.site,   href,                       Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
+    { label: work.source, href: eclipseWork.githubUrl, Icon: FaGithub,   filled: false },
   ];
 
   return (
@@ -35,35 +45,41 @@ export default function Overview({ locale, dict }: {
     >
       {/* 制作情報 */}
       <dl className="flex flex-col gap-[4.1vw] desktop:gap-[1.04vw]">
-        {facts.map(({ term, value, items, outlined }) => (
+        {facts.map(({ term, value }) => (
           <div
             key={term}
             className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
           >
             <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[7.14vw] desktop:flex-none desktop:text-[max(12px,.83vw)]">{term}</dt>
-            <dd className="min-w-0 wrap-anywhere desktop:flex-1">
-              {items ? (
-                <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
-                  {items.map((item) => (
-                    <li
-                      key={item}
-                      className={`rounded-full border px-[3.08vw] py-[.51vw] leading-[1.6] desktop:px-[.83vw] desktop:py-[.1vw] ${outlined ? "border-black/20 bg-white" : "border-transparent bg-gray-2"}`}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <span className="font-semibold">{value}</span>
-              )}
-            </dd>
+            <dd className="min-w-0 wrap-anywhere desktop:flex-1">{value}</dd>
           </div>
         ))}
       </dl>
 
-      {/* 注意書きとボタン */}
-      <div className="mt-[3.08vw] flex flex-col gap-[3.08vw] desktop:mt-[1.04vw] desktop:gap-[1.04vw]">
-        {/* 注意書き */}
+      {/* リンク */}
+      <ul className="grid grid-cols-2 gap-[2.05vw] desktop:gap-[.52vw]">
+        {links.map(({ label, href, Icon, filled }) => (
+          <li key={href}>
+            <a
+              className={`flex h-full min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border px-[3.08vw] py-[2.05vw] leading-[1.5] font-semibold
+                transition-[opacity,background-color,border-color] duration-200 motion-reduce:transition-none desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[.83vw] desktop:py-[.52vw]
+                ${filled ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 hover:border-cyan hover:bg-cyan/10"}`}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon
+                className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[max(14px,1.15vw)] desktop:w-[max(14px,1.15vw)]"
+                aria-hidden="true"
+              />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {/* 注意書き */}
+      <div className="flex flex-col gap-[3.08vw] desktop:gap-[1.04vw]">
         {workNotices[locale].map((notice) => (
           <p
             key={notice.text}
@@ -87,21 +103,6 @@ export default function Overview({ locale, dict }: {
             </span>
           </p>
         ))}
-
-        {/* GitHubへのボタン */}
-        <a
-          className="flex min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border border-black/20 font-semibold tracking-[.08em]
-            transition-colors duration-200 hover:border-cyan hover:bg-cyan/10 motion-reduce:transition-none desktop:gap-[.52vw] desktop:rounded-[.63vw]"
-          href={eclipseWork.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaGithub
-            className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[max(14px,1.15vw)] desktop:w-[max(14px,1.15vw)]"
-            aria-hidden="true"
-          />
-          GitHub
-        </a>
       </div>
     </section>
   );

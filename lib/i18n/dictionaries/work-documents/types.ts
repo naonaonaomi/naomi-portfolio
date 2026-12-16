@@ -54,27 +54,17 @@ export type DesignPart =
   | { kind: "colors"; items: ColorSample[] } // 色見本
   | { kind: "fonts"; items: FontSample[] };  // 書体見本
 
-// 「実装の工夫」のカードに付けるアイコンの名前
-export type FeatureIcon = "responsive" | "speed" | "accessibility" | "search";
-
-// 「サイト概要」のタブで使える本文
-export type SitePart =
-  | BasicPart
-  | { kind: "pages"; items: { name: string }[] }                // ページの一覧
-  | { kind: "stats"; items: { value: string; unit: string }[] } // 大きく出す数字と、その単位
-  | { kind: "features"; items: { icon: FeatureIcon; title: string; points: string[] }[] }; // 見出し付きの箇条書きを並べたカード
-
 // 「ゲーム概要」のタブで使える本文
 export type GamePart =
   | BasicPart
   | { kind: "keywords"; items: string[] }; // 横に並べる短い言葉
 
 // 工程のカードに付けるアイコンの名前
-export type ProcessIcon = "brief" | "research" | "idea" | "draft" | "code";
+export type ProcessIcon = "brief" | "research" | "idea" | "draft" | "adjust" | "code";
 
 // 工程の説明のひとかたまり
 export type ProcessDetail =
-  | { card: { icon: ProcessIcon; name: string }; lines: string[] } // カード。name は見出し、lines は1要素が1行
+  | { card: { icon: ProcessIcon; name: string }; lines: string[] } // カード。name は見出し、lines は1要素が1行、空の要素は空行
   | { badges: string[] };                                          // 横に並べる短い言葉
 
 // 制作の工程の1件

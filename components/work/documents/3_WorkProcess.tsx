@@ -1,4 +1,4 @@
-import { MdOutlineAutoAwesome, MdOutlineBrush, MdOutlineCode, MdOutlineDescription, MdOutlineImageSearch } from "react-icons/md";
+import { MdOutlineAutoAwesome, MdOutlineBrush, MdOutlineCode, MdOutlineDescription, MdOutlineImageSearch, MdOutlineTune } from "react-icons/md";
 import workProcess from "@/lib/i18n/dictionaries/work-documents/3_process";
 import type { ProcessIcon } from "@/lib/i18n/dictionaries/work-documents/types";
 
@@ -8,6 +8,7 @@ const processIcons: Record<ProcessIcon, typeof MdOutlineDescription> = {
   research: MdOutlineImageSearch,
   idea:     MdOutlineAutoAwesome,
   draft:    MdOutlineBrush,
+  adjust:   MdOutlineTune,
   code:     MdOutlineCode,
 };
 

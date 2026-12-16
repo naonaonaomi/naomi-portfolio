@@ -34,6 +34,7 @@ export default function Works({ locale, dict }: {
           {/* 概要 */}
           <div className="mt-[12.31vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0">
             <Overview
+              href={href}
               locale={locale}
               dict={dict}
             />

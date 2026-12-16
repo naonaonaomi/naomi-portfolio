@@ -26,10 +26,18 @@ export const portfolioSite = {
   },
 } as const;
 
-// プロフィールのスキルのうち、言語によらないもの
+// プロフィールのスキルのうち、言語によらないもの。tools の id は辞書の使用用途と対応する
 export const profileSkills = {
-  tools:    { name: "Tools",    items: ["CLIP STUDIO PAINT", "Git"] },
   frontend: { name: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
+  tools: {
+    name: "Tools",
+    items: [
+      { id: "clipStudio", name: "CLIP STUDIO PAINT" },
+      { id: "git",        name: "Git" },
+      { id: "chatGpt",    name: "ChatGPT" },
+      { id: "claudeCode", name: "Claude Code" },
+    ],
+  },
 } as const;
 
 // TOPページとマニフェストのパス。言語の部分は含まない。TOPページは /ja のように言語だけになる
@@ -49,5 +57,6 @@ export const eclipseWork = {
   name: "ECLIPSE",
   githubUrl: "https://github.com/naonaonaomi/eclipse",
   subtitle: "Ghost Awakening",
+  imageTool: "CLIP STUDIO PAINT",
   stack: ["Next.js", "React", "Tailwind CSS"],
 } as const;
