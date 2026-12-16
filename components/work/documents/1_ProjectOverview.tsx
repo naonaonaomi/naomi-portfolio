@@ -52,7 +52,7 @@ function ProjectPartView({ part }: {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-[3.08vw] font-semibold tracking-[.08em] text-cyan desktop:text-[max(10px,.73vw)]">{item.tag}</p>
+                  <p className="text-[3.08vw] font-semibold tracking-[.08em] text-cyan desktop:text-[max(12px,.83vw)]">{item.tag}</p>
                   <p className="mt-[1.03vw] font-semibold desktop:mt-[.21vw]">{item.name}</p>
                 </div>
               </div>

@@ -26,6 +26,12 @@ export const portfolioSite = {
   },
 } as const;
 
+// プロフィールのスキルのうち、言語によらないもの
+export const profileSkills = {
+  tools:    { name: "Tools",    items: ["CLIP STUDIO PAINT", "Git"] },
+  frontend: { name: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
+} as const;
+
 // TOPページとマニフェストのパス。言語の部分は含まない。TOPページは /ja のように言語だけになる
 export const homePath = "";
 export const manifestPath = "/manifest.webmanifest";

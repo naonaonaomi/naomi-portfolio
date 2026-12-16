@@ -18,7 +18,7 @@ function SitePartView({ part }: {
 }) {
   if (part.kind === "pages") {
     return (
-      <ul className="grid grid-cols-3 gap-[3.08vw] desktop:gap-[1.04vw]">
+      <ul className="grid grid-cols-2 gap-[3.08vw] desktop:grid-cols-4 desktop:gap-[1.04vw]">
         {part.items.map((item) => (
           <li
             key={item.name}
@@ -39,7 +39,7 @@ function SitePartView({ part }: {
             key={item.unit}
             className="flex items-baseline gap-[1.54vw] leading-[1.2] desktop:gap-[.42vw]"
           >
-            <span className="text-[10.26vw] font-semibold tracking-[-.02em] desktop:text-[max(28px,2.5vw)]">{item.value}</span>
+            <span className="text-[10.26vw] font-semibold tracking-[-.02em] desktop:text-[max(32px,2.71vw)]">{item.value}</span>
             <span className="text-cyan">{item.unit}</span>
           </li>
         ))}

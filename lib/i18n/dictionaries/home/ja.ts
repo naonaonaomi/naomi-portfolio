@@ -17,11 +17,32 @@ const messages = {
     documents: "ドキュメント",
   },
   // プロフィールの項目
-  profile: [
-    { heading: "プロフィール", body: "ここに自己紹介を書きます。" },
-    { heading: "スキル", body: "ここにスキルを書きます。" },
-    { heading: "経歴", body: "ここに経歴を書きます。" },
-  ],
+  profile: {
+    // 自己紹介。lines は1要素が1段落
+    about: {
+      heading: "プロフィール",
+      lines: [
+        "これまでの開発経験を活かし、作品の世界観や魅力を伝えながら、使いやすさも追求できるWebデザイナーを目指しています。",
+      ],
+    },
+    // スキル。ツールや技術の名前は lib/constants/site.ts にある
+    skills: {
+      heading: "スキル",
+      design: {
+        name: "Design",
+        items: ["画面設計", "UI改善", "レスポンシブデザイン", "コンポーネント設計"],
+      },
+    },
+    // 経歴。古い順に並べる
+    career: {
+      heading: "経歴",
+      items: [
+        { period: "2020.04 – 2024.01", role: "システム開発・運用保守" },
+        { period: "2024.02 – 2025.07", role: "Webシステム開発" },
+        { period: "2025.08 – 2026.10", role: "Webフロントエンド開発" },
+      ],
+    },
+  },
 };
 
 export type HomeMessages = typeof messages;

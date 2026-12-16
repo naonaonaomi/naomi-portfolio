@@ -60,7 +60,7 @@ export default function DocumentTabs({ tabs, label }: {
             className="flex min-h-[44px] flex-none items-center border-b-[length:var(--line-2)] border-transparent px-[4.1vw] text-[3.59vw] whitespace-nowrap text-cyan cursor-pointer
               transition-colors duration-200 aria-[selected=false]:hover:bg-cyan/10 motion-reduce:transition-none
               aria-selected:border-cyan aria-selected:bg-cyan aria-selected:font-semibold aria-selected:text-white
-              desktop:px-[1.67vw] desktop:text-[max(12px,.83vw)]"
+              desktop:px-[1.67vw] desktop:text-[max(14px,.94vw)]"
             type="button"
             role="tab"
             tabIndex={index === current ? 0 : -1}

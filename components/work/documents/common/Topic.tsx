@@ -6,7 +6,7 @@ export default function Topic({ label, children }: {
   children: ReactNode; // 本文
 }) {
   return (
-    <div className="border-t border-black/10 py-[8.21vw] first:border-t-0 desktop:grid desktop:grid-cols-[11.46vw_1fr] desktop:gap-x-[2.5vw] desktop:py-[2.5vw]">
+    <div className="border-t border-black/10 py-[8.21vw] first:border-t-0 desktop:grid desktop:grid-cols-[12.71vw_1fr] desktop:gap-x-[2.5vw] desktop:py-[2.5vw]">
       {/* 小見出し */}
       <h4
         className="mb-[4.1vw] border-s-[length:max(1px,1.03vw)] border-cyan ps-[2.56vw] text-[4.1vw] leading-[1.4] font-bold

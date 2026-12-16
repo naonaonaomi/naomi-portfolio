@@ -31,8 +31,8 @@ export default function WorkProcess() {
 
           {/* 工程 */}
           <div className="pb-[10.26vw] group-last:pb-0 desktop:pb-[2.92vw]">
-            <h4 className="flex items-baseline gap-[2.05vw] text-[3.59vw] leading-[1.2] font-bold text-cyan desktop:gap-[.52vw] desktop:text-[max(12px,.94vw)]">
-              <span className="flex-none text-[3.08vw] tracking-[.08em] desktop:text-[max(10px,.73vw)]">{step.label}</span>
+            <h4 className="flex items-baseline gap-[2.05vw] text-[3.59vw] leading-[1.2] font-bold text-cyan desktop:gap-[.52vw] desktop:text-[max(15px,1.04vw)]">
+              <span className="flex-none text-[3.08vw] tracking-[.08em] desktop:text-[max(12px,.83vw)]">{step.label}</span>
               {step.title}
             </h4>
 

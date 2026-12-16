@@ -108,16 +108,16 @@ function DesignPartView({ part }: {
               desktop:row-span-2 desktop:grid desktop:grid-rows-subgrid desktop:gap-y-0 desktop:rounded-[.63vw]"
           >
             {/* 書体の名前と使用箇所。名前はその書体で出す */}
-            <span className="flex flex-1 flex-col justify-center px-[4.1vw] py-[5.13vw] leading-[1.4] desktop:px-[1.04vw] desktop:py-[1.46vw]">
+            <span className="flex flex-1 flex-col justify-center px-[4.1vw] py-[3.08vw] leading-[1.4] desktop:px-[1.04vw] desktop:py-[.83vw]">
               {item.names.map((name) => (
                 <span
                   key={name.font}
-                  className={`block text-[6.15vw] desktop:text-[max(18px,1.67vw)] ${sampleFonts[name.font]}`}
+                  className={`block text-[4.62vw] desktop:text-[max(18px,1.25vw)] ${sampleFonts[name.font]}`}
                 >
                   {name.text}
                 </span>
               ))}
-              <span className="mt-[1.54vw] block text-cyan desktop:mt-[.42vw]">{item.usage}</span>
+              <span className="mt-[1.03vw] block text-cyan desktop:mt-[.21vw]">{item.usage}</span>
             </span>
 
             {/* 選んだ理由 */}

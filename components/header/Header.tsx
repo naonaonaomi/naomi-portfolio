@@ -60,7 +60,7 @@ export default function PortfolioHeader({ locale, dict }: {
           <span
             className="text-[4.1vw] leading-[1] font-bold tracking-[-.02em]
               transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.59vw]
-              desktop:text-[max(15px,1.25vw)] desktop:group-data-[scrolled=true]:text-[max(14px,1.04vw)]"
+              desktop:text-[max(18px,1.35vw)] desktop:group-data-[scrolled=true]:text-[max(16px,1.15vw)]"
           >
             {portfolioSite.headerName}
           </span>

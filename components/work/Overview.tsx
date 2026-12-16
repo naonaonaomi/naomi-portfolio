@@ -30,7 +30,7 @@ export default function Overview({ locale, dict }: {
   return (
     <section
       className="flex flex-col gap-[5.13vw] rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] text-[3.85vw] leading-[1.8]
-        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[max(12px,.83vw)]"
+        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[max(14px,.94vw)]"
       aria-label={work.overview}
     >
       {/* 制作情報 */}
@@ -40,7 +40,7 @@ export default function Overview({ locale, dict }: {
             key={term}
             className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
           >
-            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[6.25vw] desktop:flex-none desktop:text-[max(10px,.73vw)]">{term}</dt>
+            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[7.14vw] desktop:flex-none desktop:text-[max(12px,.83vw)]">{term}</dt>
             <dd className="min-w-0 wrap-anywhere desktop:flex-1">
               {items ? (
                 <ul className="flex flex-wrap gap-[1.54vw] desktop:gap-[.42vw]">
@@ -67,8 +67,7 @@ export default function Overview({ locale, dict }: {
         {workNotices[locale].map((notice) => (
           <p
             key={notice.text}
-            className="flex gap-[2.05vw] rounded-[2.05vw] bg-red px-[3.59vw] py-[3.08vw] leading-[1.7] whitespace-pre-line text-white
-              desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[1.04vw] desktop:py-[.83vw]"
+            className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"
           >
             <MdWarningAmber
               className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[max(14px,1.25vw)] desktop:w-[max(14px,1.25vw)]"

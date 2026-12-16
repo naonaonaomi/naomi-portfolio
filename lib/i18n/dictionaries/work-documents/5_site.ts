@@ -11,6 +11,7 @@ const tab: WorkDocument<SitePart> = {
           kind: "pages",
           items: [
             { name: "TOPページ" },
+            { name: "ニュースページ" },
             { name: "製品ページ" },
             { name: "404・エラー画面" },
           ],
@@ -30,7 +31,6 @@ const tab: WorkDocument<SitePart> = {
         {
           kind: "list",
           items: [
-            "言語のないURLは、ブラウザの言語に合わせたページへ振り分けます",
             "アラビア語は、文を右から左へ組みます",
           ],
         },
@@ -71,7 +71,7 @@ const tab: WorkDocument<SitePart> = {
               icon: "search",
               title: "検索・SNS対応",
               points: [
-                "ページごとに、正規URLと各言語版のURLを検索エンジンへ伝えます",
+                "正規URLと各言語版のURLを検索エンジンへ伝えます",
                 "SNSの共有カード（OGP）、サイトマップ、robots.txt、言語別のWebアプリマニフェストを用意",
               ],
             },
