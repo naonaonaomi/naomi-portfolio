@@ -1,11 +1,9 @@
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { portfolioSite } from "@/lib/constants/site";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import common from "@/lib/content/common";
 
 // サイト共通のフッター
-export default function PortfolioFooter({ dict }: {
-  dict: Pick<Dictionary, "common">;
-}) {
+export default function PortfolioFooter() {
   return (
     <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
       <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© 2026 {portfolioSite.author}</p>
@@ -14,7 +12,7 @@ export default function PortfolioFooter({ dict }: {
       <a
         className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center transition-colors duration-200 hover:text-cyan motion-reduce:transition-none desktop:h-[2.92vw] desktop:w-[2.92vw]"
         href="#top"
-        aria-label={dict.common.toTop}
+        aria-label={common.toTop}
       >
         <MdOutlineKeyboardArrowUp
           className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[1.46vw] desktop:w-[1.46vw]"

@@ -3,7 +3,7 @@
 ## Structure and Data
 
 - Use `app` for page composition, `components` for UI, and `lib` for data and shared logic.
-- Keep display data in one place. Reference language-independent constants from `lib/constants` and translations from `lib/i18n/dictionaries`.
+- Keep display data in one place. Reference constants from `lib/constants` and display text from `lib/content`.
 
 ## Code and Colors
 
@@ -62,5 +62,3 @@ Formats:
 - **Component headers:** One line on the component's role at the top, above `"use client"`, followed by one blank line.
 - **JSX blocks:** A short name only, such as `{/* News list */}`, on meaningful blocks. Do not add position, layout, or behavior.
 - **Member notes:** For members listed one per line (types, enums, parameter object types, object constants), comment only where needed, at the end of the line. Align `//` within each block. Shorten a long note instead of wrapping it.
-
-The locale list and language-addition instructions at the top of `lib/i18n/config.ts` are exempt from the line limit.

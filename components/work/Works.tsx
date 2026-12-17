@@ -1,17 +1,12 @@
 import Documents from "@/components/work/documents/Documents";
 import Overview from "@/components/work/Overview";
 import Screenshot from "@/components/work/Screenshot";
-import { eclipseUrl, eclipseWork } from "@/lib/constants/site";
-import { localeMeta, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { eclipseTopUrl, eclipseWork } from "@/lib/constants/site";
+import home from "@/lib/content/home";
 
 // 作品の紹介。スクリーンショット、概要、制作資料を並べる
-export default function Works({ locale, dict }: {
-  locale: Locale;
-  dict: Pick<Dictionary, "home">;
-}) {
-  const { work } = dict.home;
-  const href = `${eclipseUrl}/${localeMeta[locale].eclipse}`;
+export default function Works() {
+  const { work } = home;
 
   // 作品名を入れた見出し
   const title = work.title.replace("{game}", `${eclipseWork.name}: ${eclipseWork.subtitle.toUpperCase()}`);
@@ -26,18 +21,14 @@ export default function Works({ locale, dict }: {
       <article className="mt-[8.21vw] desktop:mt-[3.33vw]">
         <div className="desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-x-[2.5vw]">
           <Screenshot
-            href={href}
+            href={eclipseTopUrl}
             title={title}
             visit={work.visit}
           />
 
           {/* 概要 */}
           <div className="mt-[12.31vw] desktop:col-span-5 desktop:col-start-8 desktop:mt-0">
-            <Overview
-              href={href}
-              locale={locale}
-              dict={dict}
-            />
+            <Overview />
           </div>
         </div>
 

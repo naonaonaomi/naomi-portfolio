@@ -6,6 +6,4 @@ const messages = {
   ogImageAlt: "Naomi Portfolio — Webデザインと開発",
 };
 
-export type CommonMessages = typeof messages;
-
 export default messages;

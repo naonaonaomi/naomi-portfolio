@@ -12,6 +12,4 @@ const messages = {
   toTop: "トップページへ戻る",
 };
 
-export type StatusMessages = typeof messages;
-
 export default messages;

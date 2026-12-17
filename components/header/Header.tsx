@@ -6,16 +6,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { homePath, portfolioSite } from "@/lib/constants/site";
-import { localePath, type Locale } from "@/lib/i18n/config";
 
 // ヘッダーを低くし始めるスクロール量（px）
 const shrinkAfter = 8;
 
-export default function PortfolioHeader({ locale }: {
-  locale: Locale;
-}) {
-  const home = localePath(locale, homePath);
-
+export default function PortfolioHeader() {
   const [scrolled, setScrolled] = useState(false); // ページをスクロールしたか
 
   // スクロール量を見て、ヘッダーの高さを切り替える
@@ -40,7 +35,7 @@ export default function PortfolioHeader({ locale }: {
         {/* サイト名 */}
         <Link
           className="flex min-h-[44px] items-center gap-[1.54vw] desktop:gap-[.52vw]"
-          href={home}
+          href={homePath}
           aria-label={portfolioSite.title}
         >
           <Image

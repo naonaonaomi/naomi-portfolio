@@ -1,7 +1,7 @@
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
-import gameOverview from "@/lib/i18n/dictionaries/work-documents/5_game";
-import type { GamePart } from "@/lib/i18n/dictionaries/work-documents/types";
+import gameOverview from "@/lib/content/work-documents/5_game";
+import type { GamePart } from "@/lib/content/work-documents/types";
 
 // 本文のひとかたまりを、種類に合わせた形で出す
 function GamePartView({ part }: {

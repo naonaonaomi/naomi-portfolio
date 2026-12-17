@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { eclipseThumbnail, eclipseUrl } from "@/lib/constants/site";
+import { eclipseThumbnail, eclipseTopUrl } from "@/lib/constants/site";
 
 // 1日ごとに撮り直す。その間は、撮った画像をそのまま返す
 export const dynamic = "force-static";
@@ -44,7 +44,7 @@ async function capture() {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: eclipseThumbnail.width, height: eclipseThumbnail.height });
-    await page.goto(`${eclipseUrl}/ja`, { waitUntil: "networkidle2", timeout: 30000 });
+    await page.goto(eclipseTopUrl, { waitUntil: "networkidle2", timeout: 30000 });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await new Promise((resolve) => setTimeout(resolve, 3000));
 

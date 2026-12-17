@@ -17,9 +17,6 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/screenshots/eclipse.jpg": ["./node_modules/@sparticuz/chromium/bin/**", "./public/works/eclipse.jpg"],
   },
-  experimental: {
-    globalNotFound: true, // app/global-not-found.tsx を、どのページにも当てはまらないURLの404に使う
-  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

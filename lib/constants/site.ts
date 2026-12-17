@@ -9,11 +9,16 @@ export const siteUrl = (
 // NEXT_PUBLIC_ECLIPSE_URL で差し替えられる
 export const eclipseUrl = (process.env.NEXT_PUBLIC_ECLIPSE_URL || "https://eclipse-three-olive.vercel.app").replace(/\/+$/, "");
 
+// 作品「ECLIPSE」の日本語版TOPページのURL
+export const eclipseTopUrl = `${eclipseUrl}/ja`;
+
 // サイト共通の定数
 export const portfolioSite = {
   title: "Naomi Portfolio",
   author: "Naomi",
   headerName: "松尾 直実",
+  lang: "ja",        // ページの言語
+  ogLocale: "ja_JP", // SNSの共有カードに伝える言語と地域
   themeColor: "#F1F1F1",
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
@@ -26,7 +31,7 @@ export const portfolioSite = {
   },
 } as const;
 
-// プロフィールのスキルのうち、言語によらないもの。tools の id は辞書の使用用途と対応する
+// プロフィールのスキルのうち、ツールや技術の名前。tools の id は lib/content/home.ts の使用用途と対応する
 export const profileSkills = {
   frontend: { name: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
   tools: {
@@ -40,9 +45,8 @@ export const profileSkills = {
   },
 } as const;
 
-// TOPページとマニフェストのパス。言語の部分は含まない。TOPページは /ja のように言語だけになる
-export const homePath = "";
-export const manifestPath = "/manifest.webmanifest";
+// TOPページのパス
+export const homePath = "/";
 
 // 作品「ECLIPSE」のサムネイル。TOPページのスクリーンショット
 export const eclipseThumbnail = {
@@ -52,7 +56,7 @@ export const eclipseThumbnail = {
   height: 900,
 } as const;
 
-// 作品「ECLIPSE」の、言語によらない情報
+// 作品「ECLIPSE」の名前や使用技術
 export const eclipseWork = {
   name: "ECLIPSE",
   githubUrl: "https://github.com/naonaonaomi/eclipse",

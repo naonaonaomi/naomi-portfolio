@@ -61,6 +61,4 @@ const messages = {
   },
 };
 
-export type HomeMessages = typeof messages;
-
 export default messages;

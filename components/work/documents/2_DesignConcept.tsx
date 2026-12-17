@@ -2,8 +2,8 @@ import { MdOutlineDeveloperBoard, MdOutlineMonitor, MdOutlinePrecisionManufactur
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
 import { sampleFonts } from "@/lib/fonts";
-import designConcept from "@/lib/i18n/dictionaries/work-documents/2_design-concept";
-import type { DesignPart, MotifIcon } from "@/lib/i18n/dictionaries/work-documents/types";
+import designConcept from "@/lib/content/work-documents/2_design-concept";
+import type { DesignPart, MotifIcon } from "@/lib/content/work-documents/types";
 
 // モチーフのカードの見出しに付けるアイコン
 const motifIcons: Record<MotifIcon, typeof MdOutlineMonitor> = {

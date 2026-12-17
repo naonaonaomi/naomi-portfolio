@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { portfolioSite, profileSkills } from "@/lib/constants/site";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import home from "@/lib/content/home";
 
 // プロフィール。自己紹介と経歴、スキルのカードを並べる
-export default function Profile({ dict }: {
-  dict: Pick<Dictionary, "home">;
-}) {
-  const { about, skills, career } = dict.home.profile;
+export default function Profile() {
+  const { about, skills, career } = home.profile;
 
   // 札にして並べるスキルの分類
   const skillGroups: { name: string; items: readonly string[] }[] = [

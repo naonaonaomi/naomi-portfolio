@@ -2,47 +2,30 @@
 
 import type { Metadata } from "next";
 import { portfolioSite } from "@/lib/constants/site";
-import { localePath, locales, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import common from "@/lib/content/common";
 
-// ロケールを OGP の形（ja_JP）にする
-function ogLocale(locale: Locale) {
-  const { language, region } = new Intl.Locale(locale).maximize();
-
-  return `${language}_${region}`;
-}
-
-// ページごとのメタデータを作る。正規URL、言語版の一覧、SNSの共有カードを含む
-export function pageMetadata({ locale, path, dict }: {
-  locale: Locale;
-  path: string; // 言語の部分を含まないパス
-  dict: Pick<Dictionary, "common">;
+// ページごとのメタデータを作る。正規URLとSNSの共有カードを含む
+export function pageMetadata({ path }: {
+  path: string; // ページのパス
 }): Metadata {
-  const image = { ...portfolioSite.ogImage, alt: dict.common.ogImageAlt };
+  const image = { ...portfolioSite.ogImage, alt: common.ogImageAlt };
 
   return {
-    description: dict.common.description,
-    alternates: {
-      canonical: localePath(locale, path),
-      languages: {
-        ...Object.fromEntries(locales.map((target) => [target, localePath(target, path)])),
-        "x-default": path || "/", // 言語なしのURL
-      },
-    },
+    description: common.description,
+    alternates: { canonical: path },
     openGraph: {
       type: "website",
       siteName: portfolioSite.title,
       title: portfolioSite.title,
-      description: dict.common.description,
-      url: localePath(locale, path),
-      locale: ogLocale(locale),
-      alternateLocale: locales.filter((target) => target !== locale).map(ogLocale),
+      description: common.description,
+      url: path,
+      locale: portfolioSite.ogLocale,
       images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: portfolioSite.title,
-      description: dict.common.description,
+      description: common.description,
       images: [image],
     },
   };

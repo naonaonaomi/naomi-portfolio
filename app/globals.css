@@ -19,7 +19,7 @@
   --gutter: 5.13vw;                                                    /* ページの左右の余白 */
   --line-2: max(1px, .64vw);                                           /* モックで 2px の枠線 */
   --ease: cubic-bezier(.16, 1, .3, 1);                                 /* 動きの緩急 */
-  --cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo"; /* 日本語のページのフォント */
+  --cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo"; /* 日本語のフォント */
   --header-height: 10.26vw;                                            /* ヘッダーの高さ */
   --header-height-scrolled: 7.69vw;                                    /* スクロールした後のヘッダーの高さ */
 
@@ -28,18 +28,6 @@
     --line-2: max(1px, .13vw);
     --header-height: 3.33vw;
     --header-height-scrolled: 2.19vw;
-  }
-
-  &:lang(ko) {
-    --cjk: "Apple SD Gothic Neo", "Malgun Gothic";
-  }
-
-  &:lang(zh-Hans) {
-    --cjk: "PingFang SC", "Microsoft YaHei";
-  }
-
-  &:lang(zh-Hant) {
-    --cjk: "PingFang TC", "Microsoft JhengHei";
   }
 }
 

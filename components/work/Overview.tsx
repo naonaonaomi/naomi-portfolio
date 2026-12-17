@@ -1,9 +1,8 @@
 import { FaGithub } from "react-icons/fa";
 import { MdLanguage, MdWarningAmber } from "react-icons/md";
-import { eclipseWork } from "@/lib/constants/site";
-import type { Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { workNotices, type WorkNotice } from "@/lib/i18n/dictionaries/work-notices";
+import { eclipseTopUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
+import home from "@/lib/content/home";
+import { workNotices, type WorkNotice } from "@/lib/content/work-notices";
 
 // 注意書きを、太字にする言葉の前、その言葉、後ろの3つに分ける
 function splitByMark({ text, mark }: WorkNotice) {
@@ -14,15 +13,11 @@ function splitByMark({ text, mark }: WorkNotice) {
 }
 
 // 作品の概要。制作情報、リンク、注意書きをまとめたカード
-export default function Overview({ href, locale, dict }: {
-  href: string; // 作品のサイトのURL
-  locale: Locale;
-  dict: Pick<Dictionary, "home">;
-}) {
-  const { work } = dict.home;
+export default function Overview() {
+  const { work } = home;
 
-  // 使用技術を、言語に合った区切りでつないだ文字
-  const stack = new Intl.ListFormat(locale, { type: "conjunction" }).format(eclipseWork.stack);
+  // 使用技術を、日本語の区切りでつないだ文字
+  const stack = new Intl.ListFormat(portfolioSite.lang, { type: "conjunction" }).format(eclipseWork.stack);
 
   // 制作情報
   const facts = [
@@ -33,7 +28,7 @@ export default function Overview({ href, locale, dict }: {
 
   // 作品のサイトとソースコードへのリンク
   const links = [
-    { label: work.site,   href,                       Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
+    { label: work.site,   href: eclipseTopUrl,         Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
     { label: work.source, href: eclipseWork.githubUrl, Icon: FaGithub,   filled: false },
   ];
 
@@ -80,7 +75,7 @@ export default function Overview({ href, locale, dict }: {
 
       {/* 注意書き */}
       <div className="flex flex-col gap-[3.08vw] desktop:gap-[1.04vw]">
-        {workNotices[locale].map((notice) => (
+        {workNotices.map((notice) => (
           <p
             key={notice.text}
             className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"

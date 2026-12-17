@@ -2,27 +2,14 @@
 
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { Fragment, useEffect } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { homePath, portfolioSite } from "@/lib/constants/site";
-import { defaultLocale, isLocale, localePath, type Locale } from "@/lib/i18n/config";
-import ja, { type StatusMessages } from "@/lib/i18n/dictionaries/status/ja";
+import { homePath } from "@/lib/constants/site";
+import status from "@/lib/content/status";
 
-// 言語ごとの文章
-const messages: Record<Locale, StatusMessages> = { ja };
-
-export default function NotFoundScreen({ showSiteName = false }: {
-  showSiteName?: boolean; // サイト名を出すか。ヘッダーのないページで渡す
-}) {
-  // URLの言語に合わせる。対応していない言語なら既定の言語にする
-  const { lang } = useParams<{ lang?: string }>();
-  const locale = lang && isLocale(lang) ? lang : defaultLocale;
-  const text = messages[locale];
-  const { label, heading, body } = text.notFound;
-  const home = localePath(locale, homePath);
+export default function NotFoundScreen() {
+  const { label, heading, body } = status.notFound;
 
   // 表示している間だけ、タブの名前の先頭に案内を付ける
   useEffect(() => {
@@ -35,25 +22,7 @@ export default function NotFoundScreen({ showSiteName = false }: {
   }, [label]);
 
   return (
-    <div className="relative px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">
-      {/* サイト名 */}
-      {showSiteName && (
-        <Link
-          className="absolute top-0 left-[var(--gutter)] flex h-[var(--header-height)] items-center gap-[1.54vw] desktop:gap-[.52vw]"
-          href={home}
-        >
-          <Image
-            src={portfolioSite.icons.app192}
-            alt=""
-            width={192}
-            height={192}
-            unoptimized
-            className="h-[5.64vw] w-[5.64vw] flex-none rounded-full border border-black/10 desktop:h-[1.67vw] desktop:w-[1.67vw]"
-          />
-          <span className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">{portfolioSite.title}</span>
-        </Link>
-      )}
-
+    <div className="px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">
       {/* 案内の文章 */}
       <p className="text-[3.59vw] leading-[1.6] font-semibold tracking-[.14em] text-cyan uppercase desktop:text-[1.04vw]">404 Not Found</p>
       <h1 className="mt-[4.1vw] text-[6.15vw] leading-[1.4] font-semibold whitespace-pre-line desktop:mt-[1.25vw] desktop:text-[2.08vw]">{heading}</h1>
@@ -71,9 +40,9 @@ export default function NotFoundScreen({ showSiteName = false }: {
         className="group mt-[6.15vw] inline-flex min-h-[44px] items-center gap-[2.05vw] bg-cyan pr-[4.1vw] pl-[5.13vw] text-[3.59vw] font-semibold tracking-[.08em] text-black
           transition-colors duration-200 hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white motion-reduce:transition-none
           desktop:mt-[1.67vw] desktop:gap-[.42vw] desktop:pr-[.83vw] desktop:pl-[1.25vw] desktop:text-[.94vw]"
-        href={home}
+        href={homePath}
       >
-        {text.toTop}
+        {status.toTop}
         <MdOutlineKeyboardArrowRight
           className="h-[5.13vw] w-[5.13vw] flex-none
             transition-[translate] duration-200 ease-out group-hover:translate-x-[1.03vw] group-focus-visible:translate-x-[1.03vw] motion-reduce:transition-none
