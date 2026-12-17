@@ -14,9 +14,9 @@ export const eclipseTopUrl = `${eclipseUrl}/ja`;
 
 // サイト共通の定数
 export const portfolioSite = {
-  title: "Naomi Portfolio",
-  author: "Naomi",
-  headerName: "松尾 直実",
+  title: "松尾 直実 ポートフォリオ",
+  author: "松尾 直実",
+  headerName: "松尾 直実 ポートフォリオ",
   lang: "ja",        // ページの言語
   ogLocale: "ja_JP", // SNSの共有カードに伝える言語と地域
   themeColor: "#F1F1F1",

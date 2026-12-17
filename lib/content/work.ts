@@ -22,7 +22,7 @@ const messages = {
   // 制作情報の見出しと内容
   meta: {
     period: "制作期間",
-    periodValue: "2026年7月〜12月（約220時間）",
+    periodValue: "2026年7月〜12月（約230時間）",
     role: "担当範囲",
     roleValue: "企画、情報設計、UIデザイン、フロントエンド実装",
     environment: "制作環境",

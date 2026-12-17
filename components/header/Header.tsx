@@ -49,9 +49,9 @@ export default function PortfolioHeader() {
               desktop:h-[1.67vw] desktop:w-[1.67vw] desktop:group-data-[scrolled=true]:h-[1.35vw] desktop:group-data-[scrolled=true]:w-[1.35vw]"
           />
           <span
-            className="text-[4.1vw] leading-[1] font-bold tracking-[-.02em]
-              transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.59vw]
-              desktop:text-[1.35vw] desktop:group-data-[scrolled=true]:text-[1.15vw]"
+            className="text-[3.59vw] leading-[1] font-bold tracking-[-.02em]
+              transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.08vw]
+              desktop:text-[1.04vw] desktop:group-data-[scrolled=true]:text-[.94vw]"
           >
             {portfolioSite.headerName}
           </span>

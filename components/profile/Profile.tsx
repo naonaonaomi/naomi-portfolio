@@ -36,7 +36,7 @@ export default function Profile() {
               sizes="(min-width: 761px) 5vw, 19vw"
               className="h-[18.46vw] w-[18.46vw] flex-none rounded-full border border-black/10 desktop:h-[5vw] desktop:w-[5vw]"
             />
-            <p className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.06em] desktop:text-[1.67vw]">{portfolioSite.headerName}</p>
+            <p className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.06em] desktop:text-[1.67vw]">{portfolioSite.author}</p>
           </div>
 
           <div className="mt-[6.15vw] grid gap-[3.08vw] ps-[3.08vw] desktop:mt-[1.67vw] desktop:gap-[.83vw] desktop:ps-0">
