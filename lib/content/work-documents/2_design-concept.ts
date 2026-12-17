@@ -46,7 +46,7 @@ const tab: WorkDocument<DesignPart> = {
             {
               names: [{ font: "goldman", text: "Goldman（700）" }],
               usage: "セクション見出し",
-              reason: "メカニックで力強く、派手すぎないので、スクロール時にも目立ちます",
+              reason: "メカニックで力強く、スクロール時にも目立ちます",
             },
             {
               names: [{ font: "orbitron", text: "Orbitron（800）" }],
@@ -65,7 +65,7 @@ const tab: WorkDocument<DesignPart> = {
                 { font: "notoSansJp", text: "Notoシリーズ" },
               ],
               usage: "本文、各言語の文字",
-              reason: "周囲となじんで、違和感なく読めるフォントです",
+              reason: "周囲となじんで、違和感なく読めます",
             },
           ],
         },

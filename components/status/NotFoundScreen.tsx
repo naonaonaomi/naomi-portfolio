@@ -1,25 +1,13 @@
 // 404を伝える案内
 
-"use client";
-
 import Link from "next/link";
-import { Fragment, useEffect } from "react";
+import { Fragment } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { homePath } from "@/lib/constants/site";
 import status from "@/lib/content/status";
 
 export default function NotFoundScreen() {
-  const { label, heading, body } = status.notFound;
-
-  // 表示している間だけ、タブの名前の先頭に案内を付ける
-  useEffect(() => {
-    const original = document.title;
-    document.title = `${label} | ${original}`;
-
-    return () => {
-      document.title = original;
-    };
-  }, [label]);
+  const { heading, body } = status.notFound;
 
   return (
     <div className="px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">

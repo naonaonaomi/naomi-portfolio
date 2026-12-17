@@ -1,23 +1,12 @@
 import { FaGithub } from "react-icons/fa";
 import { MdLanguage, MdWarningAmber } from "react-icons/md";
-import { eclipseTopUrl, eclipseWork, portfolioSite } from "@/lib/constants/site";
-import home from "@/lib/content/home";
-import { workNotices, type WorkNotice } from "@/lib/content/work-notices";
-
-// 注意書きを、太字にする言葉の前、その言葉、後ろの3つに分ける
-function splitByMark({ text, mark }: WorkNotice) {
-  const start = mark ? text.indexOf(mark) : -1;
-  if (!mark || start < 0) return [text];
-
-  return [text.slice(0, start), mark, text.slice(start + mark.length)];
-}
+import { eclipseTopUrl, eclipseWork } from "@/lib/constants/site";
+import work from "@/lib/content/work";
 
 // 作品の概要。制作情報、リンク、注意書きをまとめたカード
 export default function Overview() {
-  const { work } = home;
-
-  // 使用技術を、日本語の区切りでつないだ文字
-  const stack = new Intl.ListFormat(portfolioSite.lang, { type: "conjunction" }).format(eclipseWork.stack);
+  // 使用技術を「、」でつないだ文字
+  const stack = eclipseWork.stack.join("、");
 
   // 制作情報
   const facts = [
@@ -75,29 +64,27 @@ export default function Overview() {
 
       {/* 注意書き */}
       <div className="flex flex-col gap-[3.08vw] desktop:gap-[1.04vw]">
-        {workNotices.map((notice) => (
-          <p
-            key={notice.text}
-            className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"
-          >
-            <MdWarningAmber
-              className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[1.25vw] desktop:w-[1.25vw]"
-              aria-hidden="true"
-            />
-            <span>
-              {splitByMark(notice).map((part, index) => (
-                index === 1 ? (
-                  <strong
-                    key={index}
-                    className="font-extrabold"
-                  >
-                    {part}
-                  </strong>
-                ) : part
-              ))}
-            </span>
-          </p>
-        ))}
+        {work.notices.map(({ text, mark }) => {
+          // 太字にする言葉の前と後ろ
+          const [before, after] = mark ? text.split(mark) : [text];
+
+          return (
+            <p
+              key={text}
+              className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"
+            >
+              <MdWarningAmber
+                className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[1.25vw] desktop:w-[1.25vw]"
+                aria-hidden="true"
+              />
+              <span>
+                {before}
+                {mark && <strong className="font-extrabold">{mark}</strong>}
+                {after}
+              </span>
+            </p>
+          );
+        })}
       </div>
     </section>
   );

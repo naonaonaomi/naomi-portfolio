@@ -31,7 +31,7 @@ export const portfolioSite = {
   },
 } as const;
 
-// プロフィールのスキルのうち、ツールや技術の名前。tools の id は lib/content/home.ts の使用用途と対応する
+// プロフィールのスキルのうち、ツールや技術の名前。tools の id は lib/content/profile.ts の使用用途と対応する
 export const profileSkills = {
   frontend: { name: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
   tools: {

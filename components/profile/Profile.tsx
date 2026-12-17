@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import { portfolioSite, profileSkills } from "@/lib/constants/site";
-import home from "@/lib/content/home";
+import profile from "@/lib/content/profile";
 
 // プロフィール。自己紹介と経歴、スキルのカードを並べる
 export default function Profile() {
-  const { about, skills, career } = home.profile;
+  const { about, skills, career } = profile;
 
   // 札にして並べるスキルの分類
   const skillGroups: { name: string; items: readonly string[] }[] = [
@@ -17,16 +18,16 @@ export default function Profile() {
       id="profile"
       className="px-[var(--gutter)] pb-[24.62vw] desktop:pb-[9.38vw]"
     >
-      <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[1.67vw] desktop:tracking-[.14em]">{about.heading}</h2>
+      <h2 className="text-center text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-left desktop:text-[1.67vw] desktop:tracking-[.14em]">{about.heading}</h2>
 
       <div
         className="mt-[8.21vw] grid gap-y-[12.31vw] text-[3.85vw] leading-[1.8]
           desktop:mt-[3.33vw] desktop:grid-cols-12 desktop:items-start desktop:gap-x-[2.5vw] desktop:gap-y-[5vw] desktop:text-[1.04vw]"
       >
         {/* 自己紹介 */}
-        <div className="min-w-0 desktop:col-span-5">
+        <div className="min-w-0 text-center desktop:col-span-5 desktop:text-left">
           {/* アイコンと名前 */}
-          <div className="flex items-center gap-[4.1vw] desktop:gap-[1.25vw]">
+          <div className="flex items-center justify-center gap-[4.1vw] desktop:justify-start desktop:gap-[1.25vw]">
             <Image
               src={portfolioSite.icons.app512}
               alt=""
@@ -38,27 +39,36 @@ export default function Profile() {
             <p className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.06em] desktop:text-[1.67vw]">{portfolioSite.headerName}</p>
           </div>
 
-          <div className="mt-[6.15vw] grid gap-[3.08vw] desktop:mt-[1.67vw] desktop:gap-[.83vw]">
+          <div className="mx-auto mt-[6.15vw] grid w-[76.92vw] gap-[3.08vw] desktop:mx-0 desktop:mt-[1.67vw] desktop:w-auto desktop:gap-[.83vw]">
             {about.lines.map((line) => (
-              <p key={line}>{line}</p>
+              <p key={line}>
+                {line.split("\n").map((part, index) => (
+                  <Fragment key={part}>
+                    {index > 0 && <br className="desktop:hidden" />}
+                    {part.trim()}
+                  </Fragment>
+                ))}
+              </p>
             ))}
           </div>
 
           {/* 経歴 */}
           <div className="mt-[6.15vw] border-t border-black/10 pt-[5.13vw] desktop:mt-[1.67vw] desktop:pt-[1.46vw]">
-            <h3 className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:text-[.83vw]">{career.heading}</h3>
+            <div className="mx-auto w-fit text-left desktop:mx-0 desktop:w-auto">
+              <h3 className="-ms-[3.08vw] text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:ms-0 desktop:text-[.83vw]">{career.heading}</h3>
 
-            <ol className="mt-[1.54vw] grid gap-[1.03vw] text-[3.33vw] leading-[1.6] desktop:mt-[.42vw] desktop:gap-[.21vw] desktop:text-[.94vw]">
-              {career.items.map((item) => (
-                <li
-                  key={item.period}
-                  className="flex items-baseline gap-[3.08vw] desktop:gap-[1.04vw]"
-                >
-                  <p className="flex-none whitespace-nowrap tabular-nums opacity-60">{item.period}</p>
-                  <p>{item.role}</p>
-                </li>
-              ))}
-            </ol>
+              <ol className="mt-[1.54vw] grid gap-[1.03vw] text-[3.33vw] leading-[1.6] desktop:mt-[.42vw] desktop:gap-[.21vw] desktop:text-[.94vw]">
+                {career.items.map((item) => (
+                  <li
+                    key={item.period}
+                    className="flex items-baseline gap-[3.08vw] desktop:gap-[1.04vw]"
+                  >
+                    <p className="flex-none whitespace-nowrap tabular-nums opacity-60">{item.period}</p>
+                    <p>{item.role}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
 

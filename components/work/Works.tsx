@@ -2,12 +2,10 @@ import Documents from "@/components/work/documents/Documents";
 import Overview from "@/components/work/Overview";
 import Screenshot from "@/components/work/Screenshot";
 import { eclipseTopUrl, eclipseWork } from "@/lib/constants/site";
-import home from "@/lib/content/home";
+import work from "@/lib/content/work";
 
 // 作品の紹介。スクリーンショット、概要、制作資料を並べる
 export default function Works() {
-  const { work } = home;
-
   // 作品名を入れた見出し
   const title = work.title.replace("{game}", `${eclipseWork.name}: ${eclipseWork.subtitle.toUpperCase()}`);
 
