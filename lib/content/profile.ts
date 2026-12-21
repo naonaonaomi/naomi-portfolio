@@ -9,23 +9,27 @@ const messages = {
       "これまでの開発経験を活かし、作品の世界観を表現することに加え、情報の分かりやすさや操作性にも配慮したWebデザインを大切にしています。",
     ],
   },
-  // スキル。ツールや技術の名前は lib/constants/site.ts にある
+  // スキル
   skills: {
     design: {
       name: "Design",
       items: ["情報設計", "画面設計", "UI改善", "レスポンシブデザイン"],
     },
-    frontend: ["コンポーネント設計"], // 技術名の後ろに並べる項目
+    frontend: {
+      name: "Frontend",
+      items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "コンポーネント設計"],
+    },
     // ツールの表の見出しと、ツールごとの使用用途
     tools: {
+      name: "Tools",
       tool: "ツール",
       usage: "使用用途",
-      usages: {
-        clipStudio: "UIパーツ制作",
-        git: "バージョン管理",
-        chatGpt: "デザイン案の検討・画像生成",
-        claudeCode: "実装",
-      },
+      items: [
+        { name: "CLIP STUDIO PAINT", usage: "UIパーツ制作" },
+        { name: "Git",               usage: "バージョン管理" },
+        { name: "ChatGPT",           usage: "デザイン案の検討・画像生成" },
+        { name: "Claude Code",       usage: "実装" },
+      ],
     },
   },
   // 経歴。古い順に並べる

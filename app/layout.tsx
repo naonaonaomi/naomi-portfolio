@@ -1,8 +1,8 @@
 // 全ページに共通するヘッダー、フッター、サイト情報
 
 import type { Metadata, Viewport } from "next";
-import PortfolioHeader from "@/components/header/Header";
 import PortfolioFooter from "@/components/footer/Footer";
+import PortfolioHeader from "@/components/header/Header";
 import { homePath, portfolioSite, siteUrl } from "@/lib/constants/site";
 import common from "@/lib/content/common";
 import "./globals.css";
@@ -15,11 +15,11 @@ export const viewport: Viewport = {
 // 全ページに共通するメタデータ
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: portfolioSite.title, template: `%s | ${portfolioSite.title}` },
+  title: { default: common.title, template: `%s | ${common.title}` },
   description: common.description,
-  applicationName: portfolioSite.title,
-  authors: [{ name: portfolioSite.author }],
-  creator: portfolioSite.author,
+  applicationName: common.title,
+  authors: [{ name: common.author }],
+  creator: common.author,
   icons: {
     icon: [
       { url: portfolioSite.icons.ico, sizes: "32x32" },
@@ -41,7 +41,7 @@ export default function PortfolioLayout({ children }: LayoutProps<"/">) {
         "@type": "WebSite",
         "@id": `${home}#website`,
         url: home,
-        name: portfolioSite.title,
+        name: common.title,
         description: common.description,
         inLanguage: portfolioSite.lang,
         author: { "@id": `${home}#person` },
@@ -49,7 +49,7 @@ export default function PortfolioLayout({ children }: LayoutProps<"/">) {
       {
         "@type": "Person",
         "@id": `${home}#person`,
-        name: portfolioSite.author,
+        name: common.author,
         url: home,
       },
     ],

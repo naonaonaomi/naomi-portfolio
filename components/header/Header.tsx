@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { homePath, portfolioSite } from "@/lib/constants/site";
+import common from "@/lib/content/common";
 
 // ヘッダーを低くし始めるスクロール量（px）
 const shrinkAfter = 8;
@@ -36,7 +37,7 @@ export default function PortfolioHeader() {
         <Link
           className="flex min-h-[44px] items-center gap-[1.54vw] desktop:gap-[.52vw]"
           href={homePath}
-          aria-label={portfolioSite.title}
+          aria-label={common.title}
         >
           <Image
             src={portfolioSite.icons.app192}
@@ -53,7 +54,7 @@ export default function PortfolioHeader() {
               transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.08vw]
               desktop:text-[1.04vw] desktop:group-data-[scrolled=true]:text-[.94vw]"
           >
-            {portfolioSite.headerName}
+            {common.headerName}
           </span>
         </Link>
       </div>

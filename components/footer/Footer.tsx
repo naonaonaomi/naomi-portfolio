@@ -1,12 +1,11 @@
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import { portfolioSite } from "@/lib/constants/site";
 import common from "@/lib/content/common";
 
 // サイト共通のフッター
 export default function PortfolioFooter() {
   return (
     <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
-      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© 2026 {portfolioSite.author}</p>
+      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© 2026 {common.author}</p>
 
       {/* ページの先頭へ戻るボタン */}
       <a

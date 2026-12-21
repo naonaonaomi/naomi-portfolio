@@ -5,8 +5,8 @@ import common from "@/lib/content/common";
 // Webアプリマニフェスト。ホーム画面に追加したときの名前とアイコンを決める
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: portfolioSite.title,
-    short_name: portfolioSite.author,
+    name: common.title,
+    short_name: common.author,
     description: common.description,
     lang: portfolioSite.lang,
     start_url: homePath,

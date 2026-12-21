@@ -15,8 +15,8 @@ export function pageMetadata({ path }: {
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      siteName: portfolioSite.title,
-      title: portfolioSite.title,
+      siteName: common.title,
+      title: common.title,
       description: common.description,
       url: path,
       locale: portfolioSite.ogLocale,
@@ -24,7 +24,7 @@ export function pageMetadata({ path }: {
     },
     twitter: {
       card: "summary_large_image",
-      title: portfolioSite.title,
+      title: common.title,
       description: common.description,
       images: [image],
     },

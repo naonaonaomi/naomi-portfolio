@@ -1,24 +1,21 @@
 import { FaGithub } from "react-icons/fa";
 import { MdLanguage, MdWarningAmber } from "react-icons/md";
-import { eclipseTopUrl, eclipseWork } from "@/lib/constants/site";
+import { eclipseGithubUrl, eclipseUrl } from "@/lib/constants/site";
 import work from "@/lib/content/work";
 
 // 作品の概要。制作情報、リンク、注意書きをまとめたカード
 export default function Overview() {
-  // 使用技術を「、」でつないだ文字
-  const stack = eclipseWork.stack.join("、");
-
   // 制作情報
   const facts = [
     { term: work.meta.period,      value: work.meta.periodValue },
     { term: work.meta.role,        value: work.meta.roleValue },
-    { term: work.meta.environment, value: work.meta.environmentValue.replace("{tool}", eclipseWork.imageTool).replace("{stack}", stack) },
+    { term: work.meta.environment, value: work.meta.environmentValue },
   ];
 
   // 作品のサイトとソースコードへのリンク
   const links = [
-    { label: work.site,   href: eclipseTopUrl,         Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
-    { label: work.source, href: eclipseWork.githubUrl, Icon: FaGithub,   filled: false },
+    { label: work.site,   href: eclipseUrl,       Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
+    { label: work.source, href: eclipseGithubUrl, Icon: FaGithub,   filled: false },
   ];
 
   return (

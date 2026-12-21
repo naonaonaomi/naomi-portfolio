@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
-import { portfolioSite, profileSkills } from "@/lib/constants/site";
+import { portfolioSite } from "@/lib/constants/site";
+import common from "@/lib/content/common";
 import profile from "@/lib/content/profile";
 
 // プロフィール。自己紹介と経歴、スキルのカードを並べる
@@ -8,10 +9,7 @@ export default function Profile() {
   const { about, skills, career } = profile;
 
   // 札にして並べるスキルの分類
-  const skillGroups: { name: string; items: readonly string[] }[] = [
-    skills.design,
-    { name: profileSkills.frontend.name, items: [...profileSkills.frontend.items, ...skills.frontend] },
-  ];
+  const skillGroups = [skills.design, skills.frontend];
 
   return (
     <section
@@ -36,7 +34,7 @@ export default function Profile() {
               sizes="(min-width: 761px) 5vw, 19vw"
               className="h-[18.46vw] w-[18.46vw] flex-none rounded-full border border-black/10 desktop:h-[5vw] desktop:w-[5vw]"
             />
-            <p className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.06em] desktop:text-[1.67vw]">{portfolioSite.author}</p>
+            <p className="text-[5.13vw] leading-[1.6] font-semibold tracking-[.06em] desktop:text-[1.67vw]">{common.author}</p>
           </div>
 
           <div className="mt-[6.15vw] grid gap-[3.08vw] ps-[3.08vw] desktop:mt-[1.67vw] desktop:gap-[.83vw] desktop:ps-0">
@@ -100,7 +98,7 @@ export default function Profile() {
 
             {/* ツールと使用用途 */}
             <div className="flex flex-col gap-[2.05vw] border-t border-black/10 pt-[5.13vw] desktop:gap-[.52vw] desktop:pt-[1.46vw]">
-              <dt className="text-[3.59vw] leading-[1.4] font-bold tracking-[.06em] text-cyan desktop:text-[.94vw]">{profileSkills.tools.name}</dt>
+              <dt className="text-[3.59vw] leading-[1.4] font-bold tracking-[.06em] text-cyan desktop:text-[.94vw]">{skills.tools.name}</dt>
               <dd className="min-w-0 ps-[3.08vw] desktop:ps-[.83vw]">
                 <table className="w-full text-left text-[3.08vw] leading-[1.6] desktop:text-[length:inherit]">
                   <thead className="sr-only">
@@ -110,9 +108,9 @@ export default function Profile() {
                     </tr>
                   </thead>
                   <tbody>
-                    {profileSkills.tools.items.map((item) => (
+                    {skills.tools.items.map((item) => (
                       <tr
-                        key={item.id}
+                        key={item.name}
                         className="align-baseline"
                       >
                         <th
@@ -121,7 +119,7 @@ export default function Profile() {
                         >
                           {item.name}
                         </th>
-                        <td className="w-full py-[1.03vw] desktop:py-[.31vw]">{skills.tools.usages[item.id]}</td>
+                        <td className="w-full py-[1.03vw] desktop:py-[.31vw]">{item.usage}</td>
                       </tr>
                     ))}
                   </tbody>

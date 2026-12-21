@@ -1,9 +1,9 @@
 import { MdOutlineDeveloperBoard, MdOutlineMonitor, MdOutlinePrecisionManufacturing } from "react-icons/md";
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
-import { sampleFonts } from "@/lib/fonts";
 import designConcept from "@/lib/content/work-documents/2_design-concept";
 import type { DesignPart, MotifIcon } from "@/lib/content/work-documents/types";
+import { sampleFonts } from "@/lib/fonts";
 
 // モチーフのカードの見出しに付けるアイコン
 const motifIcons: Record<MotifIcon, typeof MdOutlineMonitor> = {
