@@ -3,7 +3,7 @@
 import type { Metadata, Viewport } from "next";
 import PortfolioFooter from "@/components/footer/Footer";
 import PortfolioHeader from "@/components/header/Header";
-import { homePath, portfolioSite, siteUrl } from "@/lib/constants/site";
+import { homePath, portfolioSite, siteUrl } from "@/lib/site";
 import common from "@/lib/content/common";
 import "./globals.css";
 

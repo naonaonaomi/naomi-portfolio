@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { eclipseThumbnail } from "@/lib/constants/site";
+import { eclipseThumbnail } from "@/lib/site";
 
 // 作品のスクリーンショット。押すと作品のサイトを開く
 export default function Screenshot({ href, title, visit }: {

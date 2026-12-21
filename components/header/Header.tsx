@@ -5,7 +5,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { homePath, portfolioSite } from "@/lib/constants/site";
+import { homePath, portfolioSite } from "@/lib/site";
 import common from "@/lib/content/common";
 
 // ヘッダーを低くし始めるスクロール量（px）

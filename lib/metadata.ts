@@ -1,7 +1,7 @@
 // 各ページの <head> に入るメタデータ（検索結果や SNS の共有カードに出る情報）を組み立てる
 
 import type { Metadata } from "next";
-import { portfolioSite } from "@/lib/constants/site";
+import { portfolioSite } from "@/lib/site";
 import common from "@/lib/content/common";
 
 // ページごとのメタデータを作る。正規URLとSNSの共有カードを含む

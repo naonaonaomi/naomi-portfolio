@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/constants/site";
+import { siteUrl } from "@/lib/site";
 
 // クローラーに巡回の範囲とサイトマップの場所を伝える
 // 検索結果に出さないページは、各ページの noindex で指定する

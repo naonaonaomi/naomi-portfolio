@@ -17,9 +17,8 @@ const tab: WorkDocument<GamePart> = {
       ],
     },
     {
-      label: "世界観",
+      label: "世界観・ストーリー",
       parts: [
-        { kind: "text", lines: ["テーマ：「存在を証明するものは何か」"] },
         {
           kind: "text",
           lines: [

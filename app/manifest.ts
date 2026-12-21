@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { homePath, portfolioSite } from "@/lib/constants/site";
+import { homePath, portfolioSite } from "@/lib/site";
 import common from "@/lib/content/common";
 
 // Webアプリマニフェスト。ホーム画面に追加したときの名前とアイコンを決める

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Fragment } from "react";
-import { portfolioSite } from "@/lib/constants/site";
+import { portfolioSite } from "@/lib/site";
 import common from "@/lib/content/common";
 import profile from "@/lib/content/profile";
 

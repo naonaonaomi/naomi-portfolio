@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { homePath } from "@/lib/constants/site";
+import { homePath } from "@/lib/site";
 import status from "@/lib/content/status";
 
 export default function NotFoundScreen() {

@@ -3,9 +3,9 @@
 import type { Metadata } from "next";
 import Profile from "@/components/profile/Profile";
 import Works from "@/components/work/Works";
-import { homePath } from "@/lib/constants/site";
+import { homePath } from "@/lib/site";
 import common from "@/lib/content/common";
-import { pageMetadata } from "@/lib/utils/metadata";
+import { pageMetadata } from "@/lib/metadata";
 
 // トップページの検索結果とSNS共有用の情報
 export const metadata: Metadata = pageMetadata({ path: homePath });

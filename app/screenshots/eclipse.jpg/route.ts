@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { eclipseThumbnail, eclipseUrl } from "@/lib/constants/site";
+import { eclipseThumbnail, eclipseUrl } from "@/lib/site";
 
 // 1日ごとに撮り直す。その間は、撮った画像をそのまま返す
 export const dynamic = "force-static";
