@@ -48,7 +48,7 @@ export default function WorkList() {
 
           {/* 注意書き */}
           <div className="mt-[1.03vw] px-[1.03vw] text-[3.85vw] leading-[1.8] desktop:mt-[.21vw] desktop:px-[.26vw] desktop:text-[.94vw]">
-            <Notices />
+            <Notices short />
           </div>
         </li>
       </ul>

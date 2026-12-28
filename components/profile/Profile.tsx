@@ -72,7 +72,7 @@ export default function Profile() {
 
         {/* スキル */}
         <div
-          className="min-w-0 rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] desktop:col-span-7 desktop:col-start-6 desktop:rounded-[.63vw] desktop:p-[1.88vw]"
+          className="min-w-0 rounded-[8.21vw] border border-black/10 bg-white p-[7.18vw] desktop:col-span-7 desktop:col-start-6 desktop:rounded-[3.33vw] desktop:p-[2.71vw]"
         >
           <dl className="flex flex-col gap-[5.13vw] desktop:gap-[1.46vw]">
             {skillGroups.map(({ name, items }) => (

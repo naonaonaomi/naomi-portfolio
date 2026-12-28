@@ -13,8 +13,8 @@ export default function Overview() {
 
   return (
     <section
-      className="flex flex-col gap-[5.13vw] rounded-[2.05vw] border border-black/10 bg-white p-[5.13vw] text-[3.85vw] leading-[1.8]
-        desktop:gap-[1.46vw] desktop:rounded-[.63vw] desktop:p-[1.88vw] desktop:text-[.94vw]"
+      className="flex flex-col gap-[5.13vw] rounded-[8.21vw] border border-black/10 bg-white p-[7.18vw] text-[3.85vw] leading-[1.8]
+        desktop:gap-[1.46vw] desktop:rounded-[3.33vw] desktop:p-[2.71vw] desktop:text-[.94vw]"
       aria-label={work.overview}
     >
       {/* 制作情報 */}
@@ -24,7 +24,7 @@ export default function Overview() {
             key={term}
             className="flex flex-col gap-[1.03vw] desktop:flex-row desktop:items-baseline desktop:gap-[1.04vw]"
           >
-            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[7.14vw] desktop:flex-none desktop:text-[.83vw]">{term}</dt>
+            <dt className="text-[3.08vw] leading-[1.6] font-semibold text-cyan desktop:w-[5.21vw] desktop:flex-none desktop:text-[.83vw]">{term}</dt>
             <dd className="min-w-0 wrap-anywhere desktop:flex-1">{value}</dd>
           </div>
         ))}
