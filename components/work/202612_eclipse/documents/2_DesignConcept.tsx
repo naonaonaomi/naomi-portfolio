@@ -1,9 +1,9 @@
 import { MdOutlineDeveloperBoard, MdOutlineMonitor, MdOutlinePrecisionManufacturing } from "react-icons/md";
-import BasicPart from "@/components/work/documents/common/BasicPart";
-import Topic from "@/components/work/documents/common/Topic";
+import BasicPart from "@/components/work/202612_eclipse/documents/common/BasicPart";
+import Topic from "@/components/work/202612_eclipse/documents/common/Topic";
 import designConcept from "@/lib/content/202612_eclipse/work-documents/2_design-concept";
 import type { DesignPart, MotifIcon } from "@/lib/content/202612_eclipse/work-documents/types";
-import { sampleFonts } from "@/lib/fonts";
+import { sampleFonts } from "@/lib/content/202612_eclipse/fonts";
 
 // モチーフのカードの見出しに付けるアイコン
 const motifIcons: Record<MotifIcon, typeof MdOutlineMonitor> = {

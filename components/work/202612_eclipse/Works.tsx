@@ -1,6 +1,6 @@
-import Documents from "@/components/work/documents/Documents";
-import Overview from "@/components/work/Overview";
-import Screenshot from "@/components/work/Screenshot";
+import Documents from "@/components/work/202612_eclipse/documents/Documents";
+import Overview from "@/components/work/202612_eclipse/Overview";
+import Screenshot from "@/components/work/202612_eclipse/Screenshot";
 import { eclipseUrl } from "@/lib/site";
 import work from "@/lib/content/202612_eclipse/eclipse";
 

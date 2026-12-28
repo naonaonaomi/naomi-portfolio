@@ -1,6 +1,6 @@
 import { MdOutlinePersonAddAlt, MdOutlineSportsEsports } from "react-icons/md";
-import BasicPart from "@/components/work/documents/common/BasicPart";
-import Topic from "@/components/work/documents/common/Topic";
+import BasicPart from "@/components/work/202612_eclipse/documents/common/BasicPart";
+import Topic from "@/components/work/202612_eclipse/documents/common/Topic";
 import projectOverview from "@/lib/content/202612_eclipse/work-documents/1_project";
 import type { PersonaIcon, ProjectPart } from "@/lib/content/202612_eclipse/work-documents/types";
 

@@ -2,7 +2,7 @@
 
 import type { Metadata } from "next";
 import Profile from "@/components/profile/Profile";
-import Works from "@/components/work/Works";
+import Works from "@/components/work/202612_eclipse/Works";
 import { homePath } from "@/lib/site";
 import common from "@/lib/content/common";
 import { pageMetadata } from "@/lib/metadata";

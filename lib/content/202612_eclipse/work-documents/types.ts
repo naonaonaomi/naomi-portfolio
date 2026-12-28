@@ -1,4 +1,4 @@
-import type { SampleFont } from "@/lib/fonts";
+import type { SampleFont } from "@/lib/content/202612_eclipse/fonts";
 
 // どのタブでも使える本文
 export type BasicPart =

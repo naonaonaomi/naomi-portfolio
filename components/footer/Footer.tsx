@@ -3,9 +3,12 @@ import common from "@/lib/content/common";
 
 // サイト共通のフッター
 export default function PortfolioFooter() {
+  // デプロイした時点の年（日本時間）
+  const year = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric" }).format(new Date());
+
   return (
     <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
-      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© 2026 {common.author}</p>
+      <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© {year} {common.author}</p>
 
       {/* ページの先頭へ戻るボタン */}
       <a

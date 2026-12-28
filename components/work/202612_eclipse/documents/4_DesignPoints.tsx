@@ -1,5 +1,5 @@
-import BasicPart from "@/components/work/documents/common/BasicPart";
-import Topic from "@/components/work/documents/common/Topic";
+import BasicPart from "@/components/work/202612_eclipse/documents/common/BasicPart";
+import Topic from "@/components/work/202612_eclipse/documents/common/Topic";
 import designPoints from "@/lib/content/202612_eclipse/work-documents/4_design-points";
 
 // 「デザインの工夫」のタブの中身

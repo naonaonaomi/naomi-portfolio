@@ -1,5 +1,5 @@
-import BasicPart from "@/components/work/documents/common/BasicPart";
-import Topic from "@/components/work/documents/common/Topic";
+import BasicPart from "@/components/work/202612_eclipse/documents/common/BasicPart";
+import Topic from "@/components/work/202612_eclipse/documents/common/Topic";
 import gameOverview from "@/lib/content/202612_eclipse/work-documents/5_game";
 import type { GamePart } from "@/lib/content/202612_eclipse/work-documents/types";
 
