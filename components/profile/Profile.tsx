@@ -9,7 +9,7 @@ export default function Profile() {
   const { about, skills, career } = profile;
 
   // 札にして並べるスキルの分類
-  const skillGroups = [skills.design, skills.frontend];
+  const skillGroups = [skills.frontend, skills.design];
 
   return (
     <section

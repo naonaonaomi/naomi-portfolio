@@ -6,12 +6,12 @@
 @custom-variant desktop (@media (min-width: 761px));
 
 @theme {
+  --color-cyan: #01AFFC;
   --color-white: #FFFFFF;
   --color-black: #252736;
   --color-gray-1: #F1F1F1;
   --color-gray-2: #F6F9F8;
   --color-red: #D9425A;
-  --color-cyan: #01AFFC;
 }
 
 :root {
@@ -39,6 +39,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
+    scrollbar-color: var(--color-cyan) var(--color-gray-1);
 
     @media(prefers-reduced-motion: reduce) {
       scroll-behavior: auto;
@@ -50,6 +51,12 @@
     color: var(--color-black);
     font-family: var(--font-sans);
   }
+
+  /* 文字を選択したときの色 */
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-white);
+  }
 }
 
 :focus-visible {
@@ -57,7 +64,38 @@
   outline-offset: 4px;
 }
 
-/* 横から入ってくる。--slide-from は入ってくる前のずれ */
+/* ボタンの共通の見た目 */
+@utility raised-button {
+  --raised-shadow: color-mix(in srgb, var(--color-black) 26%, transparent); /* 影の色 */
+  border-radius: 100vw;
+  background: var(--color-gray-2);
+  box-shadow: 0 .77vw 1.03vw -.26vw var(--raised-shadow);
+  transition: color .2s, box-shadow .2s, translate .2s;
+
+  &:hover {
+    color: var(--color-cyan);
+  }
+
+  &:active {
+    box-shadow: 0 .26vw .51vw -.26vw var(--raised-shadow);
+    translate: 0 .51vw;
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media(min-width:761px) {
+    box-shadow: 0 .26vw .36vw -.08vw var(--raised-shadow);
+
+    &:active {
+      box-shadow: 0 .1vw .16vw -.08vw var(--raised-shadow);
+      translate: 0 .16vw;
+    }
+  }
+}
+
+/* タブ切替の動き */
 @keyframes slide-in {
   from {
     opacity: 0;

@@ -9,7 +9,7 @@ export default function Notices() {
         aria-hidden="true"
       />
       <span>
-        掲載画像は<strong className="font-extrabold">生成AI</strong>を使用して制作しています。
+        掲載画像は<strong className="font-extrabold">生成AI</strong>を使用して制作しています
       </span>
     </p>
   );

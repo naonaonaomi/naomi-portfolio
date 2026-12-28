@@ -37,16 +37,12 @@ export default function WorkList() {
 
             {/* 詳細ページへのボタン */}
             <Link
-              className="group flex min-h-[44px] flex-none items-center"
+              className="raised-button relative flex-none px-[3.59vw] py-[.51vw] text-[3.08vw] leading-[1.6] font-semibold
+                after:absolute after:top-1/2 after:left-0 after:h-[44px] after:w-full after:-translate-y-1/2 desktop:px-[1.04vw] desktop:py-[.16vw] desktop:text-[.83vw]"
               href={eclipsePath}
               aria-label={`${eclipse.shortTitle} — ${works.detail}`}
             >
-              <span
-                className="rounded-full border border-black/20 px-[3.59vw] py-[.51vw] text-[3.08vw] leading-[1.6] font-semibold
-                  transition-[background-color,border-color] duration-200 group-hover:border-cyan group-hover:bg-cyan/10 motion-reduce:transition-none desktop:px-[1.04vw] desktop:py-[.16vw] desktop:text-[.83vw]"
-              >
-                {works.detail}
-              </span>
+              {works.detail}
             </Link>
           </div>
 

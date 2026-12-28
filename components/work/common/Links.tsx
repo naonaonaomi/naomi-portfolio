@@ -14,8 +14,7 @@ export default function Links() {
       {links.map(({ label, href, Icon }) => (
         <li key={href}>
           <a
-            className="flex h-full min-h-[44px] items-center justify-center gap-[2.05vw] rounded-full bg-gray-2 px-[3.08vw] py-[2.05vw] leading-[1.5] font-semibold shadow-[0_.77vw_1.03vw_-.26vw_color-mix(in_srgb,var(--color-black)_26%,transparent)]
-              transition-[color,box-shadow,translate] duration-200 hover:text-cyan active:translate-y-[.51vw] active:shadow-[0_.26vw_.51vw_-.26vw_color-mix(in_srgb,var(--color-black)_26%,transparent)] motion-reduce:transition-none desktop:gap-[.52vw] desktop:px-[.83vw] desktop:py-[.52vw] desktop:shadow-[0_.26vw_.36vw_-.08vw_color-mix(in_srgb,var(--color-black)_26%,transparent)] desktop:active:translate-y-[.16vw] desktop:active:shadow-[0_.1vw_.16vw_-.08vw_color-mix(in_srgb,var(--color-black)_26%,transparent)]"
+            className="raised-button flex h-full min-h-[44px] items-center justify-center gap-[2.05vw] px-[3.08vw] py-[2.05vw] leading-[1.5] font-semibold desktop:gap-[.52vw] desktop:px-[.83vw] desktop:py-[.52vw]"
             href={href}
             target="_blank"
             rel="noopener noreferrer"

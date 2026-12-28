@@ -17,8 +17,7 @@ export default function Works() {
       <div className="flex items-center gap-[3.08vw] desktop:gap-[.83vw]">
         {/* トップページへ戻るボタン */}
         <Link
-          className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center rounded-full bg-gray-2 shadow-[0_.77vw_1.03vw_-.26vw_color-mix(in_srgb,var(--color-black)_26%,transparent)]
-            transition-[color,box-shadow,translate] duration-200 hover:text-cyan active:translate-y-[.51vw] active:shadow-[0_.26vw_.51vw_-.26vw_color-mix(in_srgb,var(--color-black)_26%,transparent)] motion-reduce:transition-none desktop:h-[2.92vw] desktop:w-[2.92vw] desktop:shadow-[0_.26vw_.36vw_-.08vw_color-mix(in_srgb,var(--color-black)_26%,transparent)] desktop:active:translate-y-[.16vw] desktop:active:shadow-[0_.1vw_.16vw_-.08vw_color-mix(in_srgb,var(--color-black)_26%,transparent)]"
+          className="raised-button flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center desktop:h-[2.92vw] desktop:w-[2.92vw]"
           href={homePath}
           aria-label={common.toHome}
         >
