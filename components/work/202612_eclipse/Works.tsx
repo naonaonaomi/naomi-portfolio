@@ -13,10 +13,10 @@ export default function Works() {
   return (
     <section
       id="works"
-      className="relative px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[5.21vw] desktop:pb-[9.38vw]"
+      className="px-[var(--gutter)] pt-[calc(var(--header-height)+6.15vw)] pb-[24.62vw] desktop:pt-0 desktop:pb-[9.38vw]"
     >
       {/* パンくずリスト */}
-      <div className="absolute top-[var(--header-height)] right-[var(--gutter)] left-[var(--gutter)] flex h-[12.31vw] items-center desktop:top-0 desktop:h-[5.21vw]">
+      <div className="flex items-center desktop:h-[5.21vw]">
         <Breadcrumb
           items={[
             { label: common.home, href: homePath },
@@ -25,7 +25,7 @@ export default function Works() {
         />
       </div>
 
-      <div className="flex items-center gap-[3.08vw] desktop:gap-[.83vw]">
+      <div className="mt-[6.15vw] flex items-center gap-[3.08vw] desktop:mt-0 desktop:gap-[.83vw]">
         {/* トップページへ戻るボタン */}
         <Link
           className="raised-button flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none items-center justify-center desktop:h-[2.92vw] desktop:w-[2.92vw]"
