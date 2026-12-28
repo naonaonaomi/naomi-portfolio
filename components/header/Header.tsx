@@ -1,4 +1,4 @@
-// サイト共通のヘッダー。スクロールすると低くなる
+// サイト共通のヘッダー。スマホではスクロールすると低くなる。PCでは、本文の左外に下がる小さなタブになる
 
 "use client";
 
@@ -26,12 +26,13 @@ export default function PortfolioHeader() {
 
   return (
     <header
-      className="group fixed top-0 right-0 left-0 z-[50] border-b border-black/10 bg-white"
+      className="group fixed top-0 right-0 left-0 z-[50] bg-gray-1 px-[var(--gutter-bar)] desktop:right-auto desktop:left-[2.92vw] desktop:bg-transparent desktop:px-0"
       data-scrolled={scrolled}
     >
       <div
-        className="flex h-[var(--header-height)] items-center px-[var(--gutter)]
-          transition-[height] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[var(--header-height-scrolled)]"
+        className="flex h-[var(--header-height)] items-center rounded-b-[5.13vw] border-b border-black/10 bg-white px-[2.56vw]
+          transition-[height] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[var(--header-height-scrolled)]
+          desktop:rounded-b-[1.67vw] desktop:border-x desktop:px-[1.46vw]"
       >
         {/* サイト名 */}
         <Link
@@ -47,12 +48,12 @@ export default function PortfolioHeader() {
             sizes="(min-width: 761px) 2vw, 8vw"
             className="h-[5.64vw] w-[5.64vw] flex-none rounded-full border border-black/10
               transition-[height,width] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:h-[4.62vw] group-data-[scrolled=true]:w-[4.62vw]
-              desktop:h-[1.67vw] desktop:w-[1.67vw] desktop:group-data-[scrolled=true]:h-[1.35vw] desktop:group-data-[scrolled=true]:w-[1.35vw]"
+              desktop:h-[1.67vw] desktop:w-[1.67vw] desktop:group-data-[scrolled=true]:h-[1.67vw] desktop:group-data-[scrolled=true]:w-[1.67vw]"
           />
           <span
             className="text-[3.59vw] leading-[1] font-bold tracking-[-.02em]
               transition-[font-size] duration-300 ease-[var(--ease)] motion-reduce:transition-none group-data-[scrolled=true]:text-[3.08vw]
-              desktop:text-[1.04vw] desktop:group-data-[scrolled=true]:text-[.94vw]"
+              desktop:text-[1.04vw] desktop:group-data-[scrolled=true]:text-[1.04vw]"
           >
             {common.headerName}
           </span>

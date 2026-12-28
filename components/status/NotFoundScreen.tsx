@@ -10,7 +10,7 @@ export default function NotFoundScreen() {
   const { heading, body } = status.notFound;
 
   return (
-    <div className="px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[7.5vw] desktop:pb-[6.25vw]">
+    <div className="px-[var(--gutter)] pt-[19.49vw] pb-[16.41vw] desktop:pt-[4.17vw] desktop:pb-[6.25vw]">
       {/* 案内の文章 */}
       <p className="text-[3.59vw] leading-[1.6] font-semibold tracking-[.14em] text-cyan uppercase desktop:text-[1.04vw]">404 Not Found</p>
       <h1 className="mt-[4.1vw] text-[6.15vw] leading-[1.4] font-semibold whitespace-pre-line desktop:mt-[1.25vw] desktop:text-[2.08vw]">{heading}</h1>

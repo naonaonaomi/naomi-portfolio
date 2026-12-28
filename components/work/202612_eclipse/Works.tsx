@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
 import { MdArrowBack } from "react-icons/md";
 import Documents from "@/components/work/202612_eclipse/documents/Documents";
 import Overview from "@/components/work/202612_eclipse/Overview";
@@ -12,8 +13,18 @@ export default function Works() {
   return (
     <section
       id="works"
-      className="px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[8.54vw] desktop:pb-[9.38vw]"
+      className="relative px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[5.21vw] desktop:pb-[9.38vw]"
     >
+      {/* パンくずリスト */}
+      <div className="absolute top-[var(--header-height)] right-[var(--gutter)] left-[var(--gutter)] flex h-[12.31vw] items-center desktop:top-0 desktop:h-[5.21vw]">
+        <Breadcrumb
+          items={[
+            { label: common.home, href: homePath },
+            { label: work.shortTitle },
+          ]}
+        />
+      </div>
+
       <div className="flex items-center gap-[3.08vw] desktop:gap-[.83vw]">
         {/* トップページへ戻るボタン */}
         <Link

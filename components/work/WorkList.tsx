@@ -10,7 +10,7 @@ export default function WorkList() {
   return (
     <section
       id="works"
-      className="px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[8.54vw] desktop:pb-[9.38vw]"
+      className="px-[var(--gutter)] pt-[22.56vw] pb-[24.62vw] desktop:pt-[5.21vw] desktop:pb-[9.38vw]"
     >
       <h2 className="text-[4.62vw] leading-[1.6] font-semibold tracking-[.06em] uppercase desktop:text-[1.67vw] desktop:tracking-[.14em]">{works.heading}</h2>
 

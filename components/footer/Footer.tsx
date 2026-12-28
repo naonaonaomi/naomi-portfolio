@@ -7,7 +7,7 @@ export default function PortfolioFooter() {
   const year = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric" }).format(new Date());
 
   return (
-    <footer className="flex items-center justify-between bg-black px-[var(--gutter)] py-[4.1vw] text-white desktop:py-[1.25vw]">
+    <footer className="mx-[var(--gutter-bar)] flex items-center justify-between rounded-t-[5.13vw] bg-black px-[2.56vw] py-[8.21vw] text-white desktop:rounded-t-[1.67vw] desktop:px-[1.67vw] desktop:py-[2.5vw]">
       <p className="text-[2.82vw] tracking-[.14em] uppercase desktop:text-[.83vw]">© {year} {common.author}</p>
 
       {/* ページの先頭へ戻るボタン */}
