@@ -1,6 +1,5 @@
-import { FaGithub } from "react-icons/fa";
-import { MdLanguage, MdWarningAmber } from "react-icons/md";
-import { eclipseGithubUrl, eclipseUrl } from "@/lib/site";
+import Links from "@/components/work/common/Links";
+import Notices from "@/components/work/common/Notices";
 import work from "@/lib/content/202612_eclipse/eclipse";
 
 // 作品の概要。制作情報、リンク、注意書きをまとめたカード
@@ -10,12 +9,6 @@ export default function Overview() {
     { term: work.meta.period,      value: work.meta.periodValue },
     { term: work.meta.role,        value: work.meta.roleValue },
     { term: work.meta.environment, value: work.meta.environmentValue },
-  ];
-
-  // 作品のサイトとソースコードへのリンク
-  const links = [
-    { label: work.site,   href: eclipseUrl,       Icon: MdLanguage, filled: true }, // 黒く塗ったボタンにする
-    { label: work.source, href: eclipseGithubUrl, Icon: FaGithub,   filled: false },
   ];
 
   return (
@@ -37,52 +30,8 @@ export default function Overview() {
         ))}
       </dl>
 
-      {/* リンク */}
-      <ul className="grid grid-cols-2 gap-[2.05vw] desktop:gap-[.52vw]">
-        {links.map(({ label, href, Icon, filled }) => (
-          <li key={href}>
-            <a
-              className={`flex h-full min-h-[44px] items-center justify-center gap-[2.05vw] rounded-[2.05vw] border px-[3.08vw] py-[2.05vw] leading-[1.5] font-semibold
-                transition-[opacity,background-color,border-color] duration-200 motion-reduce:transition-none desktop:gap-[.52vw] desktop:rounded-[.63vw] desktop:px-[.83vw] desktop:py-[.52vw]
-                ${filled ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 hover:border-cyan hover:bg-cyan/10"}`}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon
-                className="h-[4.62vw] w-[4.62vw] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
-                aria-hidden="true"
-              />
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      {/* 注意書き */}
-      <div className="flex flex-col gap-[3.08vw] desktop:gap-[1.04vw]">
-        {work.notices.map(({ text, mark }) => {
-          // 太字にする言葉の前と後ろ
-          const [before, after] = mark ? text.split(mark) : [text];
-
-          return (
-            <p
-              key={text}
-              className="flex gap-[2.05vw] leading-[1.7] whitespace-pre-line text-red desktop:gap-[.52vw]"
-            >
-              <MdWarningAmber
-                className="mt-[.77vw] h-[4.62vw] w-[4.62vw] flex-none desktop:mt-[.1vw] desktop:h-[1.25vw] desktop:w-[1.25vw]"
-                aria-hidden="true"
-              />
-              <span>
-                {before}
-                {mark && <strong className="font-extrabold">{mark}</strong>}
-                {after}
-              </span>
-            </p>
-          );
-        })}
-      </div>
+      <Links />
+      <Notices />
     </section>
   );
 }

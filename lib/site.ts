@@ -23,6 +23,9 @@ export const portfolioSite = {
   },
 } as const;
 
+// 作品「ECLIPSE」の詳細ページのパス
+export const eclipsePath = "/works/eclipse";
+
 // 作品「ECLIPSE」のサイトのURL
 export const eclipseUrl = (process.env.NEXT_PUBLIC_ECLIPSE_URL || "https://eclipse-three-olive.vercel.app").replace(/\/+$/, "");
 

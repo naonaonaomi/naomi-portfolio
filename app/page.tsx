@@ -1,8 +1,8 @@
-// 作品とプロフィールを表示するトップページ
+// 自主制作サイトの一覧とプロフィールを表示するトップページ
 
 import type { Metadata } from "next";
 import Profile from "@/components/profile/Profile";
-import Works from "@/components/work/202612_eclipse/Works";
+import WorkList from "@/components/work/WorkList";
 import { homePath } from "@/lib/site";
 import common from "@/lib/content/common";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <h1 className="sr-only">{common.title}</h1>
 
-      <Works />
+      <WorkList />
       <Profile />
     </>
   );

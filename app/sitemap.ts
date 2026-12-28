@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { homePath, siteUrl } from "@/lib/site";
+import { eclipsePath, homePath, siteUrl } from "@/lib/site";
 
 // 検索エンジンに伝えるページの一覧
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,6 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}${homePath}`,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${siteUrl}${eclipsePath}`,
+      changeFrequency: "monthly",
+      priority: .8,
     },
   ];
 }
