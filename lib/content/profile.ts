@@ -5,19 +5,18 @@ const messages = {
     heading: "プロフィール",
     lines: [
       "システム開発・運用保守を経て、\n Webフロントエンド開発に携わってきました。",
-      "現在は、Webデザイナーを目指し、\n 自主制作に取り組んでいます。",
-      "これまでの開発経験を活かし、作品の世界観を表現することに加え、情報の分かりやすさや操作性にも配慮したWebデザインを大切にしています。",
+      "これまでの開発経験を活かし、情報の分かりやすさや操作性にも配慮したWebデザインを大切にしています。",
     ],
   },
   // スキル
   skills: {
-    design: {
-      name: "Design",
-      items: ["情報設計", "画面設計", "UI改善", "レスポンシブデザイン"],
-    },
     frontend: {
       name: "Frontend",
       items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "コンポーネント設計"],
+    },
+    design: {
+      name: "Design",
+      items: ["情報設計", "画面設計", "UI改善", "レスポンシブデザイン"],
     },
     // ツールの表の見出しと、ツールごとの使用用途
     tools: {
@@ -25,10 +24,8 @@ const messages = {
       tool: "ツール",
       usage: "使用用途",
       items: [
-        { name: "CLIP STUDIO PAINT", usage: "UIパーツ制作" },
         { name: "Git",               usage: "バージョン管理" },
-        { name: "ChatGPT",           usage: "デザイン案の検討・画像生成" },
-        { name: "Claude Code",       usage: "実装" },
+        { name: "Claude Code",       usage: "コーディング" },
       ],
     },
   },

@@ -1,6 +1,6 @@
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
-import designPoints from "@/lib/content/work-documents/4_design-points";
+import designPoints from "@/lib/content/202612_eclipse/work-documents/4_design-points";
 
 // 「デザインの工夫」のタブの中身
 export default function DesignPoints() {

@@ -2,7 +2,7 @@ import Documents from "@/components/work/documents/Documents";
 import Overview from "@/components/work/Overview";
 import Screenshot from "@/components/work/Screenshot";
 import { eclipseUrl } from "@/lib/site";
-import work from "@/lib/content/work";
+import work from "@/lib/content/202612_eclipse/eclipse";
 
 // 作品の紹介。スクリーンショット、概要、制作資料を並べる
 export default function Works() {

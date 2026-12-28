@@ -1,8 +1,8 @@
 import { MdOutlinePersonAddAlt, MdOutlineSportsEsports } from "react-icons/md";
 import BasicPart from "@/components/work/documents/common/BasicPart";
 import Topic from "@/components/work/documents/common/Topic";
-import projectOverview from "@/lib/content/work-documents/1_project";
-import type { PersonaIcon, ProjectPart } from "@/lib/content/work-documents/types";
+import projectOverview from "@/lib/content/202612_eclipse/work-documents/1_project";
+import type { PersonaIcon, ProjectPart } from "@/lib/content/202612_eclipse/work-documents/types";
 
 // ターゲットのカードの見出しに付けるアイコン
 const personaIcons: Record<PersonaIcon, typeof MdOutlineSportsEsports> = {

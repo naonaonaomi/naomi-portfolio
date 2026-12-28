@@ -1,7 +1,7 @@
 import { FaGithub } from "react-icons/fa";
 import { MdLanguage, MdWarningAmber } from "react-icons/md";
 import { eclipseGithubUrl, eclipseUrl } from "@/lib/site";
-import work from "@/lib/content/work";
+import work from "@/lib/content/202612_eclipse/eclipse";
 
 // 作品の概要。制作情報、リンク、注意書きをまとめたカード
 export default function Overview() {

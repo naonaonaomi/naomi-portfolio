@@ -1,6 +1,6 @@
 import { MdOutlineAutoAwesome, MdOutlineBrush, MdOutlineCode, MdOutlineDescription, MdOutlineImageSearch, MdOutlineTune } from "react-icons/md";
-import workProcess from "@/lib/content/work-documents/3_process";
-import type { ProcessIcon } from "@/lib/content/work-documents/types";
+import workProcess from "@/lib/content/202612_eclipse/work-documents/3_process";
+import type { ProcessIcon } from "@/lib/content/202612_eclipse/work-documents/types";
 
 // 工程のカードの見出しに付けるアイコン
 const processIcons: Record<ProcessIcon, typeof MdOutlineDescription> = {

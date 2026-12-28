@@ -1,4 +1,4 @@
-import type { BasicPart as BasicPartData } from "@/lib/content/work-documents/types";
+import type { BasicPart as BasicPartData } from "@/lib/content/202612_eclipse/work-documents/types";
 
 // どのタブでも使う本文。文章か箇条書きを出す
 export default function BasicPart({ part }: {
